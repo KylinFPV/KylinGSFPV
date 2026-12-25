@@ -1,0 +1,16 @@
+{
+  "detail.comingStart": "细节：{drawn}/{top} M，剩余文件：{files}",
+  "detail.coming": "细节：{drawn}/{top} M，剩余文件：{files}，约 {secs} 秒",
+  "detail.full": "细节：已达到当前设置的完整细节",
+  "detail.nofiner": "细节：已满。此场景在此处没有更精细层级",
+  "detail.kept": "细节：保持你的设置。画面比屏幕刷新慢",
+  "detail.release": "让页面自动选择",
+  "detail.lowered": "细节：{drawn}/{top} M，已降低以保持飞行流畅",
+  "detail.network": "细节：未到达的文件：{files}。正在重试",
+  "detail.givenup": "细节：未到达的文件：{files}。请检查网络后重试",
+  "detail.retry": "重试",
+  "detail.still": "细节：暂停时更清晰（{drawn} M）",
+  "set.display.stillDetail": "静止时加载更多细节",
+  "set.display.stillDetail.help": "飞行暂停时，场景会逐步加载更多细节，只要画面足够流畅。恢复飞行后，飞行细节会在一两秒内恢复；在较慢的电脑上，刚恢复的片刻可能不够流畅。如果影响操作请关闭。",
+  "detail.stilloff": "细节：已恢复为飞行时的细节。显卡内存不足，因此本设备上的“静止时加载更多细节”已关闭"
+}

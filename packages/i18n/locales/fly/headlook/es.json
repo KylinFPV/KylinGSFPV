@@ -1,0 +1,10 @@
+{
+  "set.camera.headLook": "Giroscopio de las gafas (mirar con la cabeza)",
+  "set.camera.headLook.help": "Con unas DJI Goggles 3 y Shramko Goggles Link, al girar la cabeza gira la cámara del dron, así puedes mirar alrededor mientras vuelas. El frente es donde estaba tu cabeza al empezar el seguimiento; Goggles Link lo vuelve a centrar. Sin las gafas no cambia nada.",
+  "headlook.on": "Giroscopio de las gafas: gira la cabeza para mirar alrededor. Para apagarlo: Ajustes, Cámara.",
+  "headlook.f3.none": "Giroscopio de las gafas: aún no llega la posición de la cabeza",
+  "headlook.f3": "Giroscopio de las gafas {state}: {rate}/s, guiñada {yaw}, cabeceo {pitch}, alabeo {roll}, hace {age} ms",
+  "headlook.state.on": "activo",
+  "headlook.state.off": "apagado (Ajustes, Cámara)",
+  "headlook.state.lost": "perdido, vuelve al centro"
+}

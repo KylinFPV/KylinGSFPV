@@ -1,0 +1,10 @@
+{
+  "set.camera.headLook": "Goggles gyro (look around with your head)",
+  "set.camera.headLook.help": "In DJI Goggles 3 with Shramko Goggles Link, turning your head turns the drone's camera, so you can look around while you fly. Straight ahead is where your head was when tracking started; Goggles Link recentres it. Without the goggles nothing changes.",
+  "headlook.on": "Goggles gyro: turn your head to look around. To switch it off: Settings, Camera.",
+  "headlook.f3.none": "Goggles gyro: no head pose received yet",
+  "headlook.f3": "Goggles gyro {state}: {rate}/s, yaw {yaw}, pitch {pitch}, roll {roll}, {age} ms ago",
+  "headlook.state.on": "on",
+  "headlook.state.off": "off (Settings, Camera)",
+  "headlook.state.lost": "lost, back to centre"
+}

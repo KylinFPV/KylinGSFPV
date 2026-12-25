@@ -1,0 +1,216 @@
+{
+  "id": "pavopico-2s",
+  "name": "BetaFPV Pavo Pico class, 2S",
+  "class": "1.8-inch brushless cinewhoop",
+  "notes": "TWR is not published by the manufacturer (checked on betafpv.com 2026-09-24), so it is an estimate.",
+  "fields": {
+    "wheelbase_mm": {
+      "value": 80.8,
+      "source": "manufacturer",
+      "ref": "https://betafpv.com/products/pavo-pico-brushless-whoop-quadcopter"
+    },
+    "motor": {
+      "value": "1102 14000KV",
+      "source": "manufacturer",
+      "ref": "https://betafpv.com/products/pavo-pico-brushless-whoop-quadcopter"
+    },
+    "motor_kv": {
+      "value": 14000,
+      "source": "manufacturer"
+    },
+    "prop": {
+      "value": "Gemfan 45 mm 3-blade",
+      "source": "manufacturer",
+      "ref": "https://betafpv.com/products/pavo-pico-brushless-whoop-quadcopter"
+    },
+    "prop_diameter_mm": { "value": 45, "source": "manufacturer", "note": "Gemfan 45 mm; the rotor disk of the prop wash model (sim-core wake.ts)" },
+    "ducted": { "value": true, "source": "manufacturer", "note": "whoop: every prop runs in a duct; the prop wash band moves by WAKE_DUCT_SHIFT (sim-core wake.ts)" },
+    "dry_mass_g": {
+      "value": 72,
+      "source": "measured:public review",
+      "note": "manufacturer lists 71.20 g with O3"
+    },
+    "battery": {
+      "value": "2S 450 mAh LAVA 75C",
+      "source": "manufacturer",
+      "ref": "https://betafpv.com/products/pavo-pico-brushless-whoop-quadcopter"
+    },
+    "battery_cells": {
+      "value": 2,
+      "source": "manufacturer"
+    },
+    "battery_capacity_mah": {
+      "value": 450,
+      "source": "manufacturer"
+    },
+    "battery_mass_g": {
+      "value": 27,
+      "source": "measured:public review"
+    },
+    "auw_g": {
+      "value": 99,
+      "source": "measured:public review"
+    },
+    "twr": {
+      "value": 4.0,
+      "source": "estimate",
+      "note": "not published by BetaFPV",
+      "min": 3.0,
+      "max": 6.0
+    },
+    "inertia_roll_pitch_kgm2": {
+      "value": 5.3e-05,
+      "source": "estimate"
+    },
+    "inertia_yaw_kgm2": {
+      "value": 8.2e-05,
+      "source": "estimate"
+    },
+    "motor_tau_ms": {
+      "value": 12,
+      "source": "estimate",
+      "min": 8,
+      "max": 30
+    },
+    "motor_kappa_m": {
+      "value": 0.005,
+      "source": "estimate",
+      "note": "reaction torque / thrust"
+    },
+    "motor_idle": {
+      "value": 0.055,
+      "source": "bf-default",
+      "note": "dshot_idle_value 550"
+    },
+    "rpm_loaded_fraction": {
+      "value": 0.75,
+      "source": "estimate",
+      "note": "loaded rpm / (KV * V), only used for battery current"
+    },
+    "cda_horizontal_cm2": {
+      "value": 40,
+      "source": "estimate"
+    },
+    "cda_vertical_cm2": {
+      "value": 110,
+      "source": "estimate"
+    },
+    "collider_duct_radius_mm": {
+      "value": 25,
+      "source": "estimate",
+      "note": "scaled from the wheelbase"
+    },
+    "collider_duct_offset_mm": {
+      "value": 28.6,
+      "source": "estimate",
+      "note": "wheelbase / 2 / sqrt(2)"
+    },
+    "collider_body_radius_mm": {
+      "value": 20,
+      "source": "estimate"
+    },
+    "v_bounce_ms": {
+      "value": 1.5,
+      "source": "estimate"
+    },
+    "v_crash_ms": {
+      "value": 4.0,
+      "source": "estimate"
+    },
+    "pack_resistance_per_cell_ohm": {
+      "value": 0.012,
+      "source": "estimate"
+    },
+    "efficiency": {
+      "value": 0.7,
+      "source": "estimate"
+    },
+    "flight_time": {
+      "value": "4 min",
+      "source": "manufacturer",
+      "ref": "https://betafpv.com/products/pavo-pico-brushless-whoop-quadcopter"
+    },
+    "camera_uptilt_deg": {
+      "value": 20,
+      "source": "estimate"
+    },
+    "camera_fov_deg": {
+      "value": 115,
+      "source": "estimate",
+      "note": "horizontal field of view of the simulated camera"
+    },
+    "rates": {
+      "value": {
+        "type": "ACTUAL",
+        "roll": [
+          7,
+          67,
+          0
+        ],
+        "pitch": [
+          7,
+          67,
+          0
+        ],
+        "yaw": [
+          7,
+          67,
+          0
+        ],
+        "rate_limit": 1998
+      },
+      "source": "bf-default",
+      "note": "Betaflight 4.5 defaults, rc_rate/srate/expo as CLI integers"
+    },
+    "pid_roll": {
+      "value": [
+        45,
+        80,
+        40,
+        120
+      ],
+      "source": "bf-default",
+      "note": "P, I, D, F"
+    },
+    "pid_pitch": {
+      "value": [
+        47,
+        84,
+        46,
+        125
+      ],
+      "source": "bf-default"
+    },
+    "pid_yaw": {
+      "value": [
+        45,
+        80,
+        0,
+        120
+      ],
+      "source": "bf-default"
+    },
+    "throttle": {
+      "value": {
+        "mid": 50,
+        "expo": 0
+      },
+      "source": "bf-default"
+    },
+    "rotor_drag_per_s": {
+      "value": 0.6,
+      "source": "estimate",
+      "ref": "https://arxiv.org/abs/1712.02402",
+      "min": 0.3,
+      "max": 0.88,
+      "note": "rotor and duct momentum drag at hover rotor speed: momentum theory sqrt(g rho A_rotors / m) = 0.88 1/s, scaled like the Pavo20 Pro (0.6 = 0.68 of its 0.88 1/s ideal)"
+    },
+    "rotor_inertia_kgm2": {
+      "value": 8e-8,
+      "source": "estimate",
+      "min": 4e-8,
+      "max": 1.2e-7,
+      "note": "45 mm 3-blade prop (about 0.65 g at 8 mm radius of gyration) + 1102 bell (about 1.2 g at 5.5 mm); drives the yaw reaction to motor speed changes"
+    }
+  }
+}

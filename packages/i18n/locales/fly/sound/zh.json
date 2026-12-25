@@ -1,0 +1,11 @@
+{
+  "group.sound": "声音",
+  "group.sound.help": "由模拟的电机转速生成的无人机电机声。",
+  "set.sound.motors": "电机声音",
+  "set.sound.motors.help": "四个电机和桨叶气流的啸叫声，随油门变化。暂停或炸机后静音。页面需在你首次点击或按键后才能播放声音。",
+  "set.sound.volume": "音量",
+  "set.sound.volume.help": "电机声音大小。",
+  "sound.menu": "电机声音 开 / 关",
+  "sound.menu.on": "电机声音：开 — 点击关闭",
+  "sound.menu.off": "电机声音：关 — 点击开启"
+}

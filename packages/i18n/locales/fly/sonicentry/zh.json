@@ -1,0 +1,8 @@
+{
+  "sonic.menu.page": "声音飞行：盲人与低视力飞手",
+  "sonic.say.lessonFailed": "课程没有打开。请重新选择，或换一节。",
+  "sonic.menu.here": "在此开启声音飞行",
+  "sonic.menu.hereOff": "关闭声音飞行",
+  "sonic.menu.lessonsTab": "声音飞行课程：盲人与低视力飞手",
+  "sonic.menu.hereFailed": "声音飞行尚未启动。请再按一次 {key}：那次按键会启动它。"
+}

@@ -1,0 +1,44 @@
+{
+  "updated": "2026-09-27",
+  "note": "上游精选场景，仅列出来源和原有许可信息；fork 不声称获得额外录制或再分发授权。 / Upstream curated scenes; existing source and licence metadata only. This fork claims no additional recording or redistribution permission.",
+  "fields": {
+    "walls": "Admin default of the walls (collisions) switch for this scan: \"on\" or \"off\"; a missing field means \"on\". Use \"off\" for a noisy scan with many floating splats: the pilot then flies through everything with no crashes, and can still switch the walls on (C, the walls menu on the credit line, or Settings). A pilot's own choice for a scan is kept in their browser and wins over this default. Only scans that have walls are affected.",
+    "scale": "Admin-verified size of the scan (scene size, E.7): the default size for this scan, 0.25 to 100 (the range of the pilot's [ ] keys; a small real object such as a plant or a fly is scaled up so it flies like a big building). A missing field means 1 (the scan is in true metres). A pilot's own size for a scan (the summary panel, [ and ], Settings -> Scenes) wins over it.",
+    "dropFloaters": "Admin default of the phantom-wall filter for this scan (G.3): a whole number 0 to 64; every connected piece of the walls smaller than this many blocks (4x4x4 voxels) is dropped from the collision, so floating splats of a noisy scan stop being invisible walls. A missing field means 0 (keep every piece). Check the scan with the voxel grid's \"Floaters in red\" style first: a large value can also drop thin real things (a lamp post, a railing). A pilot's own value for a scan (Settings -> Walls and voxel grid) wins over it. Only scans that have walls are affected."
+  },
+  "scenes": [
+    {
+      "id": "39e63ce9",
+      "title": "Modlinek Villa — red room and bathroom",
+      "author": "Andrii Shramko",
+      "license": "CC BY 4.0",
+      "kind": "interior",
+      "collision": true,
+      "walls": "on",
+      "voxelCm": 5,
+      "defaultDrone": "pavo20pro-3s"
+    },
+    {
+      "id": "7a475d38",
+      "title": "Winter Garden, Poland",
+      "author": "Andrii Shramko",
+      "license": "CC BY 4.0",
+      "kind": "interior",
+      "collision": true,
+      "walls": "on",
+      "voxelCm": 3.2,
+      "defaultDrone": "pavo20pro-3s"
+    },
+    {
+      "id": "887f27aa",
+      "title": "Tunis — old town streets",
+      "author": "Andrii Shramko",
+      "license": "CC BY 4.0",
+      "kind": "exterior",
+      "collision": true,
+      "walls": "on",
+      "voxelCm": 5,
+      "defaultDrone": "pavo20pro-3s"
+    }
+  ]
+}

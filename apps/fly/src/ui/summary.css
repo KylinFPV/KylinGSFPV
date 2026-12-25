@@ -1,0 +1,97 @@
+/* The end-of-flight stats (docs/architecture-v03.md D.2, item 7): the goggles-style card after a
+   disarm (ui/osd-stats.ts) and the summary panel that replaced the pause menu (ui/summary.ts, ui/pause.ts).
+   Colours reuse the fly.css variables; the menu buttons keep .pause-menu's look (wizard.css). */
+
+/* ---- the summary panel: stats on the left, the menu and its keys on the right ---- */
+/* under the top buttons (they end 78 px down, lower by the notes' --banner-h), not over them */
+.panel.summary.has-stats { top: calc(max(10px, env(safe-area-inset-top)) + 80px + var(--banner-h, 0px)); transform: translateX(-50%); width: min(1200px, calc(100vw - 32px)); max-height: calc(100vh - max(10px, env(safe-area-inset-top)) - 92px - var(--banner-h, 0px)); background: rgba(12,14,18,.97); }
+.summary .panel-head { gap: 8px; }
+.summary .panel-head h2 { margin: 0 auto 0 0; }
+/* header action beside the close cross (framing mode): accent button with an icon */
+.pm-head-action { flex: none; min-height: 44px; padding: 6px 14px; gap: 8px; white-space: nowrap; }
+.pm-head-action .pm-head-ico { display: inline-flex; align-items: center; }
+.sum-mode { flex: none; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--accent); font: 600 12px/1.2 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .04em; }
+.sum-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 6px; }
+.panel.summary.has-stats .sum-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.summary .sum-menu .btn.block { min-height: 40px; margin: 4px 0; padding: 7px 12px; }
+.summary .sum-menu .btn.block:first-child { margin-top: 0; }
+/* "More (n)": the items above the pilot's menu level, one press away (app/menu-levels.ts) */
+.summary .sum-menu .pm-more > summary { list-style: none; cursor: pointer; margin-top: 4px; }
+.summary .sum-menu .pm-more > summary::-webkit-details-marker { display: none; }
+.summary .sum-menu .pm-more > summary .pm-label::after { content: " \25B8"; }
+.summary .sum-menu .pm-more[open] > summary .pm-label::after { content: " \25BE"; }
+.summary .sum-menu .pm-more[open] { padding-left: 10px; border-left: 2px solid var(--line); }
+.sum-col { min-width: 0; }
+.sum-col h3 { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.sum-col h3.sum-sub { margin-top: 14px; }
+.sum-col h3.sum-sub:first-child { margin-top: 0; }
+
+.sum-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.sum-table th, .sum-table td { padding: 4px 6px; border-bottom: 1px dashed var(--line); text-align: right; white-space: nowrap; }
+.sum-table thead th { padding-top: 0; font-size: 12px; font-weight: 600; color: var(--muted); white-space: normal; vertical-align: bottom; }
+.sum-table tbody th { text-align: left; font-weight: 400; color: var(--muted); white-space: normal; }
+.sum-table tbody td { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; }
+.sum-drone { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+.sum-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+.sum-copied { font-size: 13px; color: var(--accent); }
+.sum-copied.bad { color: var(--warn); }
+.sum-copy-text { display: block; width: 100%; margin-top: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: #0b0e12; color: var(--fg); font: 12px/1.35 ui-monospace, Consolas, monospace; white-space: pre; }
+
+.sum-keys ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.sum-keys li { display: flex; align-items: center; gap: 10px; min-height: 28px; font-size: 14px; }
+.sum-keys .kc-keys { display: inline-flex; flex-wrap: wrap; gap: 3px; flex: none; width: 106px; }
+.sum-keys kbd { min-width: 23px; padding: 2px 6px; border: 1px solid #3a4452; border-bottom-width: 2px; border-radius: 6px; background: #0b0e12; color: var(--muted); font: 600 12px/18px ui-monospace, Consolas, monospace; text-align: center; }
+body.touch-on .sum-keys { display: none; } /* flying with touch sticks: no keyboard to press */
+
+/* stats | menu over keys below 1100 px, one column below 760 px; on a phone the stats keep their 4 main lines (D.5) */
+@media (max-width: 1100px) {
+    .panel.summary.has-stats .sum-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-areas: "stats menu" "stats keys"; }
+    .panel.summary.has-stats .sum-stats { grid-area: stats; }
+    .panel.summary.has-stats .sum-menu { grid-area: menu; }
+    .panel.summary.has-stats .sum-keys { grid-area: keys; }
+}
+@media (max-width: 760px) {
+    .panel.summary.has-stats .sum-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "menu" "stats" "keys"; }
+}
+/* a short view (a phone on its side, 844x390) or a narrow one (a phone held upright, 390x844; lane uiaudit
+   fault 6): the menu first, Continue in view without a scroll; the stats, the scene size row and the
+   cookie link after it */
+@media (max-height: 500px), (max-width: 760px) {
+    .pause-menu .panel-body { display: flex; flex-direction: column; }
+    .pause-menu .sum-grid { order: 1; margin-top: 0; }
+    .pause-menu .sum-rows { order: 2; margin: 10px 0 0; }
+    .pause-menu .pm-cookies { order: 3; }
+}
+@media (max-height: 500px) {
+    .panel.summary.has-stats .sum-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-areas: "menu stats" "keys stats"; }
+    .panel.summary.has-stats .sum-stats { grid-area: stats; }
+    .panel.summary.has-stats .sum-menu { grid-area: menu; }
+    .panel.summary.has-stats .sum-keys { grid-area: keys; }
+}
+@media (max-height: 500px) and (max-width: 760px) {
+    .panel.summary.has-stats .sum-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "menu" "stats" "keys"; }
+}
+@media (max-width: 479px) {
+    .sum-table tbody tr:not(.core) { display: none; }
+    .sum-table { font-size: 13px; }
+    .sum-table th, .sum-table td { padding: 3px 4px; }
+    .sum-table tbody td { font-size: 12px; }
+    .summary .panel-head { flex-wrap: wrap; }
+}
+
+/* ---- the goggles card ---- */
+.osd-stats { position: absolute; left: 50%; top: calc(max(10px, env(safe-area-inset-top)) + 88px + var(--banner-h, 0px)); transform: translateX(-50%); width: min(380px, calc(100vw - 32px)); max-height: calc(100vh - 120px - var(--banner-h, 0px)); overflow: auto; padding: 12px 16px; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; background: rgba(0,0,0,.62); color: #f5f7fa; font: 600 15px/1.35 ui-monospace, "Cascadia Mono", Consolas, monospace; text-shadow: 0 1px 2px #000; animation: fadein .25s ease both; }
+.osd-stats .os-title { margin: 0 0 6px; text-align: center; font: inherit; letter-spacing: .08em; }
+.osd-stats dl { margin: 0; }
+.osd-stats .os-row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.osd-stats dt { min-width: 0; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.osd-stats dd { margin: 0; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.osd-stats .os-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-top: 10px; font: 12px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #c7ccd3; text-shadow: none; }
+.osd-stats .os-more { min-height: 36px; padding: 6px 12px; font-size: 13px; }
+#ui.hud-off .osd-stats, body.clean .osd-stats, #ui:has(> .panel) > .osd-stats { display: none; }
+/* while the card is up it is the end-of-flight screen: the "how to arm" cards (ui/hud.ts) wait under
+   it (on a phone they would cover it); flipping the arm switch or any key takes the card away and
+   brings them back (app/builtin/summary.ts) */
+#ui:has(> .osd-stats) .hud .arm-card { display: none; }
+@media (max-width: 479px) { .osd-stats { font-size: 13px; padding: 10px 12px; } }
+@media (prefers-reduced-motion: reduce) { .osd-stats { animation: none; } }

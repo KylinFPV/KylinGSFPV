@@ -1,0 +1,206 @@
+{
+  "assists": {
+    "altitude": "hold",
+    "autoArm": true,
+    "control": "velocity",
+    "maxClimbMps": 1.5,
+    "maxSpeedMps": 3,
+    "maxYawDps": 90,
+    "onTouch": "bump-recentre"
+  },
+  "attemptLimitS": 350,
+  "checkpoints": [
+    {
+      "at": [0, 1.25, 0],
+      "id": "cp-1",
+      "pose": {
+        "pos": [0, 1.25, 0],
+        "yawDeg": 0
+      },
+      "radiusM": 2.5
+    },
+    {
+      "at": [0, 1.25, -15],
+      "id": "cp-2",
+      "pose": {
+        "pos": [0, 1.25, -15],
+        "yawDeg": 0
+      },
+      "radiusM": 2.5,
+      "stage": 1
+    },
+    {
+      "at": [0, 1.25, -27],
+      "id": "cp-3",
+      "pose": {
+        "pos": [0, 1.25, -27],
+        "yawDeg": 90
+      },
+      "radiusM": 2.5,
+      "stage": 2
+    },
+    {
+      "at": [18, 1.25, -45],
+      "id": "cp-4",
+      "pose": {
+        "pos": [18, 1.25, -45],
+        "yawDeg": 0
+      },
+      "radiusM": 2.5,
+      "stage": 3
+    },
+    {
+      "at": [18, 1.25, -75],
+      "id": "cp-5",
+      "pose": {
+        "pos": [18, 1.25, -75],
+        "yawDeg": 90
+      },
+      "radiusM": 2.5,
+      "stage": 4
+    },
+    {
+      "at": [36, 1.25, -93],
+      "id": "cp-6",
+      "pose": {
+        "pos": [36, 1.25, -93],
+        "yawDeg": 0
+      },
+      "radiusM": 2.5
+    }
+  ],
+  "fastPath": true,
+  "format": "shramko-sonic-lesson/2",
+  "goals": [
+    {
+      "kind": "fly-distance",
+      "metres": 15
+    },
+    {
+      "kind": "track-end"
+    }
+  ],
+  "id": "corridor",
+  "intro": [
+    {
+      "key": "lesson.corridor.goal.1"
+    }
+  ],
+  "layers": {
+    "hazardVoices": 3,
+    "heightBandM": null,
+    "on": [
+      "safety",
+      "height",
+      "target",
+      "room",
+      "voice"
+    ]
+  },
+  "module": 4,
+  "moments": [
+    {
+      "cue": "target.hum",
+      "do": {
+        "key": "moment.target.do"
+      },
+      "forms": [
+        {
+          "dir": [0, 0, -1],
+          "distanceM": 6,
+          "durS": 1.25
+        },
+        {
+          "dir": [0, 0, -1],
+          "distanceM": 2,
+          "durS": 1.25
+        }
+      ],
+      "hint": {
+        "key": "moment.target.hint"
+      },
+      "hintAfterS": 20,
+      "id": "target",
+      "task": {
+        "kind": "fly-distance",
+        "metres": 5
+      },
+      "when": {
+        "kind": "start"
+      }
+    },
+    {
+      "cue": "safety.free",
+      "do": {
+        "key": "moment.way-through.do"
+      },
+      "forms": [
+        {
+          "dir": [-1, 0, 0],
+          "distanceM": 3,
+          "durS": 1.25
+        },
+        {
+          "dir": [-1, 0, 0],
+          "distanceM": 1,
+          "durS": 1.25
+        }
+      ],
+      "hint": {
+        "key": "moment.way-through.hint"
+      },
+      "hintAfterS": 20,
+      "id": "way-through",
+      "task": null,
+      "when": {
+        "kind": "free"
+      }
+    }
+  ],
+  "order": 13,
+  "pass": {
+    "attempts": 3,
+    "blocking": true,
+    "maxTouches": null,
+    "required": 1
+  },
+  "speech": {
+    "hints": [
+      {
+        "key": "lesson.corridor.hint.1"
+      }
+    ],
+    "pass": {
+      "key": "lesson.corridor.pass"
+    },
+    "retry": {
+      "key": "lesson.corridor.retry"
+    }
+  },
+  "start": {
+    "pos": [0, 1.25, 0],
+    "yawDeg": 0
+  },
+  "title": {
+    "key": "lesson.corridor.title"
+  },
+  "version": 5,
+  "world": {
+    "kind": "analytic",
+    "spec": {
+      "generator": "corridor",
+      "params": {
+        "heightM": 2.5,
+        "layout": "full",
+        "obstacleRadiusM": 0.3,
+        "riseM": 1.25,
+        "segmentM": 6,
+        "startHeightM": 1.25,
+        "straightM": 15,
+        "widthM": 2.5
+      },
+      "seed": 0,
+      "version": 1
+    }
+  }
+}

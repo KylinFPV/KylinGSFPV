@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "引用本 fork 时请同时注明上游作者。 / Please credit both this fork and the upstream author."
+title: "KylinGSFPV"
+type: software
+repository-code: "https://github.com/KylinFPV/KylinGSFPV"
+authors:
+  - family-names: "KylinFPV"
+    website: "https://space.bilibili.com/36780014"
+  - family-names: "Shramko"
+    given-names: "Andrii"
+    website: "https://github.com/AndriiShramko"
+license: MIT
+version: "0.1.13-alpha"
+references:
+  - type: software
+    title: "ShramkoGSFPV"
+    authors:
+      - family-names: "Shramko"
+        given-names: "Andrii"
+    repository-code: "https://github.com/AndriiShramko/ShramkoGSFPV"
+    version: "0.1.0"
+    license: MIT

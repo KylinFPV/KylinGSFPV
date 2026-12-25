@@ -1,0 +1,93 @@
+{
+  "assists": {
+    "altitude": "hold",
+    "autoArm": true,
+    "control": "velocity",
+    "maxClimbMps": 1,
+    "maxSpeedMps": 3,
+    "maxYawDps": 90,
+    "onTouch": "bump"
+  },
+  "attemptLimitS": 90,
+  "checkpoints": [],
+  "fastPath": false,
+  "format": "shramko-sonic-lesson/2",
+  "goals": [
+    {
+      "kind": "fly-distance",
+      "metres": 9
+    }
+  ],
+  "id": "walls-row",
+  "intro": [
+    {
+      "key": "lesson.walls-row.intro.1"
+    },
+    {
+      "cues": [
+        "safety.obstacle"
+      ],
+      "key": "lesson.walls-row.intro.2"
+    },
+    {
+      "key": "lesson.walls-row.goal.1"
+    }
+  ],
+  "layers": {
+    "hazardVoices": 3,
+    "heightBandM": null,
+    "on": [
+      "safety",
+      "height",
+      "room",
+      "voice"
+    ]
+  },
+  "module": 3,
+  "order": 12,
+  "pass": {
+    "attempts": 3,
+    "blocking": true,
+    "maxTouches": 0,
+    "required": 3
+  },
+  "speech": {
+    "hints": [
+      {
+        "key": "lesson.walls-row.hint.1"
+      }
+    ],
+    "pass": {
+      "key": "lesson.walls-row.pass"
+    },
+    "retry": {
+      "key": "lesson.walls-row.retry"
+    }
+  },
+  "start": {
+    "pos": [0, 1.5, 5],
+    "yawDeg": 0
+  },
+  "title": {
+    "key": "lesson.walls-row.title"
+  },
+  "version": 2,
+  "world": {
+    "kind": "analytic",
+    "spec": {
+      "generator": "pillars",
+      "params": {
+        "aheadM": 5.3,
+        "count": 5,
+        "depthM": 13,
+        "gapM": 1.7,
+        "heightM": 3.2,
+        "layout": "row",
+        "radiusM": 0.3,
+        "widthM": 12
+      },
+      "seed": 0,
+      "version": 2
+    }
+  }
+}

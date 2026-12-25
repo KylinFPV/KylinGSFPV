@@ -1,0 +1,67 @@
+{
+  "assists": {
+    "altitude": "hold",
+    "autoArm": false,
+    "control": "velocity",
+    "maxClimbMps": 0,
+    "maxSpeedMps": 0,
+    "maxYawDps": 0,
+    "onTouch": "bump"
+  },
+  "attemptLimitS": null,
+  "checkpoints": [],
+  "fastPath": true,
+  "format": "shramko-sonic-lesson/2",
+  "goals": [
+    {
+      "kind": "locate",
+      "trials": 2
+    }
+  ],
+  "id": "ears-headphones",
+  "intro": [
+    {
+      "key": "lesson.ears-headphones.intro.1"
+    }
+  ],
+  "layers": {
+    "hazardVoices": 0,
+    "heightBandM": null,
+    "on": [
+      "target",
+      "voice"
+    ]
+  },
+  "module": 0,
+  "order": 0,
+  "pass": {
+    "attempts": 3,
+    "blocking": true,
+    "maxTouches": null,
+    "required": 1
+  },
+  "speech": {
+    "hints": [
+      {
+        "key": "lesson.ears-headphones.hint.1"
+      }
+    ],
+    "pass": {
+      "key": "lesson.ears-headphones.pass"
+    },
+    "retry": {
+      "key": "lesson.ears-headphones.retry"
+    }
+  },
+  "start": {
+    "pos": [0, 1.5, 0],
+    "yawDeg": 0
+  },
+  "title": {
+    "key": "lesson.ears-headphones.title"
+  },
+  "version": 5,
+  "world": {
+    "kind": "none"
+  }
+}

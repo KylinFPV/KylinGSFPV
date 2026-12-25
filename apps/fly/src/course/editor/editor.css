@@ -1,0 +1,296 @@
+/* The course editor's window (lane tracks, stage T3-editor-ui): on the right, over the paused flight, scrolls on its own so
+   it fits a phone held sideways (844 x 390) and a desktop (1920 x 1080). */
+.course-editor {
+    position: absolute;
+    /* stage F1-finish: under the HUD's top-right buttons (Pause, Controls, Share stay reachable; ui/top-row.ts sets the variable) */
+    top: calc(max(8px, var(--top-row-bottom, 78px)) + 8px);
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    width: min(380px, 48vw);
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    /* opaque: the HUD's buttons under the window must not read through it (screenshots of 2026-11-13) */
+    background: rgb(12, 16, 22);
+    color: #f2f4f7;
+    border: 1px solid #3a4656;
+    border-radius: 8px;
+    font: 0.85rem/1.35 system-ui, sans-serif;
+    z-index: 30;
+    pointer-events: auto;
+}
+.course-editor h2 { margin: 0 0 6px; font-size: 1.05rem; }
+.course-editor h3 { margin: 10px 0 4px; font-size: 0.95rem; }
+.course-editor p { margin: 2px 0; }
+.course-editor .ce-gate { font-weight: 600; color: #a6ff1a; }
+.course-editor .bad { color: #ff7b6b; }
+.course-editor .ce-live { min-height: 1.35em; }
+.ce-keys {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 3px;
+    margin: 8px 0;
+}
+.ce-key, .course-editor button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 26px;
+    padding: 2px 6px;
+    background: #1d2633;
+    color: #f2f4f7;
+    border: 1px solid #3a4656;
+    border-radius: 4px;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.course-editor button:disabled { opacity: 0.45; cursor: default; }
+.course-editor button[aria-pressed="true"] { background: #2f5d1a; border-color: #a6ff1a; }
+.ce-key kbd {
+    flex: none;
+    min-width: 3.2em;
+    padding: 0 4px;
+    background: #f2f4f7;
+    color: #0c1016;
+    border-radius: 3px;
+    font: 600 0.8rem/1.4 ui-monospace, monospace;
+    text-align: center;
+}
+/* the save row stays at the window's bottom edge while the keys and the list scroll (844 x 390: no hunt for the save buttons) */
+.ce-save {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    padding: 4px 0;
+    background: rgb(12, 16, 22);
+    border-top: 1px solid #2a3442;
+}
+.ce-save-admin { grid-column: 1 / -1; }
+.ce-save-admin[hidden] { display: none; }
+.ce-lap { color: #b8c2cf; font-size: 0.8rem; }
+.ce-save input {
+    min-width: 0;
+    padding: 3px 6px;
+    background: #0c1016;
+    color: #f2f4f7;
+    border: 1px solid #3a4656;
+    border-radius: 4px;
+    font: inherit;
+}
+.ce-list { list-style: none; margin: 0; padding: 0; }
+/* editfix E2.4: Courses and Keys on the top bar light their part (flash.ts takes the class off after SHOWN_MS) */
+.course-editor .ce-shown { outline: 2px solid #a6ff1a; outline-offset: 2px; border-radius: 4px; animation: ce-shown 1.2s ease-out; }
+@keyframes ce-shown { from { background: rgba(166, 255, 26, 0.28); } to { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .course-editor .ce-shown { animation: none; } }
+.ce-row { padding: 5px 0; border-top: 1px solid #2a3442; }
+.ce-row.current b { color: #a6ff1a; }
+.ce-marks { display: flex; flex-wrap: wrap; gap: 0 8px; color: #b8c2cf; font-size: 0.8rem; }
+.ce-votes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 3px; }
+.ce-mine { color: #a6ff1a; font-size: 0.8rem; }
+/* a phone or a low window: the sound button sits alone under the top row at the right edge (fly.css .btn.speaker, 44 px at
+   right 16 px): the window keeps left of it */
+@media (max-width: 640px), (max-height: 500px) {
+    .course-editor { right: calc(max(8px, env(safe-area-inset-right)) + 56px); }
+}
+/* lane editor3 E2.4: the small bar next to the selected gate (gate-bar.ts places it each frame) */
+.ce-gatebar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: rgb(12, 16, 22);
+    border: 1px solid #3a4656;
+    border-radius: 8px;
+    visibility: hidden;
+    z-index: 5;
+}
+.ce-gatebar .ce-gb {
+    width: 32px;
+    height: 32px;
+    padding: 5px;
+    background: #1b2330;
+    border: 1px solid #3a4656;
+    border-radius: 6px;
+    color: #f2f4f7;
+    cursor: pointer;
+}
+.ce-gatebar .ce-gb:hover, .ce-gatebar .ce-gb:focus-visible { border-color: #a6ff1a; }
+/* lane editor3 H1: Move, Turn, Size; the shown one is lit, a gap after Size */
+.ce-gatebar .ce-gb[aria-pressed='true'] { border-color: #a6ff1a; background: #2a3a12; color: #a6ff1a; }
+.ce-gatebar .ce-gb[data-bar='size'] { margin-right: 8px; }
+.ce-gatebar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+
+/* lane editor3 E3: the top bar (Add gate, Undo, Redo, Exit) and the line of what to do now */
+.ce-topbar {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    /* fix-editor-bar run 2: --ce-shift moves it right of the OSD mode line on a view too narrow to centre it clear (top-bar.ts
+       clearSides, bar-place.ts barBeside: 1280x720 lay over the line by 8 px) */
+    transform: translateX(calc(-50% + var(--ce-shift, 0px)));
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px;
+    max-width: calc(100vw - 16px);
+    background: rgb(12, 16, 22);
+    border: 1px solid #3a4656;
+    border-radius: 8px;
+    z-index: 5;
+}
+.ce-topbar .ce-tb {
+    min-height: 30px;
+    padding: 4px 10px;
+    background: #1b2330;
+    border: 1px solid #3a4656;
+    border-radius: 6px;
+    color: #f2f4f7;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.ce-topbar .ce-tb:hover, .ce-topbar .ce-tb:focus-visible, .ce-topbar .ce-tb[aria-pressed='true'] { border-color: #a6ff1a; }
+.ce-topbar .ce-tb[aria-pressed='true'] { background: #2a3a12; }
+.ce-topbar .ce-tb-line {
+    color: #c9d1db;
+    /* lane n-save (t7-plan Decision 6: Save's answer was 12.75 px and cut with '...'): 16 px and it wraps (the rows
+       allowed: fix-n-save below). The full text stays in its title (top-bar.ts).
+       lane editfix E4.2: a fixed basis, not the text's width: a new line no longer moves the centred buttons (a touch tap's
+       click is hit-tested after pointerup cleared the held line, and the second Exit tap landed on this line). The width
+       too: Chrome sizes the placed bar by its items' max-content, which a basis alone does not set (measured: 340 px) */
+    font-size: 16px;
+    line-height: 1.25;
+    padding: 0 4px;
+    /* fix-editor-bar run 2: --ce-line-w (top-bar.ts clearSides) cuts it when the bar has no room beside the OSD line */
+    flex: 0 1 var(--ce-line-w, 420px);
+    width: var(--ce-line-w, 420px);
+    min-width: 0;
+    max-width: var(--ce-line-w, 420px);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    /* fix-n-save (the check's finding 1): three rows reached y 78 at 1536x730 and covered the page's top-row buttons
+       (Motor sound, Full screen, Messages, Share). At most two rows: the bar ends at y 58, above the row's centres (y 60);
+       a longer text ends with an ellipsis and the bar says it whole in the Messages list (top-bar.ts setLine, host.cut) */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    max-height: 2.5em;
+}
+.ce-topbar .ce-tb-line.refused { color: #ffb347; }
+/* fix-editor-bar (the acceptance of cars 15 and 16: at 1536x730 the hint lay over Motor sound, Full screen, Messages and
+   Share): the page's top-row buttons go under this bar when it reaches into their columns (top-bar.ts moveRow,
+   bar-place.ts rowUnderBar); at once, not eased, so they never pass under it */
+#ui.ce-row-under > .top-actions { top: var(--ce-row-top); margin-top: 0; transition: none; }
+/* lane editfix E2: while the course is flown in the mode, Exit stays on the bar and takes a click (no dead end) */
+.ce-topbar.flying .ce-tb:not([data-top='exit']):not([data-top='fly']) { display: none; }
+.ce-topbar.flying .ce-tb[data-top='fly'] { pointer-events: auto; }
+.ce-topbar.flying { pointer-events: none; }
+.ce-topbar.flying .ce-tb[data-top='exit'] { pointer-events: auto; }
+
+/* lane editor3 E4.6: the window's title is a button that only does something on a phone (a drawer, below) */
+.course-editor .ce-drawer {
+    display: inline;
+    min-height: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    cursor: default;
+}
+/* lane editor3 E4.6, a phone or a low window (844 x 390): the window is a drawer closed by default (its title and the gate
+   line, top right), so the scene, the handles and the gate bar stay free; the top bar keeps its buttons on one line and
+   drops its hint line (the window's gate line says what is selected) */
+/* lane editor3 H1 (the lead's decision): on every screen the window opens closed (only its title, a button), so the scene
+   and the handles stay free; the top bar's Courses and Keys open it at that part, the title closes it again */
+.course-editor:not(.ce-open) { bottom: auto; overflow: hidden; }
+.course-editor:not(.ce-open) > :not(.ce-title) { display: none; }
+.course-editor:not(.ce-open) .ce-title { margin: 0; }
+.course-editor .ce-drawer { cursor: pointer; }
+.course-editor .ce-drawer::after { content: ' \25BE'; }
+.course-editor.ce-open .ce-drawer::after { content: ' \25B4'; }
+@media (max-width: 900px), (max-height: 500px) {
+    /* H2-look pass 2: below the page's top row (Share, Feedback: ui/top-row.ts writes --top-row-bottom) and on the left,
+       so it covers neither that row nor the OSD line above it, and ends before the 'Course editor' window (x 400 at 844) */
+    .ce-topbar { top: calc(var(--top-row-bottom, 78px) + 4px); left: 8px; transform: none; padding: 3px 4px; gap: 4px; flex-wrap: nowrap; }
+    /* H2-look: every button of the two bars is a 44 px target on a phone */
+    .ce-topbar .ce-tb { min-height: 44px; min-width: 44px; padding: 3px 5px; }
+    .ce-topbar .ce-tb-line { display: none; }
+    .ce-gatebar .ce-gb { width: 44px; height: 44px; padding: 11px; }
+    /* int4: since edit4b the bar's seven buttons reach past x 400 at 844, where the window began beside it. top-bar.ts
+       place() writes the room right of the bar (--ce-beside): the window narrows to it and stays at the top right; with
+       less than BESIDE_MIN it writes the bar's bottom edge instead (--ce-topbar-bottom) and the window starts under the bar */
+    .course-editor {
+        width: min(380px, 48vw, var(--ce-beside, 380px));
+        /* without --ce-topbar-bottom: the window's own top, under the top row (6 px less here, + 6 px below) */
+        top: calc(var(--ce-topbar-bottom, calc(max(8px, var(--top-row-bottom, 78px)) + 2px)) + 6px);
+    }
+}
+/* train 3 I2 (D7): a view lower than 500 px: the bar goes under the scene credit and the Walls chip's summary (top-bar.ts
+   place() writes their lowest bottom edge to --ce-below), so 'Walls 5 cm' and the credit stay readable */
+@media (max-height: 500px) {
+    .ce-topbar { top: max(calc(var(--top-row-bottom, 78px) + 4px), var(--ce-below, 0px)); }
+}
+/* fix-editor-bar run 2 (390x844: the bar under the row lay over the lone sound button, fly.css .btn.speaker: 8 px under the
+   row, 44 px): when the bar reaches into the button's column (top-bar.ts clearSides, bar-place.ts barUnder) it starts 8 px
+   under the button. From --top-row-bottom, so a row that wraps or grows takes the bar along at once */
+@media (max-width: 640px), (max-height: 500px) {
+    .ce-topbar.ce-under-speaker { top: max(calc(var(--top-row-bottom, 78px) + 60px), var(--ce-below, 0px)); }
+}
+/* lane editor3 H2-look: the opening in metres beside the Size handle while it is dragged (view-mouse.ts showTag) */
+.ce-size-tag {
+    position: fixed;
+    z-index: 6;
+    padding: 2px 8px;
+    background: rgb(12, 16, 22);
+    color: #a6ff1a;
+    border: 1px solid #a6ff1a;
+    border-radius: 6px;
+    font: 600 0.95rem/1.4 system-ui, sans-serif;
+    white-space: nowrap;
+    pointer-events: none;
+}
+.ce-size-tag[hidden] { display: none; }
+/* lane editor3 H2-look (the lead's decision): in the edit view the flight's windows are hidden: the end-of-flight stats card
+   (ui/osd-stats.ts), the controller hint (ui/hud.ts arm-card), the lap clock and the course line (course/hud.ts), the
+   course's note and the take-off prompt (ui/hud.ts hud-note, gate-msg), the crash toast (ui/crash-overlay.ts). The mode
+   flag is the one the page reads (devices/keyboard.ts EDIT_MODE): back in the test flight (ce-flying) and after Exit. */
+body:has(.course-editor:not(.ce-flying)) :is(.osd-stats, .arm-card, .course-hud, .hud-note, .gate-msg, .crash-toast) { display: none !important; }
+/* train 3 I2 (D5, the lead's decision): the rest of the flight goes too: the throttle style hint under the mode line
+   (ui/mode-chip.ts), the THR, speed and ALT line, the key hints line and the voltage and time (ui/hud.ts .osd bl, br, tr),
+   F3's lines (.osd-col), the REC row with Auto and the folder button and its dot and notice (app/builtin/cinema.ts), the
+   crash card (ui/crash-overlay.ts), the next-scene hint after a crash (ui/next-hint.ts). The mode line (.osd.tl: DISARMED and the flight mode) stays. */
+body:has(.course-editor:not(.ce-flying)) :is(.mode-chip, .hud .osd.bl, .hud .osd.br, .hud .osd.tr, .osd-col, .rec-bar, .rec-dot, .rec-notice, .crash-overlay, .next-hint) { display: none !important; }
+/* train 3 I2 (D7, the lead's decision): on a view lower than 500 px the edit mode is a mouse and keyboard tool: the Walls chip's
+   open menu (walls switch, voxel grid, style, opacity, export, import: walls.ts walls-more) is hidden in the edit view, the
+   chip's summary line ('Walls 5 cm') stays; back in the test flight and after Exit */
+@media (max-height: 500px) {
+    body:has(.course-editor:not(.ce-flying)) [data-testid='walls-more'] > :not(summary) { display: none !important; }
+    /* integration F (voxview2 VR-7, the owner's rule 'no control that does nothing'): the line stays as words, not as a
+       button: no click, no button shape, no triangle; lane clockfix (review F2): and no keyboard focus (interactivity: inert;
+       a browser without it keeps the focus, as before) */
+    body:has(.course-editor:not(.ce-flying)) [data-testid='walls-summary'] { pointer-events: none; interactivity: inert; border-color: transparent; background: none; list-style: none; }
+    body:has(.course-editor:not(.ce-flying)) [data-testid='walls-summary']::-webkit-details-marker { display: none; }
+}
+/* lane uiaudit (fault c of A2 run 2), a phone held upright (390 px): the gate bar wraps inside the view (gate-bar.ts
+   barPlace reads its offsetWidth and keeps it in), and the window starts under the top bar (52 px: a 44 px button,
+   its padding and border) instead of over Undo, Redo and Exit */
+@media (max-width: 520px) {
+    .ce-gatebar { max-width: calc(100vw - 16px); flex-wrap: wrap; box-sizing: border-box; }
+    /* fix-editor-bar run 3 (390x844): when the bar went under the lone sound button (.ce-under-speaker, row bottom + 60 px)
+       the window began at the bar's top and lay over Fly, Save and Course; it starts under the bar's bottom edge
+       (top-bar.ts place() writes --ce-topbar-bottom) when that is lower */
+    .course-editor { top: max(calc(var(--top-row-bottom, 78px) + 60px), calc(var(--ce-topbar-bottom, 0px) + 6px)); }
+}
+@media (max-height: 480px) {
+    .course-editor { font-size: 0.75rem; padding: 6px 8px; }
+    .ce-keys { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
+    .ce-key, .course-editor button { min-height: 22px; }
+}

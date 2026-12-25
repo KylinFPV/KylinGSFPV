@@ -1,0 +1,46 @@
+{
+  "name": "@shramko/sonic-fpv",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fly by Sound: spatial audio cues, lessons and session format for flying an FPV drone by ear in the ShramkoGSFPV browser simulator",
+  "license": "MIT",
+  "author": "Andrii Shramko",
+  "homepage": "https://github.com/AndriiShramko/shramko-fly-by-sound-fpv",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AndriiShramko/shramko-fly-by-sound-fpv.git"
+  },
+  "type": "module",
+  "packageManager": "pnpm@11.5.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./contract": "./src/contract.ts",
+    "./audio": "./src/audio/index.ts",
+    "./locales/*": "./locales/*",
+    "./themes/*": "./themes/*",
+    "./lessons/*": "./lessons/*"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.core.json && tsc -p tsconfig.node.json",
+    "test": "vitest run --passWithNoTests",
+    "proof:audio": "vitest run --config vitest.proof.config.ts",
+    "report": "node tools/run-tool.mjs report",
+    "analyze": "node tools/run-tool.mjs analyze",
+    "listen": "node tools/run-tool.mjs listen",
+    "listen:words": "node tools/run-tool.mjs listen-words",
+    "demo": "node demo/build.mjs --serve",
+    "demo:build": "node demo/build.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "playwright": "1.63.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.1",
+    "vitest": "^5.0.1"
+  }
+}

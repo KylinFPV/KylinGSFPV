@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ico binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.mp4 binary
+*.webm binary
+*.bin binary
+*.wasm binary
+*.gz binary
+*.tgz binary
+
+# gen-quality ledger: append-only, every branch adds lines; a merge keeps both sides (docs/gen-quality.md)
+evidence/gen-quality/ledger.jsonl merge=union

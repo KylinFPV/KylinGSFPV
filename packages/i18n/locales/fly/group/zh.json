@@ -1,0 +1,20 @@
+{
+  "group.voxels": "碰撞墙体与体素网格",
+  "group.voxels.help": "你会撞上的碰撞墙体，以及显示它们的体素网格。",
+  "group.flight": "飞行",
+  "group.flight.help": "飞行模式与自稳。",
+  "group.crash": "炸机与重生",
+  "group.crash.help": "撞到东西时会发生什么，以及如何重新起飞。",
+  "group.camera": "摄像头",
+  "group.camera.help": "每架无人机的 FPV 摄像头。修改立即显示，绝不移动无人机。",
+  "group.display": "显示",
+  "group.display.help": "屏幕显示内容、画质和语言。",
+  "group.input": "操控",
+  "group.input.help": "遥控器、手柄或键盘。校准在“操控”页面。",
+  "group.drone": "无人机与物理",
+  "group.drone.help": "你飞的无人机及其飞行特性：重力、电机、阻力。大多数数值按无人机分别保存。",
+  "group.tune": "调参",
+  "group.tune.help": "每架无人机的 PID、手感曲线和油门曲线，与 Betaflight 一致。",
+  "group.scenes": "场景",
+  "group.scenes.help": "接下来显示哪些场景以及如何挑选。"
+}

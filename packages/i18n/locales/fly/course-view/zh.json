@@ -1,0 +1,6 @@
+{
+  "course.view.handle.move": "沿 {axis} 移动",
+  "course.view.handle.turn": "绕 {axis} 旋转",
+  "course.view.handle.size": "大小",
+  "course.view.cancelled": "已取消：穿越门已回到原位"
+}

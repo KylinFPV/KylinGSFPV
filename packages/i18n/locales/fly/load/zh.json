@@ -1,0 +1,14 @@
+{
+  "load.flyNow": "立即起飞",
+  "load.view.files": "已就位 {n}/{total} 个分块",
+  "load.view.drawn": "屏幕上 {m} M 个高斯点",
+  "load.view.notDrawn": "屏幕上暂无内容",
+  "load.view.loading": "正在传输的文件: {n}",
+  "load.view.soon": "最多 {s} 秒内显示",
+  "load.reveal.pilot": "你选择了立即起飞：飞行时剩余场景会继续加载。",
+  "load.reveal.stall": "30 秒没有收到数据，先显示已有内容；飞行时继续加载。",
+  "load.cancel": "取消",
+  "load.cancel.key": "Esc 键",
+  "load.cancel.done": "已停止加载。请选择其他场景，或关闭列表返回。",
+  "load.cancel.back": "返回 {title}"
+}

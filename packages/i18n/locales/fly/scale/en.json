@@ -1,0 +1,17 @@
+{
+  "scale.title": "Scene size",
+  "scale.smaller": "Scene smaller (÷1.1)",
+  "scale.larger": "Scene larger (×1.1)",
+  "scale.reset": "Reset",
+  "scale.resetAria": "Back to the scan's own size, around the drone",
+  "scale.toast": "Scene size x{x}",
+  "scale.toastLimit": "Scene size x{x} (the limit)",
+  "scale.voxel": "Walls: {cm} cm blocks",
+  "scale.voxelCoarse": "Walls: {cm} cm blocks — coarse: you may crash before you touch what you see",
+  "scale.voxelCoarseM": "Walls: {m} m blocks — coarse: you may crash before you touch what you see",
+  "scale.pushed": "The smaller scene put the drone inside a wall: it moved to the nearest free spot",
+  "set.scene.transform": "Scene size",
+  "set.scene.transform.help": "Some scans are not in true metres, so the drone feels too big or too small. Or make a room huge and fly it like a mosquito, a chair as big as a house. From x0.25 to x100, around the drone; [ and ] change it in flight, x1.1 a press, with Shift x2. Kept for each scan.",
+  "scale.macroHint": "This scene starts at x{x}, the size its owner set. Small scans (a plant, a toy, an insect) are often scaled up like this, to fly them like a big building. Change the size in the pause menu, row Scene size, or with [ and ] on a keyboard.",
+  "scale.macroHint.ok": "Got it"
+}

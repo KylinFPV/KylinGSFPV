@@ -1,0 +1,17 @@
+{
+  "keys.sonic.headCentre": "声音飞行：头部追踪归中（先面向屏幕）",
+  "sonichead.setting": "转头听声",
+  "sonichead.settingWhat": "摄像头会跟随你的头部，转头时声音保持原位。画面不会离开本机。",
+  "sonichead.say.ask": "头部追踪仅使用摄像头判断你头的朝向，因此转头时声音保持原位。画面不会离开本机。浏览器现在会请求使用摄像头：请选择“允许”。",
+  "sonichead.say.loading": "正在加载人脸追踪模型，首次约 8 MB，请稍候。",
+  "sonichead.say.on": "头部追踪已开启。面向屏幕；之后要重新归中请按 {key} 键。",
+  "sonichead.say.off": "头部追踪已关闭。摄像头已关闭。",
+  "sonichead.say.keyOff": "头部追踪已关闭。要开启请打开声音设置并选择“转头听声”。",
+  "sonichead.say.centred": "已归中。",
+  "sonichead.say.lost": "未检测到头部。人脸回来之前，声音跟随无人机。",
+  "sonichead.say.denied": "头部追踪已关闭：未获得摄像头权限。请点击地址左侧图标打开站点设置，允许摄像头，然后重新开启“转头听声”。",
+  "sonichead.say.no-camera": "头部追踪已关闭：未找到摄像头。请连接摄像头后重新开启“转头听声”。",
+  "sonichead.say.busy": "头部追踪已关闭：摄像头正被其他程序占用。请关闭该程序后重新开启“转头听声”。",
+  "sonichead.say.unsupported": "头部追踪已关闭：此浏览器未向页面提供摄像头。请试用 Chrome、Edge 或 Firefox。",
+  "sonichead.say.failed": "头部追踪已关闭：人脸追踪未能启动。声音仍可正常使用；重新开启“转头听声”可重试。"
+}

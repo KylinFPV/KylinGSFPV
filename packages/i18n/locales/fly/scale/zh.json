@@ -1,0 +1,17 @@
+{
+  "scale.title": "场景大小",
+  "scale.smaller": "缩小场景（÷1.1）",
+  "scale.larger": "放大场景（×1.1）",
+  "scale.reset": "重置",
+  "scale.resetAria": "恢复到扫描原始大小，以无人机为中心",
+  "scale.toast": "场景大小 x{x}",
+  "scale.toastLimit": "场景大小 x{x}（已达上限）",
+  "scale.voxel": "碰撞墙体：{cm} cm 方块",
+  "scale.voxelCoarse": "碰撞墙体：{cm} cm 方块 — 较粗糙：可能还没碰到看到的物体就炸机",
+  "scale.voxelCoarseM": "碰撞墙体：{m} m 方块 — 较粗糙：可能还没碰到看到的物体就炸机",
+  "scale.pushed": "缩小后的场景把无人机卡进墙里：已移到最近的空位",
+  "set.scene.transform": "场景大小",
+  "set.scene.transform.help": "有些扫描不是真实米制，无人机会显得过大或过小。也可以把房间放大成蚊子视角，把椅子当房子飞。范围 x0.25 到 x100，以无人机为中心；飞行中按 [ 和 ] 调整，每次 x1.1，按住 Shift 为 x2。每个场景单独保存。",
+  "scale.macroHint": "此场景以 x{x} 开局，是场景作者设定的大小。小场景（植物、玩具、昆虫）常这样放大，方便像大建筑一样飞。可在暂停菜单的“场景大小”行更改，或用键盘 [ 和 ]。",
+  "scale.macroHint.ok": "知道了"
+}

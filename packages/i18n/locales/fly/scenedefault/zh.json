@@ -1,0 +1,11 @@
+{
+  "scenedefault.menu": "保存为此场景的默认值",
+  "scenedefault.saved": "已将你当前的飞行设置（碰撞墙体、悬浮体素清理、场景大小、碰撞限高、风）保存为此场景在目录草稿中的默认值。请到管理页发布草稿。",
+  "scenedefault.keptScale": "场景大小 x{s} 超出目录允许的 x0.25 到 x100，场景将保持自身大小。",
+  "scenedefault.keptWind": "该地点的实时风况是当天天气，不是默认值：场景保持自身风设置。",
+  "scenedefault.keptWindOff": "你的风设置已关闭，这是你所有场景的个人设置，不是此场景的：场景保持自身风设置。",
+  "scenedefault.fail.not-in-catalogue": "此场景不在目录中。请先在管理页添加。",
+  "scenedefault.fail.session": "管理员会话已过期。请在管理页登录后重试。",
+  "scenedefault.fail.refused": "服务器未接受草稿，未保存任何内容。",
+  "scenedefault.fail.network": "无法连接服务器，未保存任何内容。"
+}

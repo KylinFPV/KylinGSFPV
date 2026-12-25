@@ -1,0 +1,15 @@
+{
+  "set.camera.fpvLink": "Задержка FPV-связи",
+  "set.camera.fpvLink.help": "Имитирует задержку между камерой и очками и между стиками и дроном. Выберите свою FPV-систему, чтобы привыкнуть к её задержке; «Выкл.» ничего не добавляет.",
+  "set.camera.fpvLink.opt.off": "Выкл.",
+  "set.camera.fpvLink.opt.analog": "Аналог (20 + 7 мс)",
+  "set.camera.fpvLink.opt.hdzero": "HDZero (15 + 7 мс)",
+  "set.camera.fpvLink.opt.walksnail": "Walksnail (25 + 7 мс)",
+  "set.camera.fpvLink.opt.djiO3": "DJI O3 (30 + 7 мс)",
+  "set.camera.fpvLink.opt.djiO4": "DJI O4 (28 + 7 мс)",
+  "set.camera.fpvLink.opt.custom": "Своя",
+  "set.camera.linkVideoMs": "Задержка видео",
+  "set.camera.linkVideoMs.help": "От камеры до очков: картинка и данные полёта на экране показывают полёт с этой задержкой. Изменение здесь выбирает «Своя».",
+  "set.camera.linkControlMs": "Задержка управления",
+  "set.camera.linkControlMs.help": "От стиков до дрона: движения стиков доходят до дрона с этой задержкой. Изменение здесь выбирает «Своя»."
+}

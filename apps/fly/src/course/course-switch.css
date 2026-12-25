@@ -1,0 +1,20 @@
+/* lane m87-default-page: the top row's Course on/off and the window 'Courses of this scene' (course/course-switch.ts) */
+.top-actions .btn.course-switch { display: inline-flex; align-items: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 6px 10px; color: #9ca3af; }
+.top-actions .btn.course-switch[hidden] { display: none; }
+.top-actions .btn.course-switch.on { border-color: rgba(251, 191, 36, .7); color: #fde68a; }
+.top-actions .btn.course-switch svg { flex: none; }
+@media (max-width: 640px), (max-height: 500px) {
+    .top-actions .course-switch-label { display: none; }
+}
+body.touch-on .top-actions .course-switch-label { display: none; }
+
+.panel.course-list { width: min(440px, calc(100vw - 24px)); max-height: calc(100vh - 24px); display: flex; flex-direction: column; }
+.panel.course-list .panel-body { overflow-y: auto; }
+.course-list-rows { display: flex; flex-direction: column; gap: 6px; }
+.course-list-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; min-height: 44px; padding: 8px 12px; text-align: left;
+    background: rgba(255, 255, 255, .06); color: inherit; border: 1px solid rgba(255, 255, 255, .15); border-radius: 6px; font: inherit; cursor: pointer; }
+.course-list-row:hover, .course-list-row:focus-visible { background: rgba(255, 255, 255, .14); }
+.course-list-row.default { border-color: rgba(251, 191, 36, .7); }
+.course-list-name { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.course-list-facts { grid-column: 1; font-size: 14px; color: #cbd5e1; }
+.course-list-default { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 13px; color: #fde68a; }

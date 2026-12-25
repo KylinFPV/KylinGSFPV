@@ -1,0 +1,4 @@
+{
+  "note": "默认不加载外部场景；可自行配置 SuperSplat 链接。 / No external scene opens by default; configure a SuperSplat link if desired.",
+  "defaultScene": ""
+}

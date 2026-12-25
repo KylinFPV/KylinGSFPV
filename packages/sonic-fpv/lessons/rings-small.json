@@ -1,0 +1,92 @@
+{
+  "assists": {
+    "altitude": "hold",
+    "autoArm": true,
+    "control": "velocity",
+    "maxClimbMps": 1,
+    "maxSpeedMps": 2.5,
+    "maxYawDps": 90,
+    "onTouch": "bump"
+  },
+  "attemptLimitS": 150,
+  "checkpoints": [],
+  "fastPath": false,
+  "format": "shramko-sonic-lesson/2",
+  "goals": [
+    {
+      "gateIds": "all",
+      "inOrder": true,
+      "kind": "pass-gates"
+    }
+  ],
+  "id": "rings-small",
+  "intro": [
+    {
+      "key": "lesson.rings-small.intro.1"
+    },
+    {
+      "key": "lesson.rings-small.intro.2"
+    },
+    {
+      "key": "lesson.rings-small.goal.1"
+    }
+  ],
+  "layers": {
+    "hazardVoices": 2,
+    "heightBandM": null,
+    "on": [
+      "safety",
+      "height",
+      "target",
+      "room",
+      "voice"
+    ]
+  },
+  "module": 5,
+  "order": 22,
+  "pass": {
+    "attempts": 3,
+    "blocking": true,
+    "maxTouches": null,
+    "required": 3
+  },
+  "speech": {
+    "hints": [
+      {
+        "key": "lesson.rings-small.hint.1"
+      }
+    ],
+    "pass": {
+      "key": "lesson.rings-small.pass"
+    },
+    "retry": {
+      "key": "lesson.rings-small.retry"
+    }
+  },
+  "start": {
+    "pos": [0, 2.5, 11.75],
+    "yawDeg": 0
+  },
+  "title": {
+    "key": "lesson.rings-small.title"
+  },
+  "version": 2,
+  "world": {
+    "kind": "analytic",
+    "spec": {
+      "generator": "rings",
+      "params": {
+        "aheadM": 5,
+        "depthM": 26.5,
+        "gateY": 2.5,
+        "heightM": 4.5,
+        "layout": "line",
+        "sizes": [3, 2, 1.5, 1],
+        "spacingM": 5,
+        "widthM": 9
+      },
+      "seed": 0,
+      "version": 2
+    }
+  }
+}

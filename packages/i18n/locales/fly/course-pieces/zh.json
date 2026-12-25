@@ -1,0 +1,23 @@
+{
+  "course.piece.warn.sharpTurn": "进入穿越门 {gate} 的转弯太急",
+  "course.piece.warn.tooClose": "穿越门 {gate} 距穿越门 {other} 太近",
+  "course.piece.warn.wallInOpening": "穿越门 {gate} 的门口有墙体",
+  "course.piece.warn.legLong": "穿越门 {gate} 到穿越门 {other} 超过 {max} m",
+  "course.piece.warn.legWall": "从穿越门 {gate} 到穿越门 {other} 的路线穿过墙体",
+  "course.piece.warn.legWallStart": "从起点到穿越门 {other} 的路线穿过墙体",
+  "course.piece.ask": "放在这里？",
+  "course.piece.keep": "保留",
+  "course.piece.putBack": "放回（Ctrl+Z）",
+  "course.piece.close": "关闭：穿越门留在这里",
+  "course.piece.kept": "已保留在你放置的位置。问题消除前，穿越门 {gate} 保持橙色。",
+  "course.piece.more": "还有 {n} 个",
+  "course.piece.addTitle": "添加什么",
+  "course.piece.addClose": "关闭：不添加",
+  "course.piece.item.gate": "穿越门",
+  "course.piece.item.doubleVertical": "竖向双门",
+  "course.piece.item.tripleVertical": "竖向三门",
+  "course.piece.item.doubleHorizontal": "横向双门",
+  "course.piece.item.tripleHorizontal": "横向三门",
+  "course.piece.hint": "点击放置位置：{piece}（Esc：不添加）",
+  "course.piece.added": "已添加{piece}：穿越门 {from} 到 {to}。从穿越门 {from} 飞入，掉头，再穿过下一个。"
+}

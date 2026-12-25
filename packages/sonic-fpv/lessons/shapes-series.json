@@ -1,0 +1,94 @@
+{
+  "assists": {
+    "altitude": "hold",
+    "autoArm": true,
+    "control": "velocity",
+    "maxClimbMps": 1.5,
+    "maxSpeedMps": 3,
+    "maxYawDps": 90,
+    "onTouch": "bump"
+  },
+  "attemptLimitS": 120,
+  "checkpoints": [],
+  "fastPath": false,
+  "format": "shramko-sonic-lesson/2",
+  "goals": [
+    {
+      "gateIds": "all",
+      "inOrder": true,
+      "kind": "pass-gates"
+    }
+  ],
+  "id": "shapes-series",
+  "intro": [
+    {
+      "key": "lesson.shapes-series.intro.1"
+    },
+    {
+      "key": "lesson.shapes-series.intro.2"
+    },
+    {
+      "key": "lesson.shapes-series.goal.1"
+    }
+  ],
+  "layers": {
+    "hazardVoices": 2,
+    "heightBandM": null,
+    "on": [
+      "safety",
+      "height",
+      "target",
+      "shape",
+      "room",
+      "voice"
+    ]
+  },
+  "module": 6,
+  "order": 30,
+  "pass": {
+    "attempts": 3,
+    "blocking": false,
+    "maxTouches": null,
+    "required": 2
+  },
+  "speech": {
+    "hints": [
+      {
+        "key": "lesson.shapes-series.hint.1"
+      }
+    ],
+    "pass": {
+      "key": "lesson.shapes-series.pass"
+    },
+    "retry": {
+      "key": "lesson.shapes-series.retry"
+    }
+  },
+  "start": {
+    "pos": [0, 3, 13.75],
+    "yawDeg": 0
+  },
+  "title": {
+    "key": "lesson.shapes-series.title"
+  },
+  "version": 2,
+  "world": {
+    "kind": "analytic",
+    "spec": {
+      "generator": "squares",
+      "params": {
+        "aheadM": 5.5,
+        "count": 4,
+        "depthM": 30.5,
+        "heightM": 5.2,
+        "layout": "turn",
+        "sizeM": 3,
+        "spacingM": 6,
+        "turnDeg": 15,
+        "widthM": 10
+      },
+      "seed": 0,
+      "version": 2
+    }
+  }
+}

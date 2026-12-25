@@ -1,0 +1,16 @@
+{
+  "menu.level.ask": "¿Has volado FPV antes?",
+  "menu.level.first": "Nunca. Que sea sencillo",
+  "menu.level.first.hint": "Pocos botones, y el dron te ayuda a volar.",
+  "menu.level.sim": "Sí, en otros simuladores o de verdad",
+  "menu.level.sim.hint": "Modo de vuelo, rates, ángulo de cámara y tu radio, con los nombres que conoces.",
+  "menu.level.expert": "Muéstramelo todo",
+  "menu.level.expert.hint": "Todos los botones y todos los ajustes a la vez.",
+  "menu.level.later": "Puedes cambiarlo cuando quieras: Ajustes, Pantalla, Menú.",
+  "menu.level.camera": "Ángulo de la cámara: la tecla {key} abre {settings}, luego {group}, {row}.",
+  "menu.more": "Más ({n})",
+  "menu.showAll": "Mostrar siempre todo",
+  "menu.settings.showAll": "Mostrar todos los ajustes ({n} más)",
+  "menu.settings.inFull": "En el menú completo",
+  "menu.settings.changed": "Cambiado"
+}

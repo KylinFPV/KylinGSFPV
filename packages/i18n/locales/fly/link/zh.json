@@ -1,0 +1,6 @@
+{
+  "link.line": "每 {ms} ms 上报一次 · 抖动 {jitter} ms · 最大间隔 {gap} ms",
+  "link.f3": "控制器：每秒 {hz} 次上报 · 每 {ms} ms 一次 · 抖动 {jitter} ms · 最大间隔 {gap} ms",
+  "link.note.slow": "上报较慢：每 {ms} ms 才一次，最大间隔达 {gap} ms。如果遥控器是无线（蓝牙）连接，换 USB 线会更快。",
+  "link.note.bursty": "上报成批到达，最大间隔 {gap} ms。如果遥控器是无线（蓝牙）连接，换 USB 线会更快。"
+}

@@ -1,0 +1,65 @@
+/* The helper's recording panel and the survey of Fly by Sound (apps/fly/src/sonic-session). Outside #ui, so plain fixed boxes;
+   the colours are the page's own variables (fly.css :root). Nothing here is drawn while the sound mode is off: the
+   toggle button is hidden until the mode runs. */
+.sonicrec-toggle { position: fixed; right: 14px; bottom: 14px; z-index: 30; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line, #1f2630); background: var(--panel, rgba(12,14,18,.92)); color: var(--fg, #e8eaed); font: 600 14px/1.2 system-ui, sans-serif; cursor: pointer; }
+.sonicrec-toggle[hidden], .sonicrec-panel[hidden] { display: none; }
+.sonicrec-toggle:hover { border-color: #334155; }
+.sonicrec-toggle:focus-visible, .sonicrec-panel button:focus-visible, .sonicrec-panel input:focus-visible, .sonicrec-panel select:focus-visible { outline: 2px solid var(--accent, #4ade80); outline-offset: 2px; }
+.sonicrec-toggle::before { content: "\25cf  "; color: var(--muted, #9aa3ad); }
+.sonicrec-toggle.recording { border-color: var(--bad, #f87171); }
+.sonicrec-toggle.recording::before { color: var(--bad, #f87171); }
+.sonicrec-panel { position: fixed; right: 14px; bottom: 68px; z-index: 31; box-sizing: border-box; width: min(460px, calc(100vw - 28px)); max-height: calc(100vh - 92px); overflow: auto; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line, #1f2630); background: var(--panel, rgba(12,14,18,.97)); color: var(--fg, #e8eaed); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.sonicrec-panel h2 { margin: 0; font-size: 17px; }
+.sonicrec-panel h3 { margin: 14px 0 6px; font-size: 15px; }
+.sonicrec-head { display: flex; justify-content: space-between; align-items: center; }
+.sonicrec-x { width: 44px; height: 44px; border: 0; background: transparent; color: var(--fg, #e8eaed); font-size: 24px; cursor: pointer; }
+.sonicrec-status { margin: 8px 0 2px; font-weight: 600; }
+.sonicrec-clock, .sonicrec-voice, .sonicrec-help, .sonicrec-note, .sonicrec-state { margin: 2px 0; color: var(--muted, #9aa3ad); font-size: 13px; }
+.sonicrec-note { color: var(--warn, #fbbf24); }
+.sonicrec-message { min-height: 20px; margin: 8px 0 0; }
+.sonicrec-actions { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
+.sonicrec-panel .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line, #1f2630); background: var(--bg2, #0e1116); color: var(--fg, #e8eaed); font: inherit; cursor: pointer; }
+.sonicrec-panel .btn.primary { background: var(--accent, #4ade80); color: var(--accent-ink, #052e16); border-color: var(--accent, #4ade80); font-weight: 600; }
+.sonicrec-panel .btn[disabled] { opacity: .45; cursor: not-allowed; }
+.sonicrec-panel .btn[hidden] { display: none; }
+.sonicrec-panel fieldset { margin: 10px 0; padding: 8px 12px 10px; border: 1px solid var(--line, #1f2630); border-radius: 10px; }
+.sonicrec-panel fieldset[hidden] { display: none; }
+.sonicrec-panel legend { padding: 0 6px; color: var(--muted, #9aa3ad); font-size: 13px; }
+.sonicrec-panel label { display: block; margin: 8px 0 3px; }
+.sonicrec-panel input[type="text"], .sonicrec-panel select { box-sizing: border-box; width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line, #1f2630); border-radius: 8px; background: #0b0e12; color: var(--fg, #e8eaed); font: inherit; }
+.sonicrec-panel input[type="checkbox"] { width: 20px; height: 20px; margin-right: 6px; vertical-align: -4px; accent-color: var(--accent, #4ade80); }
+.sonicrec-sessions { list-style: none; margin: 0; padding: 0; }
+.sonicrec-session { padding: 8px 0; border-bottom: 1px dashed var(--line, #1f2630); }
+.sonicrec-empty { color: var(--muted, #9aa3ad); }
+.sonicrec-buttons { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+/* the survey: a dialog of its own over the flight while the questions run (survey-ui.ts) */
+.sonicrec-survey { position: fixed; left: 50%; top: 50%; z-index: 40; box-sizing: border-box; width: min(520px, calc(100vw - 28px)); max-height: calc(100vh - 28px); overflow: auto; transform: translate(-50%, -50%); padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line, #1f2630); background: var(--panel, rgba(12,14,18,.97)); color: var(--fg, #e8eaed); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.sonicrec-survey[hidden] { display: none; }
+.sonicrec-survey h2 { margin: 0 0 4px; font-size: 17px; }
+.sonicrec-survey .sonicrec-q { margin: 8px 0; font-size: 17px; font-weight: 600; }
+.sonicrec-survey .sonicrec-options { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.sonicrec-survey .sonicrec-anchors { display: flex; justify-content: space-between; gap: 12px; color: var(--muted, #9aa3ad); font-size: 13px; }
+.sonicrec-survey .btn { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line, #1f2630); background: var(--bg2, #0e1116); color: var(--fg, #e8eaed); font: inherit; cursor: pointer; }
+.sonicrec-survey .btn.primary { background: var(--accent, #4ade80); color: var(--accent-ink, #052e16); border-color: var(--accent, #4ade80); font-weight: 600; }
+.sonicrec-survey .btn:focus-visible { outline: 2px solid var(--accent, #4ade80); outline-offset: 2px; }
+.sonicrec-survey .sonicrec-listening { color: var(--bad, #f87171); font-weight: 600; }
+/* the replay of a recording, a section of the panel (replay-view.ts) */
+.sonicrec-toggle.replaying { border-color: var(--accent, #4ade80); }
+.sonicrec-toggle.replaying::before { color: var(--accent, #4ade80); }
+.sonicrec-replay { margin: 12px 0; padding: 4px 12px 10px; border: 1px solid var(--line, #1f2630); border-radius: 10px; }
+.sonicrec-replay[hidden], .sonicrec-replay [hidden] { display: none; }
+.sonicrec-replay-title { margin: 2px 0; font-weight: 600; }
+.sonicrec-replay-status { margin: 6px 0; }
+.sonicrec-replay-status.bad { color: var(--warn, #fbbf24); }
+.sonicrec-replay-notes { margin: 4px 0 8px; padding-left: 20px; color: var(--muted, #9aa3ad); font-size: 13px; }
+.sonicrec-replay-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+.sonicrec-replay-pos { flex: 1 1 140px; min-width: 120px; min-height: 44px; accent-color: var(--accent, #4ade80); }
+.sonicrec-replay-time { min-width: 5.5em; font-variant-numeric: tabular-nums; }
+.sonicrec-replay-more summary { cursor: pointer; min-height: 32px; color: var(--muted, #9aa3ad); font-size: 13px; }
+.sonicrec-replay-details { margin: 4px 0 0; white-space: pre-wrap; word-break: break-word; font: 12px/1.4 ui-monospace, Consolas, monospace; color: var(--muted, #9aa3ad); }
+@media (max-width: 640px) { .sonicrec-toggle { bottom: 70px; } .sonicrec-panel { bottom: 124px; max-height: calc(100vh - 148px); } }
+/* v13-int review K5: with touch sticks (a phone, a tablet) the toggle stands right over the right stick (min(40vw, 220px) square, its bottom
+   max(24px, the home bar) up), 8 px clear of it, never on it; the panel opens over the toggle (the stack over the sticks makes room: sonic.css,
+   look.css) */
+body.touch-on .sonicrec-toggle { bottom: calc(max(24px, env(safe-area-inset-bottom)) + min(40vw, 220px) + 8px); }
+body.touch-on .sonicrec-panel { bottom: calc(max(24px, env(safe-area-inset-bottom)) + min(40vw, 220px) + 62px); max-height: calc(100vh - max(24px, env(safe-area-inset-bottom)) - min(40vw, 220px) - 86px); }

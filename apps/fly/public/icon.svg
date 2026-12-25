@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="KgFPV">
+  <title>KgFPV</title>
+  <rect width="128" height="128" rx="22" fill="#101827"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">
+    <text x="64" y="61" font-size="57"><tspan fill="#ffffff">K</tspan><tspan fill="#38bdf8">g</tspan></text>
+    <text x="64" y="103" font-size="30" fill="#ffffff">FPV</text>
+  </g>
+</svg>

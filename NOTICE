@@ -1,0 +1,87 @@
+KylinGSFPV
+基于 Andrii Shramko 的 ShramkoGSFPV v0.1.0，由 KylinFPV 维护。随附 sonic-fpv 源码遵循 MIT 许可。
+Based on ShramkoGSFPV v0.1.0 by Andrii Shramko. Maintained by KylinFPV. The bundled sonic-fpv source is MIT licensed.
+
+主页通过 SuperSplat 和知天下官方网站的图标 URL 标识场景来源，并非官方合作或背书。应用不随附这两个平台的标识图片，离线时显示通用来源缩写。
+The home page references the official SuperSplat and Zhitianxia website favicon URLs solely to identify scene sources; this does not imply partnership or endorsement. Those logo images are not bundled; generic provider initials appear when offline.
+
+知天下第三方 WASM 组件和多云、日落两张天空盒图片的再分发许可尚未确认，仅供本地评估。使用或录制场景前，请确认已获得相应授权。
+
+Redistribution rights for the third-party Zhitianxia WASM component and the partly cloudy and sunset skyboxes remain unconfirmed. These assets are for local evaluation only. Check permissions before using or recording a scene.
+
+ShramkoGSFPV
+Copyright (c) 2026 Andrii Shramko
+https://github.com/AndriiShramko/ShramkoGSFPV
+https://www.linkedin.com/in/andrii-shramko/
+
+This product was conceived, designed and is maintained by Andrii Shramko.
+Redistributions must keep this notice and the LICENSE file.
+
+------------------------------------------------------------------------
+Third-party software
+------------------------------------------------------------------------
+
+PlayCanvas Engine
+  https://github.com/playcanvas/engine
+  MIT License, Copyright (c) PlayCanvas Ltd.
+
+SuperSplat Viewer (@playcanvas/supersplat-viewer)
+  https://github.com/playcanvas/supersplat-viewer
+  MIT License, Copyright (c) 2011-2026 PlayCanvas Ltd.
+  The measurement harness in tools/probe/ runs inside a checkout of this
+  project and uses its collision module. Vendored files (release v1.35.0,
+  commit e669b5d785a80571763bdf272849bcb8e50a5eb8), unchanged logic:
+    packages/collision/src/vendor/collision.ts
+    packages/collision/src/vendor/voxel-collision.ts
+    packages/collision/src/vendor/find-spawn.ts
+  License text: packages/collision/LICENSE-supersplat-viewer
+  Local changes: packages/collision/UPSTREAM.md
+  The stochastic splat renderer with temporal accumulation (release v1.38.0,
+  commit 88482a6e4a145520cddf4d9c3d9e00481ae558c1), vendored under
+  packages/render-pc/src/vendor/supersplat-viewer/ (14 files from src/render/
+  and shaders/, plus two small stand-ins of ours for picker.ts and the direct
+  splat source). Changes are marked "GSFPV:" in the source.
+  License text: packages/render-pc/src/vendor/supersplat-viewer/LICENSE-supersplat-viewer
+  Local changes: packages/render-pc/src/vendor/supersplat-viewer/UPSTREAM.md
+
+splat-transform (@playcanvas/splat-transform)
+  https://github.com/playcanvas/splat-transform
+  MIT License, Copyright (c) PlayCanvas Ltd.
+
+fdlibm / musl libc (algorithms and coefficients ported in
+packages/sim-core/src/dmath.ts)
+  fdlibm: Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+  Developed at SunPro, a Sun Microsystems, Inc. business. Permission to use,
+  copy, modify, and distribute this software is freely granted, provided that
+  this notice is preserved.
+  musl libc: MIT License, Copyright (c) 2005-2020 Rich Felker, et al.
+
+------------------------------------------------------------------------
+Acknowledgements
+------------------------------------------------------------------------
+
+SplatFPV (https://github.com/Rouf0x/splatfpv, MIT) showed that browser FPV
+flight through Gaussian splats is possible. No code from it is included.
+
+Rate curve formulas and PID scaling constants were read from Betaflight 4.5.1
+(GPL-3.0) and re-implemented; no Betaflight code is copied into this
+repository. Reference values in packages/sim-core/test/vectors/ were produced
+by compiling the Betaflight functions in a harness kept outside this
+repository; only the resulting numbers are included. See docs/PROVENANCE.md.
+
+------------------------------------------------------------------------
+Scene content
+------------------------------------------------------------------------
+
+3D scenes are loaded at runtime from their publishers and are NOT part of
+this repository. They remain the property of their authors and are shown
+with the author's name and license.
+
+------------------------------------------------------------------------
+Supporters
+------------------------------------------------------------------------
+
+Names, photos and reviews on the supporters pages of the site
+(packages/i18n/locales/supporters/people.json, apps/site/public/media/
+supporters/) belong to the people shown. They are NOT covered by the MIT
+license of this repository and are removed on request.

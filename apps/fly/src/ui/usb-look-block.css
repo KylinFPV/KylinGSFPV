@@ -1,0 +1,5 @@
+/* The DJI Goggles verdict of the USB look (lane p-goggles): the link to Shramko Goggles Link and the small report link are
+   targets of at least 44 px; the text may wrap and nothing is cut at 844x390 or 1366x768. */
+.usb-look .usb-goggles-link { min-height: 44px; white-space: normal; text-align: center; }
+.usb-look .usb-small-link { min-height: 44px; padding: 6px 4px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; text-align: left; }
+.usb-look .usb-small-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

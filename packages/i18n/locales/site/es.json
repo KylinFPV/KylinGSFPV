@@ -1,0 +1,1373 @@
+{
+  "meta": {
+    "title": "ShramkoGSFPV — simulador FPV sobre escaneos 3D reales, en el navegador",
+    "description": "Simulador FPV gratuito y de código abierto en tu navegador: vuela más de 1300 escaneos Gaussian Splatting reales de SuperSplat, encógete para volar una habitación como una ciudad, choca contra paredes reales y usa tu emisora por USB. Sin instalar nada.",
+    "ogTitle": "Vuela un dron FPV por escaneos 3D reales, directamente en tu navegador"
+  },
+  "nav": {
+    "skip": "Ir al contenido",
+    "home": "ShramkoGSFPV — inicio",
+    "sections": "Secciones",
+    "language": "Idioma",
+    "fly": "Volar ya",
+    "flySound": "Fly by Sound",
+    "goggles": "DJI Goggles 3",
+    "anchors": {
+      "locations": "Lugares",
+      "features": "Funciones",
+      "how": "Cómo funciona",
+      "real": "Física",
+      "numbers": "Cifras",
+      "scenes": "Escaneos",
+      "radios": "Emisoras",
+      "faq": "Preguntas",
+      "contact": "Contacto"
+    }
+  },
+  "hero": {
+    "eyebrow": "Simulador FPV de código abierto · licencia MIT",
+    "h1": "Vuela un dron FPV por escaneos 3D reales, directamente en tu navegador",
+    "sub": "ShramkoGSFPV convierte más de 1300 escaneos Gaussian Splatting de SuperSplat en lugares por los que puedes volar: habitaciones, calles y jardines reales con paredes contra las que te estrellas de verdad, rates y PID al estilo Betaflight y tu propia emisora por USB o sticks táctiles. Sin instalar nada.",
+    "cta": "Volar ya, sin instalar",
+    "ctaNote": "Funciona mejor en Chrome o Edge de escritorio con WebGPU.",
+    "paste": {
+      "label": "O pega un enlace de SuperSplat",
+      "placeholder": "https://superspl.at/scene/…",
+      "button": "Abrir escena",
+      "hint": "Un enlace a la escena, un enlace superspl.at/s?id= o solo el id de la escena.", "empty": "Primero pega un enlace de SuperSplat o el id de una escena."
+    },
+    "facts": ["Más de 1300 escaneos con paredes", "Escala de la escena de ×0,25 a ×100", "WebGPU y PlayCanvas", "Rates contrastados con Betaflight 4.5.1", "Colisión por barrido de vóxeles", "Licencia MIT"]
+  },
+  "features": {
+    "eyebrow": "Qué puedes configurar",
+    "h2": "Todo lo que ya puedes ajustar, y lo que viene",
+    "lead": "Emisoras, drones, física, escenas y vídeo: cada opción que ya funciona en el sitio, lo que se está construyendo ahora mismo y lo que llega después.",
+    "status": { "done": "Hecho", "progress": "En desarrollo", "planned": "Previsto" },
+    "count": { "done": "hechas", "progress": "en desarrollo", "planned": "previstas" },
+    "nowTitle": "Disponible ahora",
+    "nowNote": "«Hecho» significa que ya puedes usarlo en el sitio. Cómo se probó cada dispositivo: <link>Compatible con tu emisora</link>.",
+    "groups": {
+      "radio": "Emisora y calibración",
+      "controls": "Controles y modos de vuelo",
+      "drone": "Dron y ajuste fino",
+      "crash": "Gravedad, choques y reaparición",
+      "camera": "Cámara, vista y vídeo",
+      "scenes": "Escenas y SuperSplat",
+      "walls": "Paredes y rejilla de vóxeles",
+      "settings": "Ajustes, estadísticas y datos de vuelo"
+    },
+    "more": "Más",
+    "pilot": "Idea de un piloto",
+    "progressTitle": "En desarrollo",
+    "progressNote": "Se construye ahora.",
+    "plannedTitle": "Previsto",
+    "plannedNote": "Aceptado y en cola para las próximas versiones.",
+    "empty": "Ahora mismo no hay nada aquí.",
+    "suggest": "¿Tienes una idea para el simulador?",
+    "suggestNote": "Las ideas aceptadas entran en esta lista con la marca «Idea de un piloto», sin nombres.",
+    "suggestLink": "Propón una idea"
+  },
+  "how": {
+    "eyebrow": "Cómo funciona",
+    "h2": "Tres pasos del escaneo al aire",
+    "lead": "Sin cuenta y sin descargas. La escena llega en streaming directamente de SuperSplat a tu navegador.",
+    "steps": [
+      { "t": "Elige un escaneo", "d": "Elige uno de los más de 1300 escaneos con paredes de la pestaña SuperSplat del simulador, uno de Andrii o pega el enlace de cualquier escena pública de SuperSplat." },
+      { "t": "Conecta tus mandos", "d": "Enchufa una emisora EdgeTX en modo joystick USB (WebHID), usa un mando de consola o vuela con sticks táctiles." },
+      { "t": "Calibra, arma y vuela", "d": "Mueve los sticks una vez para calibrar, arma con el acelerador abajo del todo, como en un dron de verdad, y a volar." }
+    ]
+  },
+  "real": {
+    "eyebrow": "Por qué se siente real",
+    "h2": "Un dron que se comporta como el que tienes en las manos",
+    "lead": "Un modelo de vuelo propio, con cuatro motores, un mezclador y un PID de rates, que vuela dentro de la geometría real del escaneo.",
+    "items": [
+      { "t": "Las paredes son sólidas", "d": "En cada paso de la física se hace un barrido del cuerpo del dron contra los datos de colisión en vóxeles del escaneo, así que un dron rápido no puede colarse por una pared fina entre dos fotogramas." },
+      { "t": "Un choque es un choque", "d": "Si golpeas algo con fuerza, el dron da vueltas y suelta piezas. Si rozas una pared con suavidad, se desliza a lo largo de ella." },
+      { "t": "Tus rates, las fórmulas de Betaflight", "d": "Las curvas de rates Betaflight, Actual, KISS y Raceflight coinciden con el propio código de Betaflight 4.5.1 con error 0 en 1880 puntos, ambos calculados en doble precisión (en float32 difieren como mucho 0,00063 °/s)." },
+      { "t": "Repeticiones fiables", "d": "Los vuelos se graban como entradas de los sticks y se reproducen de forma determinista: las mismas entradas dan siempre el mismo vuelo." },
+      { "t": "La gravedad es un ajuste", "d": "Tierra, Luna, Marte o gravedad cero. En la Luna el mismo dron se vuelve nerviosísimo; el interruptor «mantener la relación empuje-peso» lo doma." }
+    ],
+    "craft": {
+      "eyebrow": "Dron por defecto",
+      "title": "Clase BetaFPV Pavo20 Pro, 3S",
+      "sub": "Cada cifra indica de dónde sale.",
+      "rows": [
+        { "k": "Distancia entre ejes", "v": "93,7 mm", "src": "manufacturer" },
+        { "k": "Motores", "v": "LAVA 1104 7200KV", "src": "manufacturer" },
+        { "k": "Peso", "v": "70,1 g · 108 g con O3", "src": "measured" },
+        { "k": "Relación empuje-peso", "v": ">5:1", "src": "claim" },
+        { "k": "Peso de la batería", "v": "≈ 45 g", "src": "estimate" },
+        { "k": "Tamaño de los ductos", "v": "≈ 30 mm de radio", "src": "estimate" }
+      ],
+      "src": {
+        "manufacturer": "fabricante",
+        "measured": "medido por Oscar Liang",
+        "claim": "dato del fabricante",
+        "estimate": "estimación"
+      },
+      "note": "«Clase» significa que las cifras siguen especificaciones y mediciones públicas. BetaFPV no respalda este preset."
+    }
+  },
+  "tune": {
+    "eyebrow": "Catálogo de ajustes",
+    "h2": "Cada ajuste, tecla y dron, con su valor por defecto y su rango",
+    "lead": "Se genera en cada versión a partir del esquema de ajustes del propio simulador: exactamente lo que puedes cambiar hoy, sin promesas ni inventos. Busca o filtra por grupo.",
+    "count": {
+      "settings": "ajustes",
+      "groups": "grupos",
+      "keys": "teclas",
+      "drones": "drones",
+      "rateTypes": "tipos de curva de rates",
+      "modes": "modos de vuelo"
+    },
+    "search": {
+      "label": "Buscar en los ajustes",
+      "placeholder": "FOV, gravedad, PID…",
+      "clear": "Borrar la búsqueda"
+    },
+    "filter": {
+      "label": "Grupos",
+      "all": "Todos"
+    },
+    "shown": "Mostrados: {n} de {total}",
+    "empty": "Ningún ajuste coincide con esta búsqueda. Prueba otra palabra.",
+    "default": "Por defecto",
+    "range": "Rango",
+    "options": "Opciones",
+    "preset": "del preset del dron",
+    "scope": {
+      "drone": "Por dron",
+      "scene": "Por escena"
+    },
+    "scopeNote": "Los valores «por dron» se guardan por separado para cada dron, y los «por escena», para cada escaneo.",
+    "adv": "Avanzado",
+    "open": "Abrir en el simulador",
+    "keys": {
+      "title": "Atajos de teclado",
+      "note": "En el simulador, cada tecla aparece junto a su opción del menú.",
+      "flying": "Volar con el teclado",
+      "flyingNote": "¿Sin radio? Estas teclas son los sticks."
+    },
+    "drones": {
+      "title": "{n} presets de drones",
+      "note": "Cada número indica de dónde viene: fabricante, medición independiente o estimación.",
+      "fly": "Volar este dron",
+      "default": "por defecto",
+      "tuneNote": "Hechos con cifras publicadas y estimaciones. ¿Vuelas uno de ellos de verdad y aquí se siente distinto? Envía tu diff all de Betaflight, un log de blackbox y unas palabras con el formulario Física del dron del simulador, o pide allí un dron que falte.",
+      "tune": "Ayuda a ajustarlo"
+    },
+    "footer": {
+      "note": "Generado el {date} a partir del esquema de ajustes. Un ajuste que aún se está construyendo aparecerá aquí el día en que se publique.",
+      "docs": "La lista completa en GitHub",
+      "cta": "Pruébalos en el simulador"
+    },
+    "text": {
+      "count": {
+        "settings": { "one": "ajuste", "few": "ajustes", "many": "ajustes", "other": "ajustes" },
+        "groups": { "one": "grupo", "few": "grupos", "many": "grupos", "other": "grupos" },
+        "keys": { "one": "tecla", "few": "teclas", "many": "teclas", "other": "teclas" },
+        "drones": { "one": "dron", "few": "drones", "many": "drones", "other": "drones" },
+        "rateTypes": { "one": "tipo de curva de rates", "few": "tipos de curva de rates", "many": "tipos de curva de rates", "other": "tipos de curva de rates" },
+        "modes": { "one": "modo de vuelo", "few": "modos de vuelo", "many": "modos de vuelo", "other": "modos de vuelo" }
+      },
+      "prefs": {
+        "on": "Activado",
+        "off": "Desactivado",
+        "fromPreset": "del preset del dron",
+        "unit": {
+          "s": "s",
+          "ms": "ms",
+          "m": "m",
+          "mps": "m/s",
+          "mps2": "m/s²",
+          "min": "min",
+          "blocks": "bloques",
+          "per_s": "1/s"
+        }
+      },
+      "group": {
+        "flight": "Vuelo",
+        "crash": "Choques y reaparición",
+        "camera": "Cámara",
+        "display": "Pantalla",
+        "input": "Controles",
+        "drone": "Dron y física",
+        "tune": "Ajuste fino",
+        "scenes": "Escenas",
+        "voxels": "Rejilla de vóxeles",
+        "recording": "Grabación"
+      },
+      "keys": {
+        "pause": {
+          "toggle": "Pausa / continuar"
+        },
+        "respawn": {
+          "start": "Volver al inicio",
+          "rewind": "Retroceder 5 s"
+        },
+        "crash": {
+          "keep": "Mantener los restos (sin reaparición automática)"
+        },
+        "scene": {
+          "next": "Siguiente escena",
+          "random": "Escena aleatoria",
+          "favourite": "Siguiente escena favorita"
+        },
+        "mode": {
+          "cycle": "Modo de vuelo"
+        },
+        "voxels": {
+          "cycle": "Rejilla de vóxeles: oculta / sobre el escaneo / solo vóxeles"
+        },
+        "hud": {
+          "toggle": "Mostrar u ocultar el HUD"
+        },
+        "scale": {
+          "down": "Escena más pequeña",
+          "up": "Escena más grande"
+        },
+        "record": {
+          "toggle": "Iniciar o detener la grabación"
+        },
+        "frameStats": {
+          "toggle": "Tiempos de fotograma y retardo"
+        },
+        "settings": {
+          "open": "Ajustes"
+        }
+      },
+      "set": {
+        "flight": {
+          "mode": {
+            "label": "Modo de vuelo",
+            "help": "Angle nivela el dron al soltar los sticks; Horizon también lo nivela, pero con el stick al máximo hace flips; Acro mantiene la actitud, como un quad de freestyle.",
+            "opt": {
+              "acro": "Acro (modo rate)",
+              "angle": "Angle (autonivelado)",
+              "horizon": "Horizon (nivela, permite flips)"
+            }
+          }
+        },
+        "level": {
+          "angleLimitDeg": {
+            "label": "Inclinación máxima en Angle",
+            "help": "La inclinación máxima que permite el modo Angle, como el angle limit de Betaflight."
+          },
+          "strength": {
+            "label": "Fuerza del autonivelado",
+            "help": "Con cuánta fuerza el modo Angle devuelve el dron a la horizontal, como el level strength de Betaflight."
+          },
+          "horizonStrength": {
+            "label": "Fuerza de nivelado en Horizon",
+            "help": "Con cuánta fuerza el modo Horizon nivela el dron cerca del centro del stick."
+          }
+        },
+        "crash": {
+          "enabled": {
+            "label": "Choques",
+            "help": "Desactivados: chocar con una pared nunca termina el vuelo, así un principiante puede seguir volando."
+          }
+        },
+        "physics": {
+          "vCrash": {
+            "label": "Umbral de choque",
+            "help": "Velocidad de impacto a partir de la cual un golpe cuenta como choque; los roces más lentos se deslizan por la pared."
+          },
+          "gravity": {
+            "label": "Gravedad",
+            "help": "Tierra 9,81, Luna 1,62, Marte 3,72, gravedad cero o cualquier valor intermedio."
+          },
+          "gravityMode": {
+            "label": "Empuje en otros mundos",
+            "help": "Los mismos motores (realista), la relación empuje/peso de la Tierra o acelerador automático que se mantiene con el stick al centro.",
+            "opt": {
+              "honest": "Real (mismos motores)",
+              "same-twr": "Mantener empuje / peso",
+              "auto-throttle": "Acelerador automático (stick al centro = estacionario)"
+            }
+          },
+          "twr": {
+            "label": "Relación empuje/peso",
+            "help": "Empuje máximo dividido por el peso; el preset lo toma del fabricante o de una estimación."
+          },
+          "tauMs": {
+            "label": "Tiempo de aceleración de los motores",
+            "help": "Qué tan rápido alcanzan los motores una nueva velocidad; menos se siente más ágil."
+          },
+          "dragScale": {
+            "label": "Resistencia del aire",
+            "help": "Escala la resistencia del aire del chasis: más resistencia frena antes el dron."
+          },
+          "ductDrag": {
+            "label": "Resistencia de los ductos",
+            "help": "Resistencia de rotores y ductos que amortigua la velocidad y el bamboleo de un cinewhoop."
+          },
+          "propInertia": {
+            "label": "Inercia de las hélices",
+            "help": "Escala la inercia de giro de las hélices: más inercia suaviza el acelerador y los giros."
+          },
+          "idlePct": {
+            "label": "Ralentí de los motores",
+            "help": "Velocidad de los motores con el acelerador a cero, como el DShot idle value de Betaflight."
+          }
+        },
+        "respawn": {
+          "auto": {
+            "label": "Reaparición automática",
+            "help": "Tras un choque, el dron vuelve al aire por sí solo."
+          },
+          "delayS": {
+            "label": "Espera antes de reaparecer",
+            "help": "Cuánto tiempo se ve el choque antes de la reaparición automática."
+          },
+          "target": {
+            "label": "Reaparecer en",
+            "help": "Retroceder a donde estabas unos segundos antes del choque, o volver al inicio.",
+            "opt": {
+              "rewind": "Retroceder",
+              "start": "El inicio"
+            }
+          },
+          "rewindS": {
+            "label": "Retroceder",
+            "help": "Cuántos segundos antes del choque te devuelve el retroceso."
+          },
+          "platform": {
+            "label": "Reaparecer sobre una plataforma",
+            "help": "Vuelves a empezar sobre una plataforma invisible en lugar de caer al suelo."
+          },
+          "keepArmed": {
+            "label": "Seguir armado tras reaparecer",
+            "help": "No hace falta volver a accionar el interruptor de armado tras cada choque."
+          },
+          "unstuck": {
+            "label": "Desatascar automáticamente",
+            "help": "Reinicia el vuelo cuando el dron se queda atascado o boca abajo."
+          },
+          "showPad": {
+            "label": "Mostrar la plataforma",
+            "help": "Dibuja la plataforma de reaparición, invisible por defecto."
+          }
+        },
+        "battery": {
+          "refill": {
+            "label": "Recarga de la batería",
+            "help": "Cuándo vuelve a estar llena la batería simulada: al inicio, en cada reaparición o nunca.",
+            "opt": {
+              "start": "Al inicio",
+              "respawn": "En cada reaparición",
+              "never": "Nunca"
+            }
+          }
+        },
+        "camera": {
+          "fovDeg": {
+            "label": "Campo de visión de la cámara",
+            "help": "Qué tan amplio ve la cámara FPV; cada dron guarda su propio valor."
+          },
+          "uptiltDeg": {
+            "label": "Inclinación de la cámara",
+            "help": "Cuánto se inclina hacia arriba la cámara FPV; más inclinación sirve para volar más rápido."
+          }
+        },
+        "display": {
+          "hud": {
+            "label": "Mostrar HUD",
+            "help": "La información en pantalla: armado, modo de vuelo, batería, velocidad y altura."
+          },
+          "units": {
+            "label": "Unidades",
+            "help": "Unidades métricas o imperiales en el HUD y en las estadísticas de vuelo.",
+            "opt": {
+              "metric": "Métricas",
+              "imperial": "Imperiales"
+            }
+          },
+          "quality": {
+            "label": "Fluidez ↔ detalle",
+            "help": "Ajusta la resolución de renderizado y el presupuesto de detalle. La física siempre funciona a 1000 Hz."
+          },
+          "governor": {
+            "label": "Calidad automática",
+            "help": "Baja la calidad por sí sola cuando se pierden fotogramas y la vuelve a subir cuando la GPU tiene margen."
+          },
+          "reducedMotion": {
+            "label": "Reducir movimiento",
+            "help": "Una cámara de choque más tranquila y sin destellos; por defecto sigue el ajuste del sistema.",
+            "opt": {
+              "system": "Según el sistema",
+              "on": "Activado",
+              "off": "Desactivado"
+            }
+          },
+          "frameStats": {
+            "label": "Estadísticas de fotogramas",
+            "help": "Frecuencia de pantalla, tiempos de fotograma y retardo de la entrada a la pantalla sobre la vista de vuelo."
+          }
+        },
+        "stats": {
+          "onDisarm": {
+            "label": "Estadísticas al desarmar",
+            "help": "Al desarmar muestra la tarjeta de estadísticas del vuelo, como el OSD de las gafas."
+          }
+        },
+        "ui": {
+          "language": {
+            "label": "Idioma",
+            "help": "Inglés, español, polaco o ruso; por defecto, el idioma de la página.",
+            "opt": {
+              "browser": "Idioma de la página"
+            }
+          }
+        },
+        "input": {
+          "stickMode": {
+            "label": "Modo de sticks",
+            "help": "Qué stick es el acelerador en los dibujos de calibración: Modo 2 a la izquierda, Modo 1 a la derecha.",
+            "opt": {
+              "1": "Modo 1",
+              "2": "Modo 2"
+            }
+          }
+        },
+        "drone": {
+          "current": {
+            "label": "Dron",
+            "help": "Uno de los presets de clase BetaFPV; cada número de su ficha indica de dónde viene."
+          }
+        },
+        "tune": {
+          "pid": {
+            "label": "Ganancias PID (P / I / D / F)",
+            "help": "P, I, D y feed-forward para alabeo, cabeceo y guiñada, por dron, como en Betaflight."
+          },
+          "rates": {
+            "label": "Rates (curvas de los sticks)",
+            "help": "Curvas de rates Betaflight, Actual, KISS o Raceflight, importadas de tu diff de la CLI de Betaflight."
+          },
+          "throttle": {
+            "label": "Curva del acelerador",
+            "help": "Throttle mid y expo de tu diff de Betaflight."
+          }
+        },
+        "scenes": {
+          "autoSwitch": {
+            "label": "Siguiente escena tras un choque",
+            "help": "Tras un choque, sigue en la siguiente escena de tu rotación; desactivado por defecto."
+          },
+          "rotation": {
+            "label": "Rotación de escenas",
+            "help": "De qué escenas salen la siguiente y la aleatoria.",
+            "opt": {
+              "curated": "Selección de Andrii",
+              "favourites": "Tus favoritas",
+              "history": "Voladas recientemente"
+            }
+          },
+          "order": {
+            "label": "Orden de las escenas",
+            "help": "Aleatorio o una tras otra.",
+            "opt": {
+              "random": "Aleatorio",
+              "sequential": "En orden"
+            }
+          },
+          "allowNoWalls": {
+            "label": "Incluir escaneos sin paredes",
+            "help": "Permite que la rotación elija escaneos sin datos de colisión."
+          }
+        },
+        "scene": {
+          "transform": {
+            "label": "Tamaño de la escena",
+            "help": "Escala un escaneo de tamaño incorrecto alrededor del dron y lo recuerda para cada escena."
+          },
+          "dropFloaters": {
+            "label": "Quitar piezas flotantes",
+            "help": "Quita las piezas de vóxeles flotantes más pequeñas que este número de bloques (paredes fantasma), para cada escena."
+          }
+        },
+        "voxels": {
+          "show": {
+            "label": "Rejilla de vóxeles",
+            "help": "Muestra los vóxeles de colisión sobre el escaneo, o solo los vóxeles con el escaneo oculto.",
+            "opt": {
+              "off": "Oculta",
+              "overlay": "Sobre el escaneo",
+              "only": "Solo vóxeles"
+            }
+          },
+          "opacity": {
+            "label": "Opacidad de los vóxeles",
+            "help": "Qué tan transparente es la rejilla de vóxeles."
+          },
+          "style": {
+            "label": "Estilo de los vóxeles",
+            "help": "Cubos sólidos, rejilla, aristas, colores por altura o piezas flotantes en rojo.",
+            "opt": {
+              "solid": "Cubos sólidos",
+              "grid": "Rejilla",
+              "edges": "Aristas",
+              "height": "Colores por altura",
+              "floaters": "Flotantes en rojo"
+            }
+          },
+          "radiusM": {
+            "label": "Radio de los vóxeles",
+            "help": "Hasta qué distancia alrededor del dron se dibuja la rejilla."
+          }
+        },
+        "recording": {
+          "fps": {
+            "label": "Fotogramas por segundo de la grabación",
+            "help": "30 o 60 fotogramas por segundo en el vídeo guardado.",
+            "opt": {
+              "30": "30 fotogramas/s",
+              "60": "60 fotogramas/s"
+            }
+          },
+          "resolution": {
+            "label": "Resolución de la grabación",
+            "help": "El tamaño del vídeo guardado.",
+            "opt": {
+              "1080p": "1080p",
+              "1440p": "1440p",
+              "2160p": "2160p (4K)",
+              "native": "Tamaño de la pantalla"
+            }
+          },
+          "auto": {
+            "label": "Grabación automática",
+            "help": "Graba cada vuelo en la última carpeta que elegiste."
+          },
+          "folder": {
+            "label": "Carpeta de grabación",
+            "help": "La carpeta donde se guardan los vídeos; el navegador la recuerda."
+          },
+          "splitMin": {
+            "label": "Nuevo archivo cada",
+            "help": "Empieza un archivo de vídeo nuevo tras estos minutos, así una pestaña caída pierde poco."
+          }
+        }
+      }
+    }
+  },
+  "numbers": {
+    "eyebrow": "Cifras en vivo",
+    "h2": "Publicamos nuestras propias cifras porque nadie más publica las suyas.",
+    "lead": "Cada cifra se lee del archivo de evidencias del repositorio al compilar esta web. Si falta una medición, la compilación falla.",
+    "labels": {
+      "ratesVectors": "Curvas de rates frente a Betaflight 4.5.1",
+      "tunnelling": "Atravesar paredes",
+      "clearance": "Distancia a la pared, Pavo20 Pro",
+      "latency": "Latencia stick-pantalla"
+    },
+    "method": "Método",
+    "date": "Fecha",
+    "units": { "ms": "ms", "hz": "Hz" },
+    "latency": {
+      "displayLimited": "Limitada por la pantalla",
+      "explain": "La pantalla de prueba funciona a {hz} Hz, así que este resultado lo limita la pantalla y no el simulador. Lo publicamos, pero no es un criterio de aprobación.",
+      "explainNoHz": "La pantalla de prueba era demasiado lenta para acotar este resultado. Lo publicamos, pero no es un criterio de aprobación.",
+      "camera": "La latencia del stick al fotón con una cámara aún no se ha medido.",
+      "outputHz": "Frecuencia de salida",
+      "median": "Mediana",
+      "p95": "Percentil 95",
+      "floor": "Suelo con página en blanco",
+      "conditions": "Condiciones"
+    },
+    "quoteNote": "Los valores y métodos se citan tal como aparecen en el archivo de evidencias, en inglés.",
+    "updated": "Archivo de evidencias actualizado el {date}.",
+    "evidenceLink": "Todas las evidencias en GitHub"
+  },
+  "locations": {
+    "eyebrow": "Novedad: lugares para volar",
+    "h2": "Cada escaneo con paredes de SuperSplat es ya un lugar para volar: más de 1300 y cada vez más",
+    "lead": "Habitaciones, jardines, calles e iglesias reales, escaneados por gente de todo el mundo y publicados con paredes contra las que te estrellas. Deja que el simulador elija, cambia de lugar en cada choque o trae tu propio escaneo.",
+    "items": [
+      { "t": "Más de 1300 lugares reales", "d": "La pestaña SuperSplat del simulador muestra todos los escaneos públicos con paredes, con la ordenación, los filtros y la búsqueda de superspl.at." },
+      { "t": "Un lugar nuevo tras cada choque", "d": "Marca con estrella los escaneos que te gusten, activa «Siguiente escena tras un choque» y cada choque te lleva a otro sitio, en orden aleatorio: tus favoritas, los lugares que ya volaste o la selección de Andrii." },
+      { "t": "Cambia en un segundo", "d": "N: siguiente escena, Shift+N: aleatoria, Shift+F: siguiente favorita. La página no se recarga y tu emisora sigue conectada." },
+      { "t": "Tu propio escaneo, o el de cualquiera", "d": "Publica un escaneo en SuperSplat, o elige cualquiera público, y pega su enlace aquí o en el simulador." }
+    ],
+    "random": "Vuela a un lugar al azar",
+    "randomNote": "Uno de los 200 escaneos con paredes con más «me gusta» de SuperSplat, elegido al azar.",
+    "own": "Añade tu propio escaneo: pega su enlace de SuperSplat",
+    "ownHint": "Tu escaneo o cualquiera público: un enlace de escena, un enlace superspl.at/s?id= o solo el id de la escena.",
+    "shotAlt": "La pestaña SuperSplat del simulador: ordenación, filtros de paredes y descarga, Aleatoria entre las mejores y una cuadrícula de escaneos con paredes",
+    "scenesLink": "El catálogo: cada lugar con su propia página"
+  },
+  "scale": {
+    "eyebrow": "Novedad: escala de la escena",
+    "h2": "Encógete: vuela una habitación como si fuera una ciudad",
+    "lead": "Dos teclas escalan toda la escena alrededor del dron, de ×0,25 a ×100. A ×100 tienes el tamaño de un mosquito: una silla es un rascacielos y el hueco bajo la cama, un cañón. Lánzate en picado junto a la pata de una silla: la sensación es increíble.",
+    "macro": "Los escaneos macro también funcionan: una planta, un juguete o un insecto es un objeto pequeño y real, así que amplíalo de ×3 a ×10 y vuélalo como un edificio grande, entre las hojas o alrededor de una mosca. Estas escenas pueden arrancar ya ampliadas, y [ y ] cambian el tamaño en cualquier momento. Al revés, reduce una ciudad (hasta ×0,25) para que parezca una maqueta y vuélala con un micro whoop.",
+    "stops": [
+      { "k": "×0,25", "d": "un escaneo que salió demasiado grande" },
+      { "k": "×1", "d": "tamaño real" },
+      { "k": "×10", "d": "una habitación se vuelve un pabellón" },
+      { "k": "×100", "d": "un mosquito en una ciudad" }
+    ],
+    "steps": [
+      "Abre una habitación: la villa de Andrii, el jardín de invierno o cualquier escaneo de interior.",
+      "Mantén ] para agrandar la escena ([ la encoge, Shift+] la duplica de golpe) o mueve Tamaño de la escena en el menú de pausa. Cada escaneo guarda su escala.",
+      "Las paredes crecen con ella: sigues chocando con la pata de la silla junto a la que te lanzas."
+    ],
+    "cta": "Encógete: vuela una habitación como una ciudad",
+    "ctaNote": "Abre la habitación de la villa de Andrii; pulsa ] hasta que la mesa sea un puente.",
+    "shotAlt": "La fila Tamaño de la escena del menú de pausa: la escala del escaneo y su control deslizante, con el tamaño de bloque de las paredes debajo"
+  },
+  "video": {
+    "credit": "Vídeo: un vuelo en {title}, escaneo de {name}, CC BY 4.0, grabado en el simulador.",
+    "fly": "Vuela esta escena"
+  },
+  "scenes": {
+    "eyebrow": "El catálogo",
+    "h2": "Empieza por un lugar real",
+    "lead": "Todos los lugares que el curador ha publicado para volar, en su orden. Cada uno tiene su propia página con los datos, el autor y la licencia.",
+    "items": {
+      "39e63ce9": "Villa Modlinek: habitación roja y baño",
+      "7a475d38": "Jardín de invierno — Jastrzębia Góra, Polonia",
+      "887f27aa": "Túnez: calles de la medina"
+    },
+    "kind": { "interior": "Interiores", "exterior": "Exteriores", "other": "Escaneo 3D" },
+    "alt": "Vista previa del escaneo «{title}»",
+    "author": "De {name}",
+    "fly": "Volar aquí",
+    "original": "Original en SuperSplat",
+    "page": "Página de la escena",
+    "walls": "con paredes",
+    "noWalls": "aún sin paredes",
+    "all": "Todos los lugares para volar"
+  },
+  "radios": {
+    "eyebrow": "Compatible con tu emisora",
+    "h2": "Qué funciona hoy con tu emisora",
+    "lead": "Una tabla honesta: nada figura como probado si no lo está, y por ahora eso significa emulación o una emisora simulada.",
+    "cols": { "browser": "Navegador", "input": "Entrada", "status": "Estado" },
+    "rows": [
+      { "browser": "Chrome, escritorio", "input": "Emisora EdgeTX (RadioMaster TX16S, Boxer, Pocket, Zorro) como joystick USB mediante WebHID", "status": "Probado en Chrome con una emisora EdgeTX simulada; aún sin probar con una emisora real ni en Edge", "level": "sim" },
+      { "browser": "Chrome / Edge, escritorio", "input": "Mando de consola", "status": "Aún sin probar con hardware real", "level": "none" },
+      { "browser": "Chrome / Edge, escritorio", "input": "Mando DJI usado como mando de juego", "status": "Sin probar", "level": "none" },
+      { "browser": "Chrome de escritorio, emulación táctil (375×812, 1024×768)", "input": "Sticks táctiles", "status": "Probado solo en emulación; Safari, iPad y los navegadores de Android aún sin probar", "level": "emu" },
+      { "browser": "Firefox", "input": "Mando o sticks táctiles", "status": "Firefox 155 muestra la escena con WebGPU y ofrece mando o sticks táctiles (el vuelo aún sin probar); las emisoras necesitan Chrome o Edge (sin WebHID)", "level": "view" }
+    ],
+    "note": "¿Tienes una emisora EdgeTX? Un breve informe de prueba ayuda muchísimo: usa el formulario de contacto de abajo o abre una incidencia en GitHub."
+  },
+  "compare": {
+    "eyebrow": "Por qué es mejor",
+    "h2": "Cómo se compara",
+    "lead": "Datos a septiembre de 2026. «Desconocido» significa que no pudimos comprobarlo.",
+    "caption": "Comparativa de ShramkoGSFPV con el visor de SuperSplat, las demos FPV de splats en el navegador y los simuladores FPV clásicos, septiembre de 2026",
+    "feature": "Característica",
+    "swipe": "Desliza para comparar",
+    "unknown": "desconocido",
+    "cols": ["ShramkoGSFPV", "Pasear por el visor de SuperSplat", "Demos FPV de splats en el navegador (p. ej., SplatFPV)", "Simuladores FPV clásicos (mapas fijos)"],
+    "rows": [
+      { "k": "Lugares escaneados reales", "cells": ["Cualquier escena pública de SuperSplat; las más de 1300 con paredes, en un catálogo integrado", "Sí", "Sí, de archivo en archivo", "No, mapas fijos"] },
+      { "k": "Modelo del dron", "cells": ["4 motores, mezclador, PID de rates", "Ninguno: una cámara que camina o vuela", "Filtro de rates de primer orden", "Completo"] },
+      { "k": "Tus propios rates", "cells": ["Betaflight, Actual, KISS, Raceflight", "No aplica", "Rate máximo fijo más expo", "Sí"] },
+      { "k": "Al chocar con una pared", "cells": ["Choque y vueltas de campana", "Se desliza por ella", "Se para o se desliza", "Choque"] },
+      { "k": "Origen de la colisión", "cells": ["Octree de vóxeles de SuperSplat, test de barrido", "Octree de vóxeles de SuperSplat", "Reconstruida al cargar, test de puntos", "Mallas hechas a mano"] },
+      { "k": "Entrada de emisora", "cells": ["EdgeTX por WebHID, mando, táctil", "Mando", "Gamepad API", "Joystick USB"] },
+      { "k": "Cifras de pruebas publicadas", "cells": ["Sí, ver Cifras en vivo", "desconocido", "desconocido", "desconocido"] },
+      { "k": "Instalación", "cells": ["Ninguna", "Ninguna", "Ninguna", "Sí"] },
+      { "k": "Código fuente", "cells": ["MIT", "MIT", "Depende", "Cerrado"] }
+    ],
+    "note": "Los simuladores clásicos siguen siendo el sitio para entrenar carreras en circuitos hechos a medida. Este proyecto va de volar lugares reales."
+  },
+  "agents": {
+    "eyebrow": "Para tu agente de IA",
+    "h2": "Deja que tu agente de programación lo instale",
+    "lead": "Pega esto en Claude Code, Codex, Cursor o cualquier agente de programación. Instala el proyecto, ejecuta las comprobaciones y abre el simulador en local, y solo te pide contraseñas o acciones físicas.",
+    "caption": "Instrucción",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "docsTitle": "Documentación pensada para agentes",
+    "agentsMd": "reglas para los agentes de programación que trabajan en el repositorio",
+    "setupMd": "instalación, actualización y desinstalación paso a paso",
+    "llms": "un resumen breve del proyecto para modelos de lenguaje"
+  },
+  "risks": {
+    "eyebrow": "Riesgos y seguridad",
+    "h2": "Qué puede salir mal",
+    "lead": "Breve y sincero, para que nada te pille por sorpresa.",
+    "items": [
+      { "t": "Los datos de las escenas pueden cambiar sin aviso", "d": "Las escenas se cargan desde la CDN pública, pero no documentada, de SuperSplat. Puede cambiar en cualquier momento y algunas escenas podrían dejar de cargar." },
+      { "t": "Algunos escaneos no traen datos de colisión", "d": "Para ellos, el simulador puede construir las paredes en tu navegador con la propia herramienta de SuperSplat (hasta 4 millones de gaussianas, unos 25 segundos para un escaneo de 2,1 millones en una GPU de escritorio). Los escaneos más grandes se atraviesan volando." },
+      { "t": "Mareo", "d": "Los choques y el vuelo rápido pueden marear, así que haz pausas. Medido en 50 choques, los efectos destellan como mucho 2 veces por segundo, por debajo del límite WCAG de 3; se respeta tu ajuste de movimiento reducido (aún sin probar)." },
+      { "t": "Un simulador no es un vuelo real", "d": "Practica con responsabilidad, cumple la normativa de drones de tu país y nunca vueles sobre personas." },
+      { "t": "Tus datos se quedan contigo", "d": "La calibración, el historial de vuelos y los favoritos se guardan solo en tu navegador." }
+    ],
+    "security": "Política de seguridad (SECURITY.md)",
+    "warnings": "Lista completa de advertencias (docs/warnings.md)"
+  },
+  "faq": {
+    "eyebrow": "Preguntas frecuentes",
+    "h2": "Lo que la gente pregunta",
+    "items": [
+      { "q": "¿Cómo puedo volar un dron FPV por un escaneo 3D de Gaussian Splatting?", "a": "Abre ShramkoGSFPV en Chrome o Edge de escritorio, elige un escaneo (más de 1300 con paredes en la pestaña SuperSplat, uno de Andrii o un enlace de SuperSplat pegado), conecta una emisora, un mando o usa los sticks táctiles, y luego calibra, arma y vuela. No hay que instalar nada." },
+      { "q": "¿Puedo usar mi emisora RadioMaster en el navegador?", "a": "Para eso está pensado: pon una emisora EdgeTX, como la TX16S, Boxer, Pocket o Zorro, en modo joystick USB y conéctala por WebHID en Chrome o Edge. Por ahora solo se ha probado en Chrome con una emisora EdgeTX simulada, no con hardware real ni en Edge." },
+      { "q": "¿Hay algún simulador FPV gratuito que funcione en el navegador?", "a": "Sí. ShramkoGSFPV es gratuito y de código abierto con licencia MIT. Funciona con WebGPU en Chrome o Edge de escritorio, sin descargas." },
+      { "q": "¿Qué escenas de SuperSplat puedo volar?", "a": "Cualquier escena pública de SuperSplat, por enlace o id; la pestaña SuperSplat del simulador muestra las más de 1300 publicadas con paredes, con los filtros de superspl.at. Esas tienen paredes sólidas desde el principio; para las demás puedes construir las paredes en tu navegador con un clic (escaneos de hasta 4 millones de gaussianas). Los más grandes se pueden atravesar volando, pero no chocar." },
+      { "q": "¿Funciona en iPad o en el móvil?", "a": "Los sticks táctiles solo se han probado en la emulación táctil de Chrome de escritorio, todavía no en Safari, iPad ni navegadores de Android, y necesitas un navegador con WebGPU. Las emisoras requieren Chrome o Edge de escritorio." },
+      { "q": "¿La física de vuelo es como la de Betaflight?", "a": "Las curvas de rates (Betaflight, Actual, KISS, Raceflight) coinciden con el propio código de Betaflight 4.5.1 con error 0 en 1880 puntos, ambos calculados en doble precisión, y un PID de rates controla cuatro motores a través de un mezclador. Es nuestro propio modelo de vuelo, no el firmware de Betaflight." },
+      { "q": "¿Me estrello contra las paredes o las atravieso?", "a": "En las escenas con datos de colisión te estrellas: en cada paso de la física se hace un barrido del cuerpo del dron contra los vóxeles, y un banco de pruebas comprueba que el vuelo rápido no atraviesa paredes. El resultado está en Cifras en vivo." },
+      { "q": "¿Es de código abierto?", "a": "Sí, con licencia MIT. El código, las mediciones y las decisiones de diseño están en GitHub. Las fórmulas de Betaflight se reimplementaron; no se copió código GPL." },
+      { "q": "¿Puede el simulador llevarme a un lugar nuevo después de cada choque?", "a": "Sí. «Aleatoria entre las mejores» en la pestaña SuperSplat abre un escaneo que no has visto, Shift+N carga una escena al azar en pleno vuelo y, con «Siguiente escena tras un choque» activado, cada choque te lleva a otra escena: de la selección de Andrii, tus favoritas o las que ya volaste, en orden aleatorio o fijo. La emisora sigue conectada." },
+      { "q": "¿Puedo volar una habitación como si fuera una ciudad?", "a": "Sí. Tamaño de la escena escala todo el escaneo alrededor del dron de ×0,25 a ×100 con [ y ] (Shift+] lo duplica) o desde el menú de pausa. A ×100 una silla es como un rascacielos y puedes lanzarte en picado junto a sus patas; las paredes escalan con la escena, así que sigues chocando con ellas. La escala se guarda para cada escaneo." },
+      { "q": "¿Puedo volar mi propio escaneo 3D?", "a": "Sí. Publícalo en SuperSplat (superspl.at) y pega su enlace o id en esta página o en el simulador. Si lo publicas con paredes (datos de colisión de vóxeles), es sólido desde el principio; sin ellas puedes construir las paredes en el navegador para escaneos de hasta 4 millones de gaussianas." },
+      { "q": "¿Puedo ayudar a que un dron del simulador vuele como el mío, o pedir un dron nuevo?", "a": "Sí. Los drones están hechos con cifras publicadas y estimaciones: whoops de clase BetaFPV, un quad de freestyle de 5 pulgadas de clase iFlight Nazgul Evoque F5, un quad de carreras de 5 pulgadas de clase Mach R5 Sport y un cinelifter de clase Taurus X8 con una RED Komodo. Si vuelas uno de ellos de verdad y se siente distinto, pulsa Ayuda a ajustarlo en el selector de drones o en Ajustes y envía tu diff all de Betaflight, un enlace a un log de blackbox y unas palabras; Andrii ajusta el dron con ello. El mismo formulario sirve para pedir un dron que no está en la lista." }
+    ]
+  },
+  "opensource": {
+    "eyebrow": "Código abierto",
+    "h2": "Licencia MIT y desarrollo a la vista de todos",
+    "lead": "El código, las mediciones y cada decisión de diseño están en GitHub. Se agradecen pull requests, informes de prueba con emisoras reales y nuevos escaneos.",
+    "repo": "Ver en GitHub",
+    "issues": "Tareas para empezar",
+    "thanksTitle": "Construido sobre el trabajo de otros",
+    "thanks": [
+      { "name": "PlayCanvas", "license": "MIT", "d": "El motor que renderiza los escaneos y el visor de SuperSplat, cuyo código de colisión incluimos en el proyecto.", "href": "https://github.com/playcanvas/engine" },
+      { "name": "Rapier", "license": "Apache-2.0", "d": "Física determinista para el choque: el dron dando vueltas y sus piezas.", "href": "https://rapier.rs/" },
+      { "name": "Betaflight", "license": "GPL-3.0", "d": "Las fórmulas de rates y PID se leyeron de Betaflight 4.5.1 y se reimplementaron. No se copió código GPL.", "href": "https://github.com/betaflight/betaflight" },
+      { "name": "SplatFPV", "license": "MIT", "d": "Un experimento anterior en el navegador que demostró que el FPV entre splats es posible. No se tomó código.", "href": "https://github.com/Rouf0x/splatfpv" }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contacto",
+    "h2": "Construyámoslo juntos",
+    "role": "Piloto FPV y especialista en Gaussian Splatting 3D, autor y responsable de ShramkoGSFPV.",
+    "open": "Siempre abierto a conocer gente interesante y dispuesto a ayudar a equipos a crear proyectos increíbles.",
+    "partner": "Busco pilotos FPV, estudios de escaneo, fabricantes de drones, inversores y desarrolladores para colaborar, licenciar, integrar o financiar el proyecto. Dime quién eres con un clic.",
+    "calendar": "Reservar una llamada",
+    "formTitle": "Propuesta de colaboración",
+    "form": {
+      "role": {
+        "label": "Soy…",
+        "pilot": "Piloto",
+        "vendor": "Fabricante",
+        "studio": "Estudio",
+        "investor": "Inversor",
+        "developer": "Desarrollador",
+        "takedown": "Aviso sobre una escena"
+      },
+      "reportNotice": "Estás avisando sobre la escena {id}. Cuéntanos qué ocurre con ella; por ejemplo, si muestra un lugar privado o a personas sin su permiso.",
+      "message": {
+        "label": "¿Algo que añadir?",
+        "optional": "(opcional)",
+        "placeholder": "Por ejemplo: escaneamos locales y queremos que se puedan volar"
+      },
+      "email": { "label": "Tu correo electrónico", "placeholder": "tu@ejemplo.com" },
+      "consent": {
+        "text": "Acepto que Andrii Shramko se ponga en contacto conmigo sobre esta solicitud; consulta la",
+        "link": "privacidad"
+      },
+      "submit": "Enviar solicitud",
+      "sending": "Enviando…",
+      "ready": "Listo para enviar.",
+      "missing": {
+        "prefix": "Para enviar, indica",
+        "role": "quién eres",
+        "email": "un correo válido",
+        "consent": "tu consentimiento"
+      },
+      "done": {
+        "title": "Gracias, hemos recibido tu solicitud.",
+        "text": "Andrii te responderá por correo electrónico."
+      },
+      "error": "Esta vez no se ha podido enviar. Tus respuestas siguen aquí: vuelve a intentarlo en un momento o escribe a zmei116@gmail.com."
+    }
+  },
+  "shots": {
+    "band": "{n} pantallas del simulador en línea",
+    "tour": {
+      "eyebrow": "Dentro del simulador",
+      "h2": "Mira lo que ya está hecho",
+      "lead": "Cada imagen de esta página es una captura real del simulador en línea: {n} en total, tomadas el {date} por un script del repositorio, así que se pueden repetir tras cada versión.",
+      "rows": [
+        "Conecta una emisora EdgeTX y una emisora dibujada te guía: stick a stick, luego el interruptor con el que armas y, antes de volar, una comprobación de cada canal. Cada paso espera a que de verdad muevas el stick.",
+        "Angle con autonivelado por defecto para todos; el indicador en pantalla, M o un interruptor de tu emisora eligen Horizon o Acro. ¿Sin emisora a mano? El teclado muestra cada tecla que usa, en una pantalla táctil aparecen sticks táctiles y un mando se conecta por el navegador (aún sin probar con hardware real).",
+        "Whoops de clase BetaFPV, un quad de 5 pulgadas de freestyle y otro de carreras y un cinelifter X8 con cámara de cine, y cada número de sus fichas dice de dónde sale. Pega un diff de la CLI de Betaflight para volar con tus rates y tu PID.",
+        "Choca contra una pared y el dron se estrella a la velocidad del golpe, con los restos rodando; dos segundos después vuelve al aire, 5 s atrás en tu trayectoria y aún armado. Choques desactivados, el retraso y dónde reapareces están en Ajustes.",
+        "Un OSD como el de tus gafas, campo de visión e inclinación de la cámara. F9 graba vídeo a 60 fps de los escaneos de Andrii con su crédito en la imagen, la grabación automática guarda cada vuelo en tu carpeta y un registro de vuelo se convierte en vídeo a 60 fps hasta 4K.",
+        "Elige uno de los más de 1300 escaneos con paredes en la pestaña SuperSplat, con sus propios filtros, uno de Andrii o pega un enlace, y mira cómo carga con números reales. N, Shift+N y Shift+F cambian de escena en la misma página con la emisora conectada; [ y ] escalan la escena de ×0,25 a ×100.",
+        "Muestra las paredes contra las que chocas como una rejilla de vóxeles sobre el escaneo, o vuela solo la rejilla. ¿Un escaneo con ruido? Quita sus motas flotantes, las paredes fantasma, con vista previa en vivo, o desactiva las paredes para todas las escenas.",
+        "Todos los ajustes en una pantalla, guardados entre visitas, con exportar, importar y restablecer. Desarma y una tarjeta como la de las gafas muestra el vuelo; en pausa, el panel de resumen tiene sus estadísticas, cada opción del menú y cada tecla."
+      ],
+      "live": "Funciones activas: {n}",
+      "all": "Todas las funciones y su estado"
+    },
+    "gallery": {
+      "eyebrow": "Cada pantalla",
+      "h2": "Todos los menús, uno a uno",
+      "lead": "Cada pantalla del menú de pausa, el asistente de calibración, la rejilla de vóxeles, los choques, el modo cine y la vista en el móvil. Cada menú aparece tal cual; abre cualquier imagen para ver la pantalla entera.",
+      "label": "Capturas del simulador",
+      "prev": "Captura anterior",
+      "next": "Captura siguiente",
+      "open": "Abrir en grande: {title}",
+      "close": "Cerrar",
+      "count": "{i} de {n}",
+      "phone": "Móvil"
+    },
+    "items": {
+      "flight-tunis": { "t": "Casco antiguo de Túnez", "d": "La vista de vuelo en el escaneo de Túnez de Andrii: estado de armado y modo de vuelo, voltaje y tiempo de vuelo, gas, velocidad, altura y las teclas." },
+      "flight-villa": { "t": "Villa Modlinek", "d": "Un cinewhoop de 2,2 pulgadas en un ático real; el crédito del escaneo y la línea de paredes están abajo a la izquierda." },
+      "flight-garden": { "t": "Jardín de invierno", "d": "Techo de cristal, plantas y muebles, con las paredes que SuperSplat publica para este escaneo: vóxeles de 3,2 cm contra los que te estrellas de verdad." },
+      "picker": { "t": "Elige un escaneo", "d": "Los escaneos de Andrii, los recientes y los favoritos, filtros por paredes, tipo y volados, o un enlace de SuperSplat pegado." },
+      "loading": { "t": "Carga", "d": "Qué se descarga, cuántos megabytes van y cuántos son en total, la velocidad, y el escaneo y sus paredes por separado." },
+      "controls": { "t": "Controles", "d": "Una emisora por USB (EdgeTX), un mando, sticks táctiles o el teclado, cada uno con una pista de una línea." },
+      "wizard-stir": { "t": "Calibración: remueve los sticks", "d": "La emisora dibujada muestra qué hacer y las barras de canal siguen los informes (aquí, una emisora EdgeTX simulada)." },
+      "wizard-throttle": { "t": "Gas encontrado", "d": "Cada stick se encuentra moviéndolo: el asistente nombra el canal, ofrece invertirlo y avanza cuando el stick vuelve." },
+      "wizard-arm": { "t": "Interruptor de armado", "d": "Pon el interruptor con el que armas en ON y vuelve a OFF, elige su canal o salta el paso y arma con Espacio." },
+      "wizard-check": { "t": "Comprobación antes de volar", "d": "Cada canal con su barra en vivo y botones para invertirlo o repetirlo, el estado de armado y el perfil para descargar o cargar." },
+      "arm-card": { "t": "Listo para armar", "d": "Desarmado con una emisora, una tarjeta dice lo que falta para armar: soltar los sticks, gas abajo, el interruptor." },
+      "keys": { "t": "Teclado", "d": "Todas las teclas en pantalla: haz clic para volar, el ratón mira y gira, W A S D para moverte, Espacio sube, Shift baja, F pantalla completa, Esc pausa." },
+      "walls": { "t": "Paredes activadas o no", "d": "La línea de paredes del crédito abre su menú: el interruptor de las paredes (colisiones), la rejilla de vóxeles y las paredes guardadas. Aquí están desactivadas (C): el dron atraviesa todo, sin choques." },
+      "voxels": { "t": "Rejilla de vóxeles sobre el escaneo", "d": "Las paredes contra las que chocas, dibujadas sobre el escaneo de Túnez de Andrii con colores por altura: V pasa de oculta a sobre el escaneo y a solo vóxeles; la etiqueta indica el estilo y el tamaño del vóxel." },
+      "voxels-wire": { "t": "Rejilla en aristas", "d": "Las paredes de 3,2 cm del Jardín de invierno como aristas sobre el escaneo: comprueba dónde está de verdad una pared antes de volar la línea." },
+      "voxels-only": { "t": "Solo vóxeles", "d": "El escaneo oculto y solo sus paredes de 5 cm, como cubos sólidos (Villa Modlinek): vuela la rejilla sola y ve cada superficie contra la que puedes chocar." },
+      "voxels-floaters": { "t": "Flotantes en rojo", "d": "Las piezas de la rejilla que no tocan nada más y miden menos de 0,5 m³ se vuelven rojas, y así se ve una pared fantasma entre las plantas." },
+      "pause": { "t": "Panel de resumen", "d": "La pausa muestra las estadísticas de este vuelo junto a las de la sesión y de siempre, el tamaño de la escena, guardar como vídeo, cada opción del menú y cada tecla." },
+      "settings": { "t": "Ajustes", "d": "Todos los ajustes en una pantalla, por grupos y con búsqueda; aquí, choques y reaparición: choques, umbral, reaparición automática, retraso, dónde y cuánto atrás, la plataforma invisible." },
+      "drones": { "t": "Los drones", "d": "Presets de drones, cada uno con su curva de rates; cada número dice de dónde sale: fabricante, medido o estimado." },
+      "betaflight": { "t": "Importar de Betaflight", "d": "Pega un diff de la CLI y sus rates y PID pasan al dron; se listan los ajustes que el simulador no usa (aquí, un diff de prueba)." },
+      "measure": { "t": "Mediciones", "d": "Renderizador, refresco de pantalla, tiempos de fotograma, frecuencia de la física, tiempo de carga, paredes en uso y una autoprueba de atravesar paredes, copiables como JSON." },
+      "cinema": { "t": "Modo cine", "d": "Máximo detalle, calidad automática apagada y sin HUD; Grabar guarda un MP4 con el crédito del escaneo en la imagen." },
+      "crash": { "t": "Choque", "d": "Con la reaparición automática desactivada, o tras Enter: la velocidad del impacto, los restos y luego rebobinar 5 s, volver al inicio, repetir los últimos 10 s, el registro de vuelo u otra escena." },
+      "replays": { "t": "Repeticiones", "d": "Un vuelo guardado se repite solo con las entradas de los sticks; su trayectoria se exporta en CSV o JSON." },
+      "m-flight": { "t": "Pantalla de móvil", "d": "La misma vista de vuelo en vertical, de 390 píxeles de ancho." },
+      "m-touch": { "t": "Sticks táctiles", "d": "Dos zonas táctiles y un botón ARM; en táctil el dron vuela autonivelado (ANGLE)." },
+      "m-pause": { "t": "Resumen en el móvil", "d": "Tamaño de la escena, vídeo, las estadísticas principales y el menú en un panel que se desplaza." },
+      "m-crash": { "t": "Choque en el móvil", "d": "Velocidad del impacto, restos y el panel de choque en una pantalla pequeña." },
+      "m-picker": { "t": "Escaneos en el móvil", "d": "Pega un enlace o elige un escaneo en una pantalla pequeña." },
+      "stats-card": { "t": "Estadísticas del vuelo", "d": "Desarma tras un vuelo y una tarjeta como el OSD de las gafas muestra tiempo en el aire, velocidad y altura máximas, distancia, batería, corriente, mAh usados, fuerza G y gas medio." },
+      "mode-chip": { "t": "Modo de vuelo", "d": "Angle por defecto; el indicador, M o un interruptor de tu emisora eligen Acro, Angle u Horizon." },
+      "scene-size": { "t": "Tamaño de la escena", "d": "[ y ] escalan el escaneo alrededor del dron de 0,25× a 100×: corrige un escaneo que no está en metros reales, o encógete y vuela una habitación como una ciudad. Se guarda para cada escaneo; el tamaño de bloque de las paredes lo sigue." },
+      "crash-toast": { "t": "Reaparición automática", "d": "El aviso cuenta atrás; 2 s después del choque el dron vuelve 5 s atrás en su trayectoria, aún armado. Enter se queda, R vuelve al inicio, N y F cargan otra escena." },
+      "superspl": { "t": "Pestaña SuperSplat", "d": "El catálogo de superspl.at en el selector, con su orden, filtros de tiempo, paredes y descarga, búsqueda, una escena al azar entre las mejor valoradas y una estrella para favoritas." },
+      "rec-bar": { "t": "Grabación", "d": "F9 graba vídeo a 60 fps de los escaneos de Andrii; la grabación automática guarda cada vuelo en la carpeta que elijas y la barra dice qué se guardó y dónde." },
+      "video-export": { "t": "Vídeo desde el registro de vuelo", "d": "El vuelo se vuelve a renderizar desde su registro como vídeo a 60 fps en 1080p, 1440p o 4K, fotograma a fotograma; cancelar no deja ningún archivo." },
+      "voxels-dropped": { "t": "Piezas flotantes quitadas", "d": "Modlinek Villa sin las piezas de sus paredes de menos de 64 bloques: 44 paredes fantasma menos, solo para este escaneo; el menú de paredes dice qué se quitó." },
+      "m-settings": { "t": "Ajustes en el móvil", "d": "Los grupos se pliegan en una pantalla pequeña; el último guarda tus ajustes en el navegador y los exporta, importa o restablece." }
+    }
+  },
+  "sticky": {
+    "cta": "Volar ya",
+    "note": "Gratis, en tu navegador",
+    "soundNote": "Con auriculares, gratis, en tu navegador"
+  },
+  "consent": {
+    "title": "Cookies de analítica",
+    "text": "¿Podemos usar Google Analytics para ver qué partes de la web y del simulador resultan útiles? No se carga nada de Google si no aceptas.",
+    "more": "Privacidad",
+    "accept": "Aceptar",
+    "decline": "Rechazar"
+  },
+  "footer": {
+    "tagline": "Simulador FPV de código abierto en el navegador para escaneos Gaussian Splatting.",
+    "linksLabel": "Enlaces del sitio",
+    "home": "Inicio",
+    "privacy": "Privacidad",
+    "cookies": "Configuración de cookies",
+    "licenses": "Licencias",
+    "supporters": "Colaboradores",
+    "sound": "Fly by Sound",
+    "goggles": "DJI Goggles 3",
+    "license": "licencia MIT",
+    "disclaimer": "Sin relación con PlayCanvas, BetaFPV, iFlight, RED Digital Cinema, el proyecto Betaflight, LuGus Studios (Liftoff), DJI ni RadioMaster, y sin su respaldo. Las marcas pertenecen a sus propietarios."
+  },
+  "privacy": {
+    "title": "Privacidad — ShramkoGSFPV",
+    "description": "Qué datos recoge ShramkoGSFPV, para qué, durante cuánto tiempo y cuáles son tus derechos según el RGPD.",
+    "eyebrow": "Privacidad",
+    "h1": "Aviso de privacidad",
+    "updated": "Última actualización: 7 de noviembre de 2026",
+    "review": "Aún sin revisión jurídica.",
+    "sections": [
+      { "h": "Responsable del tratamiento", "p": ["El responsable del tratamiento de tus datos es Andrii Shramko. Puedes escribirle a zmei116@gmail.com o usar el formulario de contacto de esta web."] },
+      { "h": "Contador de visitas sin cookies", "p": ["La web y el simulador envían a su propio servidor, en /api/e, unos pocos eventos de una lista cerrada: páginas vistas (solo el idioma de la página), cambio de idioma, clics en los botones principales y en los enlaces de contacto, apertura y cambio de escena, el tipo de mando conectado (emisora, gamepad, teclado o pantalla táctil), el armado de los motores, los choques y el interruptor de paredes. No se instalan cookies, no se crea ningún identificador del dispositivo y los eventos no contienen tu dirección IP.", "Finalidad: saber qué partes de la web y del simulador son útiles (interés legítimo, art. 6.1.f del RGPD). Los eventos se conservan 12 meses."] },
+      { "h": "Google Analytics, solo con tu consentimiento", "p": ["La web y el simulador usan Google Analytics 4, un servicio de Google Ireland Limited (Gordon House, Barrow Street, Dublín 4, Irlanda), solo si pulsas Aceptar en el aviso. Hasta entonces no se carga nada de Google. El modo de consentimiento empieza con todos los tipos de almacenamiento denegados y Aceptar solo autoriza el almacenamiento de analítica; las funciones publicitarias y las señales de Google están desactivadas.", "Cuando aceptas, Google Analytics instala en esta web las cookies _ga y _ga_E7X0ES0QBE y registra las páginas que ves y lo que haces en ellas: los eventos del contador de arriba, las secciones de la página a las que llegas, los formularios que empiezas y envías (nunca su contenido ni tu correo) y los errores de los scripts de la página, junto con tu navegador, el tipo de dispositivo y una ubicación aproximada que Google deduce de tu dirección IP (Google Analytics 4 no guarda la dirección IP). Las cookies caducan como máximo a los 14 meses y Google conserva estos datos 14 meses; pueden tratarse fuera de la UE con las cláusulas contractuales tipo de la UE.", "Base jurídica: tu consentimiento (art. 6.1.a del RGPD). Tu elección se guarda en el almacenamiento del navegador. Puedes retirarlo en cualquier momento: «Configuración de cookies» al pie de cada página (en el simulador: «Configuración de cookies» en el menú de pausa) y después Rechazar. Las cookies se borran y no se envía nada más a Google."] },
+      { "h": "Solo en tu navegador", "p": ["La calibración de la emisora, el historial de vuelos y los favoritos se quedan en el almacenamiento de tu navegador. Son estrictamente necesarios para que funcione el simulador, nunca salen de tu dispositivo y no requieren consentimiento."] },
+      { "h": "Formulario de colaboración", "p": ["Si envías el formulario, tu correo, el perfil que elijas y tu mensaje se guardan en el servidor y se reenvían al bot de notificaciones de Telegram del propietario.", "Se conservan sin un plazo fijo, para que el propietario pueda volver a escribirte más adelante, incluso años después, hasta que pidas su supresión o retires tu consentimiento: escribe a zmei116@gmail.com o usa el formulario de contacto. Base jurídica: tu consentimiento (art. 6.1.a del RGPD)."] },
+      { "h": "Informes de errores e ideas", "p": ["Si envías un informe de error o una idea desde el simulador o desde esta web, se guardan en el servidor tu mensaje, la página y la escena en la que estabas, la versión, tu idioma y, si lo dejas, tu contacto (un correo u otro identificador). Los datos técnicos (navegador, tarjeta gráfica, pantalla, tiempos de fotograma, errores recientes, ajustes, el registro de vuelo y una pequeña imagen de la vista) solo se añaden si marcas la casilla correspondiente.", "Un informe de Física del dron («Ayuda a ajustarlo» en el simulador) lleva además el dron del que trata, el texto de Betaflight y el enlace al log de blackbox que pegues y, salvo que desmarques su casilla, los ajustes del simulador que cambiaste para ese dron, el modo de vuelo y el mando con el que vuelas (radio, gamepad, teclado o pantalla táctil). Se guardan y se reenvían como los detalles técnicos de un informe de error.", "Todo lo que envías, incluidos tu mensaje, tu contacto y, si los añadiste, los datos técnicos y la imagen, se reenvía al chat de Telegram del propietario (por lo que pasa por los servidores de Telegram), donde lee y clasifica los informes. Tu correo solo se usa para responderte: las respuestas del propietario y un agradecimiento cuando tu idea ya está en el simulador llegan desde su dirección de Gmail (zmei116@gmail.com) a través de los servidores de correo de Google. Para que la respuesta te llegue en el idioma en que escribiste, tu mensaje (para reconocer su idioma) y la respuesta del propietario (para traducirla) se envían a la API Gemini de Google. Nada se envía de forma automática, y si respondes, tu respuesta llega a su bandeja de Gmail. Si le cuentas una idea en persona y le das tu dirección, se guarda y se usa de la misma manera.", "Los informes se conservan mientras se trabaja en la idea o en el problema y después como registro de cómo se ha mejorado el simulador; tu contacto se conserva con ellos sin un plazo fijo, para que el propietario pueda volver a escribirte más adelante. La hoja de ruta pública solo muestra títulos redactados por nosotros, nunca tus palabras ni tu contacto. Puedes pedir en cualquier momento (zmei116@gmail.com) que se borre tu informe o solo tu correo. Base jurídica: tu consentimiento (art. 6.1.a del RGPD), que das al enviar el informe y al marcar la casilla de datos técnicos."] },
+      { "h": "Imágenes y datos de las escenas", "p": ["Las vistas previas de las escenas de esta página, y las propias escenas en el simulador, las carga tu navegador directamente desde los servidores de PlayCanvas (SuperSplat). Como con cualquier web, esos servidores ven tu dirección IP."] },
+      { "id": "fly-by-sound", "h": "Grabaciones de Fly by Sound", "p": ["Fly by Sound permite a pilotos ciegos o con baja visión aprender a pilotar de oído. La grabación está desactivada hasta que el piloto, o quien lo ayuda, la acepte. Si aceptas, el simulador graba en tu propio dispositivo: el vuelo (trayectoria, velocidad y palancas), los sonidos y las frases habladas que se reproducen, los eventos de la lección (puertas, toques, reinicios, pasos), tus respuestas a una breve encuesta y, si tu navegador permite el micrófono, tu voz. También anota tu idioma, los ajustes de audio, el tipo y el nombre del dispositivo de entrada, el nombre del adaptador gráfico y la versión del simulador, un identificador aleatorio de piloto y, solo si lo escribes, un apodo (nunca es obligatorio: por favor, no uses tu nombre real). Después de detener la grabación, la app ofrece una breve encuesta por voz. El micrófono sigue encendido mientras se hace la encuesta, para que las respuestas habladas queden en la grabación, y se apaga cuando la encuesta termina o se rechaza.", "La grabación se queda en tu dispositivo, en el almacenamiento privado del navegador, hasta que la guardes en un archivo o la envíes. Enviar requiere una confirmación aparte: una segunda pulsación de tecla después de que la aplicación pregunte, el botón Enviar con el consentimiento del piloto marcado o, si elegiste las órdenes de voz, decir sí. No se envía nada antes.", "Finalidad: probar y mejorar el lenguaje sonoro, las lecciones y el simulador con pilotos ciegos o con baja visión, y responderles. Base jurídica: tu consentimiento (art. 6.1.a RGPD), dado por separado para grabar, para enviar y, si las usas, para las órdenes de voz. Una grabación de voz es un dato personal, y el consentimiento es también su base. Puedes retirar el consentimiento en cualquier momento; eso no afecta a lo hecho antes.", "Una grabación que envíes se guarda en el servidor de este sitio y se reenvía al propietario por Telegram (así que pasa por los servidores de Telegram) y por correo electrónico (a través de Gmail). Solo el propietario puede abrirla en el servidor: la página de administración está tras su contraseña.", "Cuánto tiempo: el servidor conserva una grabación mientras dure el proyecto y como máximo cinco años, y la borra antes si el piloto o un padre lo pide. El propietario borra sus copias en Telegram y en su buzón con la misma petición. Una grabación que nunca se envió existe solo en tu dispositivo, y puedes borrarla allí en cualquier momento desde el panel de grabaciones.", "Pilotos menores de 18 años: una grabación solo se puede enviar si un padre, una madre o un tutor ha firmado el formulario de consentimiento y quien ayuda lo ha confirmado antes de grabar. La confirmación queda escrita en la grabación, y el servidor rechaza la grabación de un menor sin ella. Sin la confirmación, la grabación se queda en el dispositivo. Una plantilla del formulario de consentimiento está en el repositorio de código abierto de Fly by Sound (no es asesoramiento jurídico).", "Las órdenes de voz (decir «envíalo al autor») están desactivadas hasta que alguien marque la casilla en el panel de grabaciones. Usan el reconocimiento de voz del propio navegador, que envía el audio a su fabricante (en Chrome, a Google) con sus propias condiciones de privacidad: nosotros no recibimos ni controlamos ese audio. Las teclas siempre funcionan, y no se escucha nada mientras se graba. Para un piloto menor de 18 años, la casilla solo se puede marcar cuando el consentimiento del tutor está confirmado.", "Borrado: para que se borre una grabación enviada, escribe a zmei116@gmail.com o usa el formulario de contacto e indica la referencia que se muestra junto a la grabación en el panel de grabaciones (empieza por S-) o, si ya no la tienes, la fecha y la lección. Tus demás derechos están en «Tus derechos», más abajo."] },
+      { "id": "rooms", "h": "Volar juntos en salas", "p": ["Cuando vuelas con otros en una sala, los pilotos de esa sala ven el nombre que elegiste y la posición en directo de tu dron mientras estás allí. No hace falta cuenta ni correo. Las posiciones no se guardan: el servidor mantiene solo la última en memoria y la olvida cuando sales; una sala temporal se cierra 10 minutos después de que salga el último piloto. Tu dirección de red se guarda solo en memoria para limitar la frecuencia con la que se crean salas y se entra en ellas."] },
+      { "h": "Tus derechos", "p": ["Puedes solicitar el acceso a tus datos, su rectificación o supresión, la limitación del tratamiento y la portabilidad, así como oponerte al tratamiento o retirar tu consentimiento, a través del formulario de contacto o por correo electrónico.", "También tienes derecho a presentar una reclamación ante la autoridad de control polaca, el Presidente de la Oficina de Protección de Datos Personales (UODO)."] }
+    ],
+    "resetConsent": "Cambiar mi elección sobre la analítica",
+    "resetDone": "Elige en el aviso",
+    "contactTitle": "Contactar con el responsable",
+    "formLink": "Formulario de contacto",
+    "uodoLink": "UODO, autoridad polaca de protección de datos"
+  },
+  "licenses": {
+    "title": "Licencias — ShramkoGSFPV",
+    "description": "ShramkoGSFPV tiene licencia MIT. Software de terceros, fórmulas y contenido de escenas en los que se basa, con sus licencias.",
+    "eyebrow": "Licencias",
+    "h1": "Licencias y créditos",
+    "lead": "ShramkoGSFPV se publica bajo la licencia MIT, © 2026 Andrii Shramko. Se apoya en estos proyectos:",
+    "items": [
+      { "name": "ShramkoGSFPV", "license": "MIT", "d": "El simulador, esta web y las herramientas de medición. Si lo reutilizas, conserva el aviso de copyright y menciona a Andrii Shramko.", "href": "https://github.com/AndriiShramko/ShramkoGSFPV/blob/main/LICENSE" },
+      { "name": "PlayCanvas Engine", "license": "MIT", "d": "Renderizado con WebGPU, incluida la ordenación en GPU de los splats gaussianos.", "href": "https://github.com/playcanvas/engine" },
+      { "name": "Visor de SuperSplat", "license": "MIT, incluido en el proyecto", "d": "Se copian dos partes del visor, MIT, © 2011-2026 PlayCanvas Ltd.: el código de colisión por vóxeles, sin cambios de la versión v1.35.0 y con su cabecera de licencia original, y el renderizador del dibujo estocástico (versión v1.38.0: 14 archivos, dos de ellos con seis cambios de tipo de una línea marcados en el código). El texto de la licencia y la lista de cambios están en el archivo NOTICE del repositorio.", "href": "https://github.com/playcanvas/supersplat-viewer" },
+      { "name": "Rapier", "license": "Apache-2.0", "d": "Física determinista para lo que ocurre tras el choque: el dron y sus piezas.", "href": "https://github.com/dimforge/rapier" },
+      { "name": "fdlibm / musl", "license": "Aviso / MIT", "d": "Rutinas matemáticas portadas para que un vuelo dé resultados idénticos bit a bit en cualquier navegador. fdlibm © 1993 Sun Microsystems (aviso conservado); musl © Rich Felker y otros.", "href": "https://musl.libc.org/" },
+      { "name": "Betaflight", "license": "GPL-3.0, solo fórmulas", "d": "Las fórmulas de las curvas de rates y las constantes de escala del PID se leyeron de Betaflight 4.5.1 y se reimplementaron. No se incluye código de Betaflight.", "href": "https://github.com/betaflight/betaflight" }
+    ],
+    "scenesTitle": "Contenido de las escenas",
+    "scenes": "Las escenas pertenecen a sus autores y se cargan desde sus editores durante el uso; no forman parte de este proyecto. Los escaneos de muestra de Andrii Shramko tienen licencia CC BY 4.0. Las demás escenas conservan la licencia que sus autores eligieron en SuperSplat.",
+    "trademarksTitle": "Marcas",
+    "supportersTitle": "Colaboradores",
+    "supporters": "Los nombres, las fotos y las reseñas de las personas en las páginas de colaboradores les pertenecen. No están cubiertos por la licencia MIT y se retiran a petición."
+  },
+  "feedback": {
+    "button": "Opinión",
+    "buttonLabel": "Informar de un error, sugerir una idea o proponer una colaboración",
+    "title": "Opinión",
+    "lead": "¿Has encontrado un error, tienes una idea o quieres colaborar? Andrii lee cada mensaje.",
+    "kind": {
+      "label": "¿De qué se trata?",
+      "bug": "Error",
+      "idea": "Idea o deseo",
+      "coop": "Colaboración"
+    },
+    "bug": {
+      "message": "¿Qué ha fallado?",
+      "placeholder": "Qué hiciste, qué esperabas y qué pasó en su lugar"
+    },
+    "idea": {
+      "message": "Tu idea o deseo",
+      "placeholder": "¿Qué haría el simulador mejor para ti?"
+    },
+    "contact": {
+      "label": "Tu e-mail (opcional)",
+      "placeholder": "Tu dirección de e-mail",
+      "hint": "Deja tu e-mail si quieres respuesta: solo se usa para contestarte."
+    },
+    "diag": {
+      "consent": "Adjuntar datos técnicos para ayudar a arreglarlo",
+      "what": "Solo con esta casilla marcada, el informe incluye además:",
+      "items": [
+        "la versión del sitio",
+        "tu navegador, tamaño de pantalla e idiomas",
+        "la dirección de esta página",
+        "los mensajes de error recientes de la página"
+      ],
+      "none": "Nada más: ni cookies, ni archivos, ni datos personales."
+    },
+    "coop": {
+      "text": "La colaboración va por el formulario de contacto: quién eres, unas palabras y tu email.",
+      "go": "Abrir el formulario de contacto"
+    },
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "missing": "Escribe primero unas palabras.",
+    "done": {
+      "title": "Gracias, ya ha llegado.",
+      "id": "Número de tu informe: {id}. Menciónalo si vuelves a escribir."
+    },
+    "close": "Cerrar",
+    "error": "Esta vez no se ha podido enviar. Tu texto sigue aquí; inténtalo de nuevo en un momento."
+  },
+  "share": {
+    "label": "Compartir ShramkoGSFPV",
+    "hero": "¿Conoces a un piloto que debería probarlo? Compártelo:",
+    "footer": "Compártelo con un piloto",
+    "text": "Vuela un dron FPV a través de escaneos 3D reales, directamente en el navegador: rates y PID al estilo Betaflight, paredes contra las que te estrellas, tu propia emisora por USB. Gratis y de código abierto.",
+    "native": "Compartir…",
+    "copy": "Copiar enlace",
+    "copied": "Enlace copiado"
+  },
+  "supporters": {
+    "title": "Colaboradores — ShramkoGSFPV",
+    "description": "Pilotos y creadores que probaron ShramkoGSFPV, el simulador FPV gratuito y de código abierto en el navegador, y lo ayudaron con una reseña, una publicación o una idea.",
+    "eyebrow": "Colaboradores",
+    "h1": "Personas que ayudaron a ShramkoGSFPV",
+    "lead": "ShramkoGSFPV es gratuito y de código abierto, y a nadie se le paga por hablar de él. Las personas de este muro lo probaron y le dieron su tiempo, sus conocimientos o su audiencia: una reseña, una publicación, una idea. Gracias.",
+    "emptyTitle": "Las primeras tarjetas están en camino",
+    "emptyBody": "Este muro es nuevo. Aquí aparece una tarjeta cuando un piloto o un creador publica una reseña del simulador o envía una idea que llega al simulador.",
+    "joinTitle": "Cómo aparecer en este muro",
+    "join": [
+      "Vuela ShramkoGSFPV en tu navegador: sin instalar nada y sin cuenta.",
+      "Cuenta lo que piensas donde esté tu audiencia: un vídeo, una publicación, una historia, un mensaje en un grupo, en cualquier idioma.",
+      "Envía el enlace a Andrii. Tu tarjeta y tu propia página aparecen aquí."
+    ],
+    "giveTitle": "Qué recibes a cambio",
+    "give": [
+      "Tu propia página en este sitio y tu tarjeta en este muro, con enlaces a tus canales.",
+      "Tu nombre en el README del proyecto en GitHub.",
+      "Andrii comparte tu reseña en los grupos de Facebook de los que es miembro, en su perfil y en LinkedIn.",
+      "Tu dron como preajuste en el simulador, configurado a partir de tu diff all de Betaflight.",
+      "Tu lugar favorito como escena para volar, a partir de un escaneo 3DGS."
+    ],
+    "fly": "Volar ahora",
+    "wallTitle": "Personas y medios que ayudaron",
+    "press": {
+      "title": "Escriben sobre ShramkoGSFPV",
+      "lead": "Artículos, vídeos y directos sobre el simulador, en varios idiomas. Nadie cobró por ellos: sus autores lo probaron y se lo contaron a sus lectores. Cada medio tiene en este sitio una página de agradecimiento.",
+      "post": "Artículo",
+      "video": "Vídeo",
+      "thanks": "Nuestro agradecimiento a {name}"
+    },
+    "card": {
+      "review": "Reseña en {platform}",
+      "pending": "Reseña en camino"
+    },
+    "author": {
+      "role": "Autor de ShramkoGSFPV",
+      "note": "El proyecto es gratuito y de código abierto. No puedo pagar por reseñas, así que ofrezco lo que tengo: una página propia, tu tarjeta en el muro, mi audiencia y mi tiempo. Escríbeme sobre lo que quieras.",
+      "call": "Reservar una llamada"
+    },
+    "person": {
+      "metaDraft": "Hecha para {name} — ShramkoGSFPV",
+      "metaJoined": "{name} · colaboradores de ShramkoGSFPV",
+      "metaDescription": "{name}, {role}. Una página en ShramkoGSFPV, el simulador FPV gratuito y de código abierto en el navegador.",
+      "draftTitle": "Un borrador hecho para {name}",
+      "draftBody": "Esta página aún no es pública: nada en el sitio enlaza a ella y se pide a los buscadores que no la indexen. Se publica solo con tu permiso. ¿Quieres cambiar algo: el texto, la foto, los enlaces? Dímelo y lo cambio:",
+      "photoNote": "La foto es de tu perfil público; envíame otra si lo prefieres.",
+      "photoInitials": "No encontré una foto tuya, así que por ahora van tus iniciales; envíame una si quieres.",
+      "aboutTitle": "Quién es {name}",
+      "worksTitle": "Qué hace {name}",
+      "reviewTitle": "{name} sobre ShramkoGSFPV",
+      "reviewEmptyTitle": "Aquí irá tu reseña",
+      "reviewEmptyBody": "Un vídeo, una publicación, una historia: lo que publiques sobre ShramkoGSFPV, donde lo publiques. Envíame el enlace y aparecerá aquí con un enlace hacia ti.",
+      "watch": "Ver en {platform}",
+      "read": "Leer en {platform}",
+      "whyTitle": "Por qué te escribo",
+      "offerTitle": "Qué puedo hacer por ti",
+      "cardTitle": "Tu tarjeta en el muro de colaboradores",
+      "cardBody": "Así se ve tu tarjeta en el muro de las personas que ayudaron al proyecto.",
+      "wall": "Ver el muro",
+      "flyTitle": "Pruébalo",
+      "flyBody": "Gratis, en el navegador de un ordenador (Chrome o Edge), sin instalar nada y sin cuenta. Vuela con tu radio por USB, un mando o el teclado.",
+      "fly": "Abrir el simulador",
+      "flyScene": "Abrir la escena que elegí para ti"
+    }
+  },
+  "soundBand": {
+    "eyebrow": "Fly by Sound",
+    "h2": "Se puede pilotar un dron FPV de oído",
+    "text": "Pilotos FPV que ven ya lo han volado con los ojos cerrados, solo de oído. Ahora buscamos pilotos ciegos. Dos objetivos: pilotos ciegos en competiciones internacionales y una aplicación para el teléfono que crea un mapa sonoro.",
+    "link": "Para quién es y cómo unirte"
+  },
+  "pressBand": {
+    "eyebrow": "En los medios",
+    "h2": "Escriben sobre ShramkoGSFPV",
+    "text": "Sitios de drones, aviación y escaneo 3D escribieron sobre el simulador y lo mostraron en vídeo, en varios idiomas. Nadie cobró por ello.",
+    "link": "Todas las publicaciones y sus autores"
+  },
+  "sound": {
+    "title": "Fly by Sound: aprende a pilotar un dron de oído | ShramkoGSFPV",
+    "description": "Fly by Sound enseña a personas ciegas o con baja visión a pilotar un dron FPV simulado de oído, con sonido espacial y lecciones guiadas por voz. Teclado, mando o radio. Gratis y de código abierto; buscamos personas que lo prueben.",
+    "eyebrow": "Fly by Sound",
+    "h1": "Pilota un dron FPV de oído",
+    "lead": "Un modo gratuito del simulador ShramkoGSFPV en el que se vuela de oído. Está pensado para personas ciegas o con baja visión, y cualquier piloto puede probarlo. No hace falta ver: auriculares, teclado, mando o radio, y la aplicación habla por sí sola.",
+    "status": "Es un experimento en su primera etapa. Pilotos FPV que ven ya han volado en él con los ojos cerrados, solo de oído. El objetivo hacia el que vamos: que una persona sin vista aprenda a pilotar un dron FPV de oído, rápido y con seguridad, y compita en carreras. Los pilotos ciegos de nacimiento nos mostrarán qué mejorar, por eso necesitamos personas que lo prueben y tus comentarios.",
+    "toc": {
+      "label": "En esta página"
+    },
+    "newTab": "(se abre en una pestaña nueva)",
+    "hero": {
+      "lead": "Con auriculares oyes dónde hay una pared, dónde el paso está libre y dónde está el siguiente aro. Gratis, en el navegador, y la aplicación habla sola."
+    },
+    "hear": {
+      "title": "¿Qué oigo?"
+    },
+    "fig": {
+      "intro": "Las imágenes de abajo solo repiten el texto que tienen al lado, así que sin ellas no te pierdes nada. Las cifras son las del juego de sonidos predeterminado.",
+      "height": {
+        "title": "Altura: dron más alto, tono más alto",
+        "text": [
+          "Un tono suave sube poco a poco cuando ganas altura y baja cuando desciendes: un grado de la escala musical por cada medio metro.",
+          "Más o menos cada 1,25 segundos, una nota corta marca la altura a la que debes volar. Cuando tu tono y esa nota suenan igual, has llegado.",
+          "Si estás demasiado alto o demasiado bajo para la lección, el tono zumba."
+        ]
+      },
+      "wall": {
+        "title": "Paredes: cuanto más cerca el choque, más rápidos los golpes",
+        "text": [
+          "Una pared golpea desde su propio lado, a la izquierda o a la derecha. Los golpes siguen los segundos que faltan para chocar, no los metros.",
+          "Una pared empieza a golpear cuando faltan menos de 2,5 segundos para el choque: un golpe cada 0,54 segundos más o menos. Justo antes, uno cada 0,11 segundos. A menos de 2 metros, la cercanía por sí sola también los acelera, y a menos de 0,8 metros la pared se oye aunque no vueles hacia ella.",
+          "Cuando faltan menos de 1,5 segundos, los demás sonidos bajan para que la pared se oiga clara."
+        ]
+      },
+      "hum": {
+        "title": "El camino: un zumbido desde el siguiente aro o puerta",
+        "text": [
+          "Un zumbido grave sale del centro del siguiente aro o puerta, o del camino que tienes delante en un pasillo o un túnel. Gira hacia él y vuela hasta él.",
+          "Cuando el morro apunta hacia él, con un margen de 8 grados, el zumbido suena una octava más alto. Si no estás alineado con la puerta, el zumbido se vuelve áspero.",
+          "Se repite más rápido cuanto más cerca estás: 1,2 veces por segundo a 40 metros, 8 veces por segundo a 2 metros."
+        ]
+      },
+      "gates": {
+        "title": "Aros y puertas: una nota por cada uno",
+        "text": [
+          "Cada aro o puerta que pasas da una nota brillante, y las notas suben como una cancioncilla. Al final de una etapa de un circuito largo, la voz dice qué etapa has superado.",
+          "Si cruzas un aro por detrás suenan tres notas que bajan: no cuenta, y la voz te pide que vuelvas y lo cruces por delante.",
+          "Si recorres el circuito en sentido contrario con el morro por delante durante más de un segundo, oyes dos pares de notas que bajan y «Vas en sentido contrario. Da la vuelta.» Retroceder o deslizarte de lado nunca cuenta como ir en sentido contrario."
+        ]
+      },
+      "keys": {
+        "text": [
+          "Las nueve teclas del modo de sonido en un teclado normal. Lo que hace cada una está en la lista de abajo.",
+          "Pulsa K en el simulador y te las dice en voz alta, así que no hace falta aprenderlas de memoria."
+        ]
+      },
+      "moreTitle": "Qué más hay"
+    },
+    "media": {
+      "garden": "De fondo: un vuelo en el simulador por Winter Garden, un escaneo 3DGS de Andrii Shramko y el lugar de una de las lecciones de sonido.",
+      "pond": "De fondo: un vuelo FPV real de Andrii Shramko, pilotado con la vista en gafas FPV, no de oído: a ras de un estanque en un parque de Bydgoszcz.",
+      "acro": "De fondo: un vuelo FPV real de Andrii Shramko en Bydgoszcz, pilotado con la vista en gafas FPV, no de oído: sube junto a un abeto, un giro completo, un picado entre los árboles.",
+      "villa": "De fondo: un vuelo en el simulador, pilotado con la vista, por la villa Modlinek, un escaneo 3DGS de Andrii Shramko: alrededor de los tulipanes y luego a ras, bajo la mesa."
+    },
+    "start": {
+      "title": "¿Cómo empiezo?",
+      "text": "Ponte los auriculares y pulsa el botón. La aplicación te habla y empieza con una breve prueba de auriculares y las primeras lecciones: mantenerse en el aire, paredes, un pasillo y aros.",
+      "button": "Iniciar Fly by Sound",
+      "note": "Abre el simulador en modo sonido. Funciona mejor en un ordenador con un Chrome o un Edge recientes.",
+      "tryTitle": "Pruébalo ahora",
+      "steps": ["Ponte unos auriculares con cable y abre esta página en un ordenador con Chrome o Edge.", "Pulsa «Iniciar Fly by Sound». La aplicación empieza a hablar.", "Haz la breve prueba de auriculares.", "Empieza la primera lección, mantenerse en el aire. La tecla K dice en voz alta todas las teclas.", "Si vuelas con radio o con mando, conéctalo antes de empezar. Una persona que ve configura la radio una sola vez."]
+    },
+    "how": {
+      "title": "¿Cómo se puede volar de oído?",
+      "text": "El simulador convierte en sonido lo que ve la cámara del dron. En los auriculares oyes dónde hay una pared, dónde el paso está libre y dónde está el siguiente aro.",
+      "items": ["La pared se oye con antelación. El sonido depende de cuántos segundos faltan para chocar, no de los metros.", "La altura es un tono que se desliza. La altura que buscas tiene su propia nota: cuando los tonos coinciden, has llegado.", "Un timbre corto marca un paso libre. Si vas en la dirección equivocada, la aplicación te lo dice.", "Lo importante suena desde su lado, a la izquierda o a la derecha. Por eso hacen falta auriculares.", "Al principio el motor no suena, así que solo oyes las indicaciones. Su sonido se activa y su volumen se ajusta en la configuración.", "Una voz guía las lecciones: 33 lecciones y un camino rápido corto, desde mantenerse en el aire hasta paredes, pasillos, seis túneles, aros a tres alturas y velocidad de hasta 4,5 metros por segundo. Hay salas pequeñas para un microdron y una lección en un lugar real capturado como 3DGS (un Gaussian splat): Winter Garden.", "Los menús y la configuración también hablan: Escape abre un menú de la lección por voz.", "Para baja visión, las salas de las lecciones se dibujan con mucho contraste y hay un indicador de horizonte grande. Para pilotos sordos, un panel muestra las indicaciones sonoras."]
+    },
+    "need": {
+      "title": "¿Qué necesito?",
+      "items": ["Auriculares. Los de cable son mejores: el Bluetooth añade de 180 a 250 milisegundos de retraso. Desactiva Windows Sonic o Dolby Atmos.", "Un teclado, un mando o una radio RC. Una persona que vea configura la radio una sola vez.", "Un volumen cómodo. Si un sonido duele, quítate los auriculares y baja el volumen.", "Una persona que ayude la primera vez, con la radio y, si quieres grabar, con el consentimiento."]
+    },
+    "keys": {
+      "title": "Las teclas principales",
+      "intro": "La aplicación también te dice estas teclas en voz alta.",
+      "items": ["empezar o parar una grabación", "enviar la última grabación al autor", "oír dónde estás", "oír otra vez la última frase hablada", "abrir el glosario de sonidos", "volver al último punto de control; mantenla pulsada para empezar la lección de nuevo", "pasar al siguiente paso", "copiar un enlace que abre esta lección, con los ajustes de sonido que cambiaste, para compartirlo", "oír estas teclas"],
+      "reader": "Si una tecla no hace nada, puede que tu lector de pantalla esté en modo exploración: pulsa NVDA+Espacio en NVDA o Insert+Z en JAWS para que las teclas lleguen al simulador."
+    },
+    "now": {
+      "title": "Qué funciona ya y qué todavía no",
+      "tested": "Lo que ya se ha probado: pilotos FPV que ven, el autor y sus amigos, han volado con los ojos cerrados y han superado pasillos y obstáculos solo de oído. Funciona. Lo que aún no ha pasado: ningún piloto ciego de nacimiento lo ha probado todavía. Sus comentarios son lo que necesitamos para encontrar los problemas y mejorar la orientación por sonido. Escuchamos cada comentario y lo convertimos en mejoras.",
+      "worksTitle": "Funciona hoy",
+      "works": ["33 lecciones con voz y un camino rápido corto, y las indicaciones sonoras.", "Sonido en cualquier escaneo: la tecla barra invertida (Backslash) activa Fly by Sound en pleno vuelo, y Shift+G crea allí un circuito de puertas. El zumbido te lleva de puerta en puerta y la voz dice el tiempo de cada vuelta.", "Volar con otros: fuera de una lección de sonido, la tecla 9 abre «Volar con otros» y te lleva a la sala abierta de tu escaneo. Se dice en voz alta quién entra y quién sale.", "Teclado, mando o radio.", "Grabar tu vuelo junto con tu voz, enviarlo al autor y una breve encuesta.", "Un enlace a una lección con tu configuración de sonido (tecla L).", "Inglés, español, polaco y ruso."],
+      "notYetTitle": "Todavía no",
+      "notYet": ["El modo no se ha probado en la práctica con NVDA ni con JAWS.", "No se ha probado en teléfonos ni tabletas; por ahora hace falta un ordenador.", "Ningún hablante nativo ha escuchado todavía las frases en español, polaco y ruso."],
+      "goal": "Hacia dónde va. Hay dos objetivos. El primero: que las personas ciegas puedan participar en competiciones internacionales como pilotos FPV. El segundo: una aplicación para el teléfono. La cámara ve el entorno, la aplicación lo analiza y crea un mapa sonoro, y una persona ciega camina con auriculares orientándose por el sonido. Los dos se prueban primero aquí, en el simulador: es más sencillo y permite que muchas personas ciegas participen en analizar y mejorar cómo se convierte una imagen en sonido."
+    },
+    "test": {
+      "title": "Participa en las pruebas",
+      "text": "¿Eres una persona ciega o con baja visión y quieres volar? ¿O enseñas a personas así? Necesitamos tu experiencia: si los sonidos se entienden, si las lecciones ayudan, en qué momento se pierde el piloto.",
+      "items": ["Activa la grabación (T) y habla en voz alta mientras vuelas: qué oyes, qué entiendes, qué te molesta. Tu voz se graba junto con el vuelo, solo después de que permitas el micrófono.", "Envía la grabación (U); la aplicación te pide confirmarlo. Después hay una breve encuesta.", "Si prefieres no grabar tu voz, usa el formulario de comentarios del simulador o escribe al autor.", "Escuchamos las grabaciones junto con los datos del vuelo y, a partir de ellas, cambiamos los sonidos y las lecciones. Cómo se guardan se explica en la página de privacidad.", "Si quieres hacer la prueba con nosotros por videollamada, reserva una llamada. Hablamos inglés, polaco o ruso."],
+      "call": "Reservar una llamada",
+      "privacy": "Lee qué se recoge, para qué y durante cuánto tiempo"
+    },
+    "record": {
+      "title": "Grabar y enviar",
+      "items": ["La grabación está desactivada hasta que aceptes. Se guarda solo en tu dispositivo.", "Enviar es un paso aparte: la aplicación pregunta y tú confirmas con una segunda pulsación, con el botón Enviar o por voz si activaste las órdenes de voz.", "Los pilotos menores de 18 años necesitan el consentimiento firmado de un padre, una madre o un tutor, confirmado por quien ayuda, antes de poder enviar nada.", "Las órdenes de voz usan el reconocimiento de voz de tu navegador, que envía audio a su fabricante. Están desactivadas hasta que marques la casilla; las teclas siempre funcionan."],
+      "privacy": "Lee qué se recoge, para qué y durante cuánto tiempo"
+    },
+    "who": {
+      "title": "Para quién es y para qué",
+      "intro": "Cada parte de abajo tiene su propio enlace, así puedes enviar a cada persona justo la parte que le toca.",
+      "blind": {
+        "title": "Para personas ciegas o con baja visión",
+        "text": "Puedes probarlo ya: necesitas un ordenador, auriculares y un teclado o una radio. Pilotos FPV ya han superado pasillos y obstáculos en el simulador con los ojos cerrados, solo de oído: funciona. Pero nosotros vemos, y te necesitamos. Cuéntanos qué oyes, qué entiendes a la primera y qué te molesta: puedes hablar mientras vuelas y el simulador lo graba. Escuchamos cada comentario y hacemos cambios. Hay dos objetivos: que pilotos ciegos compitan en eventos internacionales de FPV, y que de este trabajo nazca una aplicación para el teléfono con la que caminar con auriculares y orientarse por el sonido."
+      },
+      "pilots": {
+        "title": "Para pilotos FPV",
+        "text": "Cierra los ojos y recorre un pasillo de oído. Así volamos con amigos y superamos obstáculos: la pared se oye antes, un tono guía la altura, un timbre marca el paso libre. Es una sensación nueva en vuelo. Pruébalo y cuéntanos dónde te falló el sonido. Enseña el simulador a personas ciegas que conozcas: sus comentarios valen más que los nuestros. El objetivo: que algún día se pongan en la salida de carreras internacionales."
+      },
+      "teachers": {
+        "title": "Para docentes, escuelas y organizaciones",
+        "text": "Es una clase lista para usar: un navegador, auriculares, y una voz guía las lecciones. El alumno aprende a entender el espacio por el sonido a velocidad, no solo al caminar. Queremos que participen tantas personas ciegas como sea posible: cada comentario ayuda a mejorar cómo se convierte una imagen en sonido. Todo se pule en el simulador porque aquí es más sencillo; después, el mismo sistema debería funcionar en un teléfono: la cámara ve el entorno y la aplicación crea un mapa sonoro. Escríbenos si queréis una clase de prueba o participar en las pruebas."
+      },
+      "press": {
+        "title": "Para periodistas y blogueros",
+        "text": "La noticia: pilotos de drones FPV recorren pasillos y obstáculos con los ojos cerrados, orientándose solo por el sonido, en un simulador gratuito de código abierto. El siguiente paso son los vuelos de pilotos ciegos y sus comentarios. Hay dos objetivos: personas ciegas en competiciones internacionales de FPV y una aplicación para el teléfono que convierte la imagen de la cámara en un mapa sonoro. El simulador es el banco de pruebas donde esta conversión de imagen en sonido se comprueba y se mejora junto con personas ciegas. El autor responde a tus preguntas por correo o en una llamada: en inglés, polaco o ruso."
+      },
+      "support": {
+        "title": "Para quien pueda apoyar",
+        "text": "El proyecto es gratuito; lo hace una sola persona con agentes de IA. El desarrollo necesita suscripciones de Claude Code y tiempo. Cualquier apoyo, aunque sea parcial, acerca los dos objetivos: competiciones para pilotos ciegos y la aplicación para el teléfono. Escríbenos y hablamos de cómo puedes ayudar; con tu permiso, aparecerás en la página de colaboradores."
+      },
+      "developers": {
+        "title": "Para desarrolladores e investigadores",
+        "text": "El código es abierto: el motor de sonido, las lecciones, el protocolo de pruebas y la plantilla de consentimiento están en el repositorio. Úsalo, pruébalo y propón tus propias formas de convertir el espacio en sonido."
+      },
+      "toStart": "Ir al inicio",
+      "toTest": "Cómo enviar comentarios",
+      "toOpen": "Los repositorios: la sección Código abierto",
+      "otherTitle": "Otras formas de ayudar"
+    },
+    "helpers": {
+      "items": ["Una plantilla de consentimiento (no es asesoramiento jurídico) y un protocolo de pruebas están en el repositorio de código abierto.", "Para un piloto menor de 18 años, el padre, la madre o el tutor firma el formulario y quien ayuda lo confirma en el panel de grabaciones antes de grabar.", "Mantén el volumen a un nivel seguro. Una página no puede medir la intensidad del sonido, así que un dispositivo escolar se calibra una vez: 75 dBA es la referencia para niños y 80 dBA para adultos."],
+      "lessonTitle": "Cómo dar una clase",
+      "lesson": ["Prepara un ordenador con Chrome o Edge y auriculares con cable para cada alumno. Calibra el volumen de antemano.", "Empieza con la prueba de auriculares y la lección de mantenerse en el aire. Después cada alumno avanza a su ritmo: R vuelve al último punto de control y mantener R pulsada reinicia la lección.", "La primera vez, un ayudante se sienta al lado: conecta la radio y confirma el consentimiento para grabar.", "Después de la lección, pregunta al alumno qué ha oído. Si está de acuerdo, puede decirlo en una grabación y su opinión nos llegará junto con el vuelo.", "La tecla L copia un enlace a la lección con su configuración de sonido. Dáselo al alumno para que siga en casa.", "Escuelas y organizaciones de personas ciegas: escríbenos si queréis una clase de prueba o un grupo de personas que lo prueben."]
+    },
+    "press": {
+      "facts": "Datos: gratis, sin cuenta; 33 lecciones; inglés, español, polaco y ruso; licencia MIT; creado por Andrii Shramko, piloto FPV y especialista en 3DGS.",
+      "write": "Escribir al autor",
+      "call": "Reservar una llamada"
+    },
+    "support": {
+      "items": ["Comentarios. Vuela y cuéntanos qué te ayudó y qué te molestó.", "Un enlace. Envía esta página a un docente, a una escuela o una organización de personas ciegas, a un foro o a un grupo de pilotos."],
+      "wallIntro": "Las personas que ya han ayudado están en esta página:",
+      "wall": "Colaboradores"
+    },
+    "open": {
+      "title": "Código abierto",
+      "text": "El motor de sonido, las lecciones, el formato de sesión y la herramienta de informes son un paquete de código abierto, Shramko Fly by Sound (licencia MIT). El simulador que lo lleva es ShramkoGSFPV.",
+      "repo": "Shramko Fly by Sound en GitHub",
+      "sim": "ShramkoGSFPV en GitHub",
+      "more": "El código es gratuito para todos. ¿Quieres mejorar el modo para pilotos ciegos? Empieza por el repositorio Shramko Fly by Sound; allí están también la plantilla de consentimiento y el protocolo de pruebas."
+    },
+    "help": {
+      "title": "Preguntas y comentarios",
+      "text": "Cuéntanos qué te ayudó y qué te molestó: dilo en una grabación, responde la encuesta tras una grabación, usa el formulario de comentarios del simulador o escribe al autor.",
+      "write": "Escribir al autor"
+    }
+  },
+  "goggles": {
+    "title": "Vuela ShramkoGSFPV en las DJI Goggles 3 con Shramko Goggles Link",
+    "description": "Shramko Goggles Link es una herramienta gratuita y de código abierto para Windows que muestra la pantalla del PC dentro de las DJI Goggles 3 por su cable USB, a unos 100 fps en 1080p. Vuela el simulador ShramkoGSFPV con tus gafas.",
+    "eyebrow": "Shramko Goggles Link · gratis y de código abierto",
+    "h1": "Vuela ShramkoGSFPV con tus DJI Goggles 3",
+    "lead": "Conecta las DJI Goggles 3 a un PC con Windows con su cable USB, abre Shramko Goggles Link y la pantalla del PC aparece dentro de las gafas: unos 100 fotogramas por segundo en 1080p. Abre el simulador y vuela escaneos 3D reales como se vuela un dron de verdad: con gafas.",
+    "pills": [
+      "Gratis",
+      "Código abierto, AGPL-3.0",
+      "Un cable USB, sin caja HDMI",
+      "~100 fps en 1080p",
+      "Seguimiento de cabeza a opentrack"
+    ],
+    "get": "Consigue la herramienta gratis",
+    "code": "Código en GitHub",
+    "heroNote": "La herramienta funciona en Windows con una tarjeta gráfica NVIDIA. El simulador es gratis, en Chrome o Edge.",
+    "newTab": "(se abre en una pestaña nueva)",
+    "video": {
+      "title": "Míralo funcionar",
+      "lead": "Andrii Shramko conecta las DJI Goggles 3 a un ordenador por USB: el escritorio de Windows en el monitor y el mismo escritorio dentro de las gafas. 35 segundos, narrado en inglés.",
+      "play": "Ver el vídeo en YouTube",
+      "short": "Versión vertical para el móvil (YouTube Shorts)",
+      "alt": "Shramko Goggles Link: las DJI Goggles 3 como monitor del PC por USB, gratis y de código abierto",
+      "note": "El vídeo se reproduce en YouTube. Esta página no carga nada de YouTube: la imagen de arriba está guardada en este sitio."
+    },
+    "why": {
+      "title": "Por qué volar el simulador con gafas",
+      "lead": "Un dron FPV real se vuela con gafas. Practica con la misma vista y con las mismas manos en la emisora.",
+      "items": [
+        {
+          "t": "La vista del piloto",
+          "d": "Con el navegador a pantalla completa, las gafas muestran solo el vuelo. Sin habitación, sin mesa, sin borde del monitor: el escaneo a tu alrededor, como en un vuelo real."
+        },
+        {
+          "t": "No depende de un juego",
+          "d": "La herramienta replica todo el monitor. ShramkoGSFPV, otro simulador FPV de tu PC, un vídeo o el escritorio: lo que esté en pantalla aparece en las gafas."
+        },
+        {
+          "t": "Unos 100 fps en 1080p",
+          "d": "Medido en vivo con las DJI Goggles 3: unos 100 fotogramas por segundo a 1920 × 1080, el tamaño de imagen del decodificador por hardware de las gafas."
+        },
+        {
+          "t": "Seguimiento de cabeza a 100 Hz",
+          "d": "Las gafas envían la posición de tu cabeza al PC 100 veces por segundo y la herramienta se la pasa a opentrack. Los simuladores que toman el seguimiento de cabeza de opentrack pueden usarla."
+        },
+        {
+          "t": "Un solo lanzador",
+          "d": "Un programa prepara las gafas y arranca la imagen. No hay nada que configurar a mano."
+        },
+        {
+          "t": "Gratis y abierto",
+          "d": "El código es público bajo AGPL-3.0-or-later. Léelo, compílalo tú mismo, informa de un problema o envía una corrección."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Vuela ShramkoGSFPV con las gafas en cinco pasos",
+      "items": [
+        "Instala DJI Assistant 2 en el PC: trae el controlador USB de las gafas.",
+        "Consigue Shramko Goggles Link en su página de descarga e instálalo.",
+        "Conecta las DJI Goggles 3 al PC con su cable USB-C, enciéndelas y abre Shramko Goggles Link. La pantalla del PC aparece en las gafas.",
+        "Abre este sitio en Chrome o Edge, pulsa «Volar ya» y elige un escaneo. Pulsa F11 para la pantalla completa: las gafas mostrarán solo el vuelo.",
+        "Conecta tu emisora por USB, o usa un mando o el teclado, y vuela."
+      ],
+      "note": "ShramkoGSFPV no lee opentrack: vuelas con la cámara del propio dron, como en un dron FPV real. El seguimiento de cabeza es para los simuladores que lo toman de opentrack."
+    },
+    "need": {
+      "title": "Qué necesitas",
+      "lead": "Comprobado en vivo con las DJI Goggles 3. Más modelos de gafas están en desarrollo.",
+      "rows": [
+        {
+          "label": "Sistema",
+          "value": "Windows 10 u 11, de 64 bits",
+          "tag": "Obligatorio"
+        },
+        {
+          "label": "Tarjeta gráfica",
+          "value": "NVIDIA con el codificador por hardware NVENC",
+          "tag": "Obligatorio"
+        },
+        {
+          "label": "Gafas",
+          "value": "DJI Goggles 3 y su cable USB-C",
+          "tag": "Comprobado en vivo"
+        },
+        {
+          "label": "Controlador",
+          "value": "DJI Assistant 2 instalado: añade el controlador USB de las gafas",
+          "tag": "Obligatorio"
+        },
+        {
+          "label": "Para el simulador",
+          "value": "Chrome o Edge con WebGPU",
+          "tag": "Obligatorio"
+        },
+        {
+          "label": "Otras gafas DJI",
+          "value": "Integra y Goggles 2: el soporte está en desarrollo",
+          "tag": "En desarrollo"
+        }
+      ]
+    },
+    "how": {
+      "title": "Cómo llega la imagen a las gafas",
+      "lead": "La imagen va del PC a las gafas y la posición de tu cabeza vuelve, todo por un solo cable USB.",
+      "items": [
+        {
+          "t": "Captura",
+          "d": "La herramienta toma la imagen de la pantalla del PC."
+        },
+        {
+          "t": "Codificación por hardware",
+          "d": "La tarjeta NVIDIA la comprime en H.264 con su codificador NVENC y el procesador queda libre para el simulador."
+        },
+        {
+          "t": "Por USB",
+          "d": "El flujo de vídeo llega a las gafas por el cable USB."
+        },
+        {
+          "t": "En las gafas",
+          "d": "Las DJI Goggles 3 la decodifican por hardware y te la muestran en 1080p."
+        },
+        {
+          "t": "La cabeza, de vuelta",
+          "d": "Las gafas informan hacia dónde miras 100 veces por segundo; la herramienta se lo pasa a opentrack."
+        }
+      ]
+    },
+    "download": {
+      "title": "Descarga",
+      "text": "El instalador se entrega en Drony Bydgoszcz, el sitio FPV del autor. Deja allí tu correo y el botón de descarga aparece al momento; el enlace también llega por correo, con avisos cuando la herramienta se actualiza.",
+      "button": "Ir a la descarga (página en inglés)"
+    },
+    "open": {
+      "title": "Código abierto",
+      "text": "Shramko Goggles Link es de código abierto bajo AGPL-3.0-or-later. Su código, su guía y sus incidencias están en GitHub. Si tienes unas DJI Goggles Integra o Goggles 2, tus pruebas e informes ayudan a incorporarlas.",
+      "more": "¿Necesitas algo así para otras gafas u otro hardware? Escribe al autor y lo hablamos.",
+      "repo": "Shramko Goggles Link en GitHub",
+      "sim": "ShramkoGSFPV en GitHub",
+      "write": "Escribir al autor"
+    }
+  }
+}

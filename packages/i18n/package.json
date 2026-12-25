@@ -1,0 +1,9 @@
+{
+  "name": "@gsfpv/i18n",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dictionaries for the landing (site/), the scene pages (scenepage/: the template words and the API's sentences), the simulator (fly/) and the owner's admin page (admin/): en, es, pl, ru",
+  "license": "MIT",
+  "type": "module",
+  "exports": { "./fly/*": "./locales/fly/*", "./admin/*": "./locales/admin/*", "./site/*": "./locales/site/*", "./scenepage/*": "./locales/scenepage/*", "./supporters/*": "./locales/supporters/*", "./common.json": "./locales/common.json", "./share.json": "./locales/share.json" }
+}

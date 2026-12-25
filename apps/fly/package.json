@@ -1,0 +1,34 @@
+{
+  "name": "@gsfpv/fly",
+  "version": "0.1.13-alpha",
+  "private": true,
+  "description": "基于 ShramkoGSFPV 的 3DGS 实景查看器、FPV 模拟和全景创作预演工具，支持本地 PLY/SOG、双平台场景、3D 物体标注及天空盒。 A ShramkoGSFPV fork for 3DGS scene viewing, FPV simulation and panoramic previsualization, with local PLY/SOG, online scenes, 3D annotations and skyboxes.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@gsfpv/collision": "workspace:*",
+    "@gsfpv/crash": "workspace:*",
+    "@gsfpv/i18n": "workspace:*",
+    "@gsfpv/input": "workspace:*",
+    "@gsfpv/prefs": "workspace:*",
+    "@gsfpv/render-pc": "workspace:*",
+    "@gsfpv/scenes": "workspace:*",
+    "@gsfpv/sim-core": "workspace:*",
+    "@gsfpv/tracks": "workspace:*",
+    "@mediapipe/tasks-vision": "1.2.3",
+    "@playcanvas/splat-transform": "3.12.0",
+    "@shramko/sonic-fpv": "workspace:*",
+    "mediabunny": "1.59.1",
+    "playcanvas": "2.24.2"
+  },
+  "devDependencies": {
+    "@playcanvas/supersplat-viewer": "1.35.0",
+    "vite": "^8.3.1"
+  }
+}

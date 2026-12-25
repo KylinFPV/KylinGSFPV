@@ -1,0 +1,21 @@
+/* The GPU hint (app/builtin/gpu-hint.ts): a scene note (app/scene-notes.ts) with the ways to put the browser on the faster
+   graphics, and the line that stays ("Graphics: ...") on the start screen and in the pause menu, which opens the same note in place. */
+.gpu-hint { pointer-events: auto; max-height: 55vh; overflow-y: auto; }
+.gpu-hint .gh-body { flex: 1 1 100%; min-width: 0; text-align: left; }
+.gpu-hint .gh-body p { margin: 0 0 6px; }
+.gpu-hint .gh-address { display: inline-block; max-width: 100%; margin: 2px 0; padding: 2px 8px; border-radius: 6px; background: rgba(255, 255, 255, .1); font: 600 13px/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace; overflow-wrap: anywhere; user-select: all; }
+.gpu-hint .gh-status { min-height: 1.35em; color: var(--accent); font-size: 13px; }
+.gpu-hint a.sn-btn { display: inline-flex; align-items: center; text-decoration: none; }
+
+/* the line that stays */
+.gpu-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; line-height: 1.35; color: var(--muted); }
+.gpu-line.gl-due .gl-text { color: var(--fg); }
+.gpu-line .gl-warn { color: var(--warn, #f0b429); }
+.gpu-line .gl-how { min-height: 30px; padding: 3px 10px; font-size: 13px; }
+.gpu-line .gl-more { display: flex; flex: 1 1 100%; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 4px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: rgba(8, 11, 16, .6); color: var(--fg); font-size: 14px; }
+.gpu-line .gl-more .sn-btn { min-height: 34px; padding: 4px 12px; }
+/* (top and bottom only: the sides stay the picker's own auto margins, which centre its column on a wide window; the height is
+   kept before the line's words arrive, so the picker under it does not jump) */
+.gpu-line-start { margin-top: -4px; margin-bottom: 12px; min-height: 1.35em; }
+.gpu-hint .gh-cost { color: var(--muted); font-size: 13px; }
+.gpu-row { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; margin-top: 8px; }

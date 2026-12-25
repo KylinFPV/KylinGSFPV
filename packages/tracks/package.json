@@ -1,0 +1,18 @@
+{
+  "name": "@gsfpv/tracks",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Courses in scans: free space from the voxel walls, a seeded course generator, the proof that a course is flyable, the path the sound beacon follows",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": { ".": "./src/index.ts", "./request": "./src/request.ts", "./splat-density": "./src/splat-density.ts" },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@gsfpv/collision": "workspace:*",
+    "@shramko/sonic-fpv": "workspace:*"
+  }
+}

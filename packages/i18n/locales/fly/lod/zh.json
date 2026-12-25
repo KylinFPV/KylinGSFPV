@@ -1,0 +1,9 @@
+{
+  "lod.line.auto": "细节层级：{levels}，按距离选择 · {drawn}/{budget} M 高斯点 · {scale}% 分辨率",
+  "lod.line.coarse": "细节层级：{levels}，场景加载时使用最粗层级 · {drawn}/{budget} M 高斯点 · {scale}% 分辨率",
+  "lod.line.final": "细节层级：{levels}，全部使用最精细层级（影院模式） · {drawn}/{budget} M 高斯点 · {scale}% 分辨率",
+  "lod.line.single": "单一细节层级（此场景没有其他层级） · {drawn}/{budget} M 高斯点 · {scale}% 分辨率",
+  "lod.lowered": " · 已从 {top} M 降低以保持帧率",
+  "lod.capped": " · 受“稳定帧率 ↔ 画质”限制在 {top} M 以下",
+  "lod.fallback": " · 流式文件未能打开，已显示单文件版本"
+}

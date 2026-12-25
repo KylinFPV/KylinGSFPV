@@ -1,0 +1,15 @@
+{
+  "set.camera.fpvLink": "Latencia del enlace FPV",
+  "set.camera.fpvLink.help": "Imita el retraso entre la cámara y tus gafas, y entre tus sticks y el dron. Elige tu sistema FPV para acostumbrarte a su retraso; Apagado no añade ninguno.",
+  "set.camera.fpvLink.opt.off": "Apagado",
+  "set.camera.fpvLink.opt.analog": "Analógico (20 + 7 ms)",
+  "set.camera.fpvLink.opt.hdzero": "HDZero (15 + 7 ms)",
+  "set.camera.fpvLink.opt.walksnail": "Walksnail (25 + 7 ms)",
+  "set.camera.fpvLink.opt.djiO3": "DJI O3 (30 + 7 ms)",
+  "set.camera.fpvLink.opt.djiO4": "DJI O4 (28 + 7 ms)",
+  "set.camera.fpvLink.opt.custom": "Personalizado",
+  "set.camera.linkVideoMs": "Latencia de vídeo",
+  "set.camera.linkVideoMs.help": "De la cámara a las gafas: la vista y los datos del vuelo en pantalla muestran el vuelo con este retraso. Un cambio aquí elige Personalizado.",
+  "set.camera.linkControlMs": "Latencia de control",
+  "set.camera.linkControlMs.help": "De los sticks al dron: tus sticks llegan al dron con este retraso. Un cambio aquí elige Personalizado."
+}

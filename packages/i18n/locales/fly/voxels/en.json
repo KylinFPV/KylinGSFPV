@@ -1,0 +1,16 @@
+{
+  "set.scene.dropFloaters": "Drop floating pieces under N blocks",
+  "set.scene.dropFloaters.help": "Noisy scans have floating specks that become invisible walls the drone crashes into. Every piece of the walls smaller than this many blocks (a block is 4×4×4 voxels) is removed, for this scan only. 0 keeps everything; the voxel grid shows what is left.",
+  "voxels.dropFloaters.on": "Floating pieces under {n} blocks dropped: {pieces}",
+  "voxels.dropFloaters.off": "Floating pieces kept: every piece counts as a wall again",
+  "voxels.dropped": "{pieces} floating pieces under {n} blocks dropped from the walls",
+  "voxels.dropHint": "Settings → Walls and voxel grid can drop the small ones from the walls",
+  "voxels.panel.title": "Walls and voxels",
+  "voxels.panel.fold": "Fold the panel",
+  "voxels.panel.unfold": "Unfold the panel",
+  "voxels.panel.close": "Close",
+  "voxels.legendOff": "Hide the voxel grid",
+  "voxels.nearThin": "Under the craft the walls are almost empty (the scan is thin here): the voxels show a hole, and the craft will not hit the ground here.",
+  "voxels.nearThinOnly": "Pick “{mode}” to see the scan.",
+  "voxels.outsideWalls": "The craft is outside the walls of this scan: there are voxels only inside them."
+}

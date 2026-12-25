@@ -1,0 +1,101 @@
+{
+  "assists": {
+    "altitude": "hold",
+    "autoArm": true,
+    "control": "velocity",
+    "maxClimbMps": 1,
+    "maxSpeedMps": 3,
+    "maxYawDps": 90,
+    "onTouch": "bump"
+  },
+  "attemptLimitS": 120,
+  "checkpoints": [],
+  "fastPath": false,
+  "format": "shramko-sonic-lesson/2",
+  "goals": [
+    {
+      "kind": "around",
+      "objectId": "pillar-1"
+    }
+  ],
+  "id": "walls-pillar",
+  "intro": [
+    {
+      "cues": [
+        "safety.obstacle"
+      ],
+      "key": "lesson.walls-pillar.intro.1"
+    },
+    {
+      "key": "lesson.walls-pillar.intro.2"
+    },
+    {
+      "cues": [
+        {
+          "cue": "safety.free",
+          "from": "left"
+        }
+      ],
+      "key": "lesson.walls-pillar.intro.3"
+    },
+    {
+      "key": "lesson.walls-pillar.goal.1"
+    }
+  ],
+  "layers": {
+    "hazardVoices": 2,
+    "heightBandM": null,
+    "on": [
+      "safety",
+      "height",
+      "shape",
+      "room",
+      "voice"
+    ]
+  },
+  "module": 3,
+  "order": 11,
+  "pass": {
+    "attempts": 3,
+    "blocking": true,
+    "maxTouches": 1,
+    "required": 3
+  },
+  "speech": {
+    "hints": [
+      {
+        "key": "lesson.walls-pillar.hint.1"
+      }
+    ],
+    "pass": {
+      "key": "lesson.walls-pillar.pass"
+    },
+    "retry": {
+      "key": "lesson.walls-pillar.retry"
+    }
+  },
+  "start": {
+    "pos": [0, 1.5, 4.75],
+    "yawDeg": 0
+  },
+  "title": {
+    "key": "lesson.walls-pillar.title"
+  },
+  "version": 3,
+  "world": {
+    "kind": "analytic",
+    "spec": {
+      "generator": "pillars",
+      "params": {
+        "aheadM": 5.5,
+        "depthM": 12.5,
+        "heightM": 3.2,
+        "layout": "single",
+        "radiusM": 0.3,
+        "widthM": 10
+      },
+      "seed": 0,
+      "version": 2
+    }
+  }
+}

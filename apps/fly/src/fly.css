@@ -1,0 +1,485 @@
+:root { color-scheme: dark; --bg: #07080a; --bg2: #0e1116; --line: #1f2630; --fg: #e8eaed; --muted: #9aa3ad; --accent: #4ade80; --accent-ink: #052e16; --warn: #fbbf24; --bad: #f87171; --panel: rgba(12,14,18,.92); --r: 12px; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow: hidden; overscroll-behavior: none; }
+body.flying { touch-action: none; }
+#view { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+#ui { position: fixed; inset: 0; pointer-events: none; }
+#ui .interactive, #ui button, #ui a, #ui input, #ui select, #ui label, #ui summary { pointer-events: auto; }
+h1 { font-size: 22px; margin: 0 0 12px; } h2 { font-size: 18px; margin: 0 0 10px; } h3 { font-size: 16px; margin: 0 0 4px; }
+.muted { color: var(--muted); } .small { font-size: 13px; } .ok { color: var(--accent); } .warn { color: var(--warn); } .error { color: var(--bad); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg2); color: var(--fg); font: inherit; cursor: pointer; text-decoration: none; }
+.btn:hover { border-color: #334155; } .btn:focus-visible, .scene-card:focus-visible, .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.btn[hidden] { display: none; } /* .btn sets display, which would beat the hidden attribute (Record outside cinema) */
+.btn.block { display: flex; width: 100%; margin: 6px 0; }
+.pill { font-size: 12px; background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 1px 8px; margin-left: 8px; vertical-align: middle; }
+/* screens */
+.screen { position: absolute; inset: 0; overflow: auto; padding: max(16px, env(safe-area-inset-top)) 16px 96px; background: linear-gradient(180deg, rgba(7,8,10,.94), rgba(7,8,10,.98)); }
+.screen > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+/* start page (ui/scenes.ts): brand header, local files first, then the SuperSplat section */
+.home-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; padding: 2px 0 14px; border-bottom: 1px solid var(--line); }
+.home-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.home-logo { flex: none; width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; }
+.home-logo-svg { width: 100%; height: 100%; display: block; }
+.home-brand-text { min-width: 0; }
+.home-title-line { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.home-title-line h1 { margin: 0; font-size: 26px; line-height: 1.15; letter-spacing: .2px; }
+.home-ver { font: 600 12px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--accent); border: 1px solid rgba(74, 222, 128, .35); background: rgba(74, 222, 128, .1); border-radius: 999px; padding: 4px 8px; cursor: pointer; }
+.home-ver:hover { background: rgba(74, 222, 128, .2); border-color: var(--accent); }
+.home-ver:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.home-fork { margin: 4px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.home-fork a, .home-fork-note a, .home-author a, .home-changelog a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.home-fork a:hover, .home-author a:hover { filter: brightness(1.15); }
+.home-fork-note { margin: 2px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+.home-author { margin: 2px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.home-author a { font-weight: 600; }
+/* changelog dialog (ui/changelog.ts) opened from the version badge */
+.changelog-backdrop { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, .62); }
+.changelog-dialog { width: min(680px, 100%); max-height: min(82vh, 720px); display: flex; flex-direction: column; border-radius: 16px; border: 1px solid rgba(255, 255, 255, .16); background: #0e1218; color: var(--fg); box-shadow: 0 24px 60px rgba(0, 0, 0, .55); }
+.changelog-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.changelog-head h2 { margin: 0; font-size: 17px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.changelog-current { font: 600 12px/1 ui-monospace, Consolas, monospace; color: var(--accent); }
+.changelog-body { overflow-y: auto; padding: 12px 16px 16px; }
+.changelog-entry + .changelog-entry { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .08); }
+.changelog-entry h3 { margin: 0 0 6px; font-size: 14px; display: flex; align-items: baseline; gap: 8px; }
+.changelog-ver { color: var(--accent); font-family: ui-monospace, Consolas, monospace; }
+.changelog-date { color: var(--muted); font-size: 12px; font-weight: 400; }
+.changelog-entry ul { margin: 0; padding-left: 18px; color: var(--fg); font-size: 13px; line-height: 1.65; }
+.changelog-entry li + li { margin-top: 3px; }
+.home-lang { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; flex: none; }
+.home-lang-select { min-height: 40px; background: var(--bg2); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font: inherit; cursor: pointer; }
+.home-lang-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.home-section { margin-top: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: rgba(14, 17, 22, .55); }
+.home-local { border-color: rgba(74, 222, 128, .2); }
+.home-h2 { font-size: 16px; margin: 0 0 10px; }
+.home-ztx { border-color: rgba(96, 165, 250, .24); }
+.provider-title { display: flex; align-items: center; gap: 8px; }
+.provider-logo { display: inline-grid; place-items: center; width: 24px; height: 24px; flex: none; }
+.provider-logo-image { width: 24px; height: 24px; object-fit: contain; }
+.provider-logo-fallback { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 5px; color: var(--muted); border: 1px solid var(--line); font-size: 10px; font-weight: 700; }
+.provider-logo [hidden] { display: none !important; }
+.provider-featured { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 7px; }
+.provider-featured-title { display: flex; align-items: center; gap: 8px; cursor: pointer; border-radius: 7px; padding: 7px 6px; font-size: 14px; font-weight: 600; color: var(--fg); list-style: none; }
+.provider-featured-title::-webkit-details-marker { display: none; }
+.provider-featured-title::after { content: ''; margin-left: auto; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); width: 7px; height: 7px; transform: rotate(45deg); }
+.provider-featured[open] > .provider-featured-title::after { transform: rotate(225deg); }
+.provider-featured-title:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.provider-featured-title:hover { background: var(--bg2); }
+.provider-featured[open] > .provider-featured-title { margin-bottom: 8px; }
+.ztx-featured-note { margin: 4px 0; }
+.scene-paste-hint { margin: 0 0 10px; color: var(--muted); font-size: 13px; line-height: 1.6; max-width: 900px; }
+.scene-paste { display: flex; gap: 8px; margin-bottom: 6px; }
+.scene-input { flex: 1; min-width: 0; min-height: 44px; font-size: 16px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: #0b0e12; color: var(--fg); }
+.scene-error { margin: 8px 0 0; color: var(--bad); font-size: 14px; }
+.scene-error:empty { display: none; }
+.scene-local { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; }
+.scene-local .btn { flex: 0 1 auto; }
+.scene-local-hint { flex: 1 1 260px; margin: 0; }
+.tabs { display: flex; gap: 6px; margin: 10px auto; flex-wrap: wrap; }
+.tab { min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: inherit; cursor: pointer; }
+.tab[aria-selected="true"] { color: var(--fg); border-color: var(--accent); }
+.filters { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.filters select { min-height: 40px; background: var(--bg2); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font: inherit; }
+.scene-grid, .drone-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.scene-cell { position: relative; min-width: 0; }
+.scene-card { display: flex; flex-direction: column; gap: 4px; width: 100%; text-align: left; padding: 0 0 10px; border-radius: var(--r); border: 1px solid var(--line); background: var(--bg2); color: var(--fg); cursor: pointer; overflow: hidden; font: inherit; }
+.scene-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #111; }
+/* E.8: "Continue: <last scene>" above the tabs: poster left, title right */
+.scene-continue { flex-direction: row; align-items: center; gap: 12px; padding: 0 12px 0 0; margin-bottom: 10px; max-width: 520px; }
+.scene-continue img { width: 160px; flex: none; }
+/* the picker over the flight (pause menu -> Change scan, app/scene-host.ts): opaque, above the flight's buttons */
+.screen.scenes.in-flight { z-index: 6; background: var(--bg); }
+.screen.scenes.in-flight > .panel-x { float: right; margin: 0; }
+.scene-title { padding: 0 10px; font-weight: 600; } .scene-meta { padding: 0 10px; color: var(--muted); font-size: 13px; }
+.star { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 999px; border: 0; background: rgba(0,0,0,.55); color: #9aa3ad; font-size: 20px; cursor: pointer; }
+.star.on { color: var(--warn); }
+.empty { color: var(--muted); }
+.drone-card { border: 1px solid var(--line); border-radius: var(--r); padding: 14px; background: var(--bg2); min-width: 0; }
+.drone-card.selected { border-color: var(--accent); }
+/* drone picker: starts under the top buttons so Controls and Pause stay visible and clickable;
+   its own header (title and close) stays put while the cards scroll */
+.screen.drones { top: calc(max(10px, env(safe-area-inset-top)) + 76px + var(--banner-h, 0px)); padding-top: 0; background: var(--bg); } /* opaque: the credit and the HUD showed through */
+/* full width band (the column stays 1100 px): the cards scroll under it */
+.screen.drones > .drone-head { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 12px; max-width: none; margin: 0 -16px; padding: 10px max(16px, calc((100% - 1100px) / 2 + 16px)) 6px; background: var(--bg); }
+.drone-head h1 { margin: 0; }
+.drone-head .panel-x { flex: none; margin-right: -8px; }
+.spec-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: 14px; padding: 3px 0; border-bottom: 1px dashed var(--line); }
+.spec-row .src { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
+.src-estimate { color: var(--warn) !important; }
+.rate-curve { display: block; margin: 8px 0; width: 100%; max-width: 220px; }
+.choice { display: flex; flex-direction: column; gap: 4px; margin: 10px 0; max-width: 560px; }
+.progress { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; max-width: 560px; } .progress > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .15s; }
+.wizard-msg { font-size: 18px; min-height: 2.6em; }
+.stick-anim { width: 120px; height: 120px; border-radius: 16px; border: 1px solid var(--line); margin: 12px 0; position: relative; }
+.stick-anim::after { content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px; border-radius: 50%; background: var(--accent); transition: transform .4s; }
+.stick-anim[data-prompt="throttle"]::after { transform: translateY(-40px); } .stick-anim[data-prompt="yaw"]::after, .stick-anim[data-prompt="roll"]::after { transform: translateX(40px); } .stick-anim[data-prompt="pitch"]::after { transform: translateY(-40px); }
+.bars { max-width: 560px; } .bar-row { display: grid; grid-template-columns: 90px 1fr; gap: 8px; align-items: center; margin: 4px 0; } .bar { height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; } .bar > i { display: block; height: 100%; background: var(--accent); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+/* OSD */
+.hud { position: absolute; inset: 0; }
+.osd { position: absolute; font: 600 15px/1.25 ui-monospace, "Cascadia Mono", Consolas, monospace; text-shadow: 0 1px 2px #000, 0 0 4px #000; color: #fff; }
+/* --banner-h: total height of the notes at the top edge (flight.ts stackBanners); the top line,
+   the top buttons and the touch hint move down by it, so a note never prints over them */
+.osd.tl { top: calc(max(14px, env(safe-area-inset-top)) + var(--banner-h, 0px)); left: 44px; }
+/* lane center-throttle: centred style in acro, the throttle is direct (ui/hud.ts acroLine) */
+/* the F3 block and the centred style's acro line (lane center-throttle) in one column at F3's place: the line flows under F3 */
+.osd-col { position: absolute; top: calc(44px + var(--banner-h, 0px)); left: 44px; display: flex; flex-direction: column; gap: 6px; }
+.osd-col > .osd { position: static; }
+.osd.acro-thr { max-width: min(60ch, calc(100vw - 88px)); white-space: normal; }
+.osd.acro-thr[hidden] { display: none; } .osd.tr { top: calc(max(14px, env(safe-area-inset-top)) + var(--banner-h, 0px)); right: 16px; text-align: right; }
+.osd.bl { bottom: 14px; left: 16px; } .osd.br { bottom: 14px; right: 16px; text-align: right; font-size: 12px; font-weight: 500; opacity: .85; white-space: nowrap; } /* one line: flight.ts picks a text that fits beside the telemetry */
+.osd.frame { top: calc(44px + var(--banner-h, 0px)); left: 44px; font-size: 12px; } .hidden { display: none; }
+.osd.frame .detail { max-width: 60ch; } /* the levels-of-detail and input lines wrap like the slow-screen hint, clear of the centre notes */
+.osd .armed { color: var(--accent); } .osd .disarmed { color: var(--warn); } .osd .crash { color: var(--bad); }
+.gate-msg { position: absolute; left: 50%; bottom: 64px; transform: translateX(-50%); background: rgba(0,0,0,.55); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 14px; max-width: 90vw; text-align: center; }
+.gate-msg:empty { display: none; }
+/* armed and flying (flight.ts Hud): the guidance for getting into the air goes, and comes back
+   when disarmed or crashed; a card hanging over the whole flight was a pilot's complaint */
+#ui.hud-flying .touch-hint, #ui.hud-flying > .banner, #ui.hud-flying > .bake-box, #ui.hud-flying .input-note { display: none; }
+/* walls W3: the build offer of a scan without walls and its progress stay in sight in flight (walls.ts keep) */
+#ui.hud-flying:not(.hud-off) > .bake-box.keep { display: flex; }
+/* H: every text on the flight view off (.hud itself is hidden by flight.ts); buttons and pads stay */
+#ui.hud-off .touch-hint, #ui.hud-off > .banner, #ui.hud-off > .bake-box, #ui.hud-off .attribution, #ui.hud-off .input-note { display: none; }
+.hud-note { position: absolute; left: 50%; top: calc(max(14px, env(safe-area-inset-top)) + 30px + var(--banner-h, 0px)); transform: translateX(-50%); max-width: min(90vw, 420px); background: rgba(0,0,0,.6); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 13px; text-align: center; }
+.hud-note[hidden] { display: none; }
+/* lane ux4a (U1): the one message stack (ui/messages.ts, messages-logic.ts messagePlace): 16 px lines that stay long enough;
+   a problem has an amber edge, what to do, "Send to the author" and its 44 px cross. Wide: top centre, bottom above a
+   third of the height (the script folds older lines into "+N"); narrow or low (.msg-side): the left third. */
+.hud-note.msg-stack { background: none; padding: 0; width: max-content; max-width: min(560px, 33vw); display: flex; flex-direction: column; align-items: stretch; gap: 6px; font-size: 16px; line-height: 1.35; text-align: left; }
+.hud-note.msg-stack[hidden] { display: none; }
+#ui > .hud-note.msg-stack.msg-side { left: max(12px, env(safe-area-inset-left)); top: calc(max(14px, env(safe-area-inset-top)) + 30px + var(--banner-h, 0px)); transform: none; width: min(30vw, 300px); max-height: 60vh; overflow: hidden; }
+.msg { display: flex; align-items: flex-start; gap: 4px; background: rgba(0,0,0,.72); color: #fff; padding: 10px 14px; border-radius: 8px; }
+.msg[hidden] { display: none; }
+.msg-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.msg-done { border-left: 4px solid #4caf50; }
+.msg-problem { border-left: 4px solid #ffb300; padding-right: 0; }
+.msg-fix { margin-top: 4px; color: #ffe08a; }
+.msg-send { margin-top: 8px; min-height: 44px; font-size: 15px; }
+.msg-x { flex: none; margin: -10px 0 -10px 0; color: #fff; }
+.msg-more { align-self: center; background: rgba(0,0,0,.72); color: #fff; padding: 4px 12px; border-radius: 8px; font-size: 15px; }
+.msg-more[hidden] { display: none; }
+button.msg-more { border: 0; min-height: 44px; cursor: pointer; font: inherit; font-size: 15px; text-decoration: underline; }
+/* the Messages list (ui/messages-panel.ts) and its top-row button with the count of problems not read */
+/* above the walls menu (z 40): the list is the top window, so Esc (panel-head closeTop, the highest layer) closes it first */
+.panel.messages-panel { z-index: 50; }
+.messages-panel .msg-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.msg-item { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,.05); font-size: 16px; line-height: 1.35; }
+.msg-item.msg-problem { border-left: 4px solid #ffb300; }
+.msg-item.msg-done { border-left: 4px solid #4caf50; }
+.msg-icon { flex: none; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,.12); font-weight: 700; }
+.msg-problem .msg-icon { background: #ffb300; color: #111; }
+.top-actions .btn.msg-top { position: relative; min-width: 44px; min-height: 44px; padding: 6px 10px; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; }
+.msg-count { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #ffb300; color: #111; font-size: 12px; font-weight: 700; line-height: 20px; text-align: center; }
+.msg-count[hidden] { display: none; }
+/* panels & overlays (fade, never a full-screen flash) */
+.panel { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; animation: fadein .4s ease both; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; }
+.panel-x { width: 44px; height: 44px; border: 0; background: transparent; color: var(--fg); font-size: 24px; cursor: pointer; }
+.set-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; margin: 8px 0; }
+/* PID: one grid, a letter over each column, every axis on one line (flight.ts settingsPanel) */
+.pid-block { margin: 12px 0 8px; }
+.pid-block > p { margin: 0 0 6px; }
+.pid-grid { display: grid; grid-template-columns: auto repeat(4, minmax(44px, 64px)); gap: 6px 8px; align-items: center; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.02); }
+.pid-h { font: 600 12px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--muted); text-align: center; letter-spacing: .06em; }
+.pid-ax { white-space: nowrap; } /* its column is as wide as the longest axis name (auto), never cut on a phone */
+.pid-grid input.pid { width: 100%; min-width: 0; min-height: 36px; background: #0b0e12; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; font: 500 14px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; text-align: center; font-variant-numeric: tabular-nums; }
+.pid-grid input.pid:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+@media (max-width: 380px) { /* a 320 px phone: the longest axis name (Polish pitch) and four 3-digit fields still fit */
+    .pid-grid { grid-template-columns: auto repeat(4, minmax(34px, 64px)); gap: 6px 4px; padding: 8px; }
+    .pid-grid input.pid { padding: 4px 2px; font-size: 13px; }
+}
+.set-row select { min-height: 40px; background: var(--bg2); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+/* a select is as wide as its longest option: the Spanish gravity-mode option pushed the panel
+   96 px sideways on a phone (Polish 26 px). It takes the free columns and may shrink */
+.set-row > * { min-width: 0; }
+.set-row > select { grid-column: 2 / -1; width: 100%; }
+details summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; }
+/* starts under the top buttons (they end 78 px down, lower by the notes' --banner-h): on a phone
+   the card covered the lower third of Controls and Pause */
+.crash-overlay { position: absolute; left: 50%; top: calc(max(10px, env(safe-area-inset-top)) + 88px + var(--banner-h, 0px)); transform: translateX(-50%); width: min(560px, calc(100vw - 32px)); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; animation: fadein .5s ease both; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+/* a modal panel (pause menu, settings...) stays on top: a crash overlay that shows up meanwhile
+   (it waits for the crash to settle) would cover its buttons, so it waits under the panel */
+#ui:has(> .panel) > .crash-overlay { visibility: hidden; }
+/* the crash card owns the top of the view while it is up: the pad hint, the voxel legend and the
+   walls box (all at the same height) would print half over its edge; they come back on respawn */
+#ui:has(> .crash-overlay) .touch-hint, #ui:has(> .crash-overlay) > .voxel-legend, #ui:has(> .crash-overlay) > .bake-box { visibility: hidden; }
+.crash-overlay { max-height: calc(100vh - max(10px, env(safe-area-inset-top)) - 104px - var(--banner-h, 0px)); overflow: auto; }
+dl.measure { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; } dl.measure dd { margin: 0; font-family: ui-monospace, monospace; }
+.replay-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+.banner { position: absolute; top: 0; left: 0; right: 0; background: #3b2f0b; color: #fde68a; padding: 8px 16px; font-size: 14px; text-align: center; } /* stacked by flight.ts */
+.test-mode-tag { position: fixed; left: 50%; bottom: 6px; transform: translateX(-50%); z-index: 60; background: #7f1d1d; color: #fff; padding: 2px 10px; border-radius: 4px; font: 12px/1.5 ui-monospace, monospace; pointer-events: none; } /* ?render=off only (app/test-modes.ts) */
+.attribution { position: absolute; left: 16px; bottom: 40px; font-size: 12px; color: #d1d5db; text-shadow: 0 1px 2px #000; max-width: 60vw; }
+.attribution a { color: #bbf7d0; }
+.bake-box { position: absolute; top: calc(44px + var(--banner-h, 0px)); left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 92vw; }
+.bake-box .btn { background: rgba(12,14,18,.85); }
+/* a phone: the top buttons (Settings, Controls, Pause) reach the middle, so the walls box goes under them and the hint line */
+@media (max-width: 640px) { .bake-box { top: calc(max(10px, env(safe-area-inset-top)) + 100px + var(--banner-h, 0px)); } }
+/* wider, but the top buttons still reach the box (a narrow window, a long language, the REC dot): under them (ui/top-row.ts) */
+@media (min-width: 641px) { #ui.top-crowded > .bake-box { top: calc(var(--top-row-bottom, 78px) + 8px); } }
+/* a key's note that would meet the top row goes under the row and the walls box (ui/top-row.ts, v0.8) */
+@media (min-width: 641px) { #ui.note-crowded > .hud-note { top: calc(max(var(--top-row-bottom, 78px), var(--bake-bottom, 0px)) + 8px); } }
+.bake-status { font-size: 13px; color: #d1d5db; text-shadow: 0 1px 2px #000; text-align: center; }
+.bake-status:not(:empty) { background: rgba(0,0,0,.6); color: #fff; padding: 6px 12px; border-radius: 8px; }
+.badge-nowalls { background: rgba(12,14,18,.85); border: 1px solid var(--warn); color: var(--warn); padding: 6px 12px; border-radius: 999px; font-size: 13px; max-width: 92vw; text-align: center; }
+.top-actions { position: absolute; top: calc(max(10px, env(safe-area-inset-top)) + var(--banner-h, 0px)); right: 16px; display: flex; gap: 8px; margin-top: 28px; }
+.top-actions .btn { min-height: 40px; padding: 6px 12px; background: rgba(12,14,18,.7); }
+/* v0.9: full screen (app/builtin/top.ts); a phone has no use for it and no room (the F key still works) */
+.top-actions .btn.fullscreen { padding: 6px 10px; display: inline-flex; align-items: center; }
+.top-actions .btn.fullscreen[hidden] { display: none; }
+@media (max-width: 640px), (max-height: 500px) { .top-actions .btn.fullscreen { display: none; } }
+/* v0.8: the quick mute (app/builtin/sound.ts); dimmed while the motor sound is off */
+.top-actions .btn.speaker { padding: 6px 10px; display: inline-flex; align-items: center; }
+.top-actions .btn.speaker.muted { color: #9ca3af; }
+/* a phone, upright or on its side (the row of buttons fills the width, or the credit shares its height):
+   the speaker leaves the row for the right edge under it, like the REC dot */
+@media (max-width: 640px), (max-height: 500px) { .top-actions .btn.speaker { position: fixed; right: 16px; top: calc(var(--top-row-bottom, 78px) + 8px); width: 44px; height: 44px; min-height: 44px; padding: 0; justify-content: center; border-radius: 50%; }
+    /* the touch hint at the same height keeps clear of it on both sides */
+    .touch-hint { width: calc(100vw - 128px); } }
+/* fix-editor-bar run 2 (the layout probe at 390x844: the row is 404 px wide, Messages began at x -30.6, off the view): an
+   upright phone wraps the row onto a second line from the right, clear of the REC dot at the left (6 + 32 + 8 px); ui/top-row.ts
+   measures the taller row (--top-row-bottom), so the speaker, the editor bar and the windows go under it */
+/* and on a phone every button of the row is a 44 px target (the wrapped second line had 40 px Controls and Pause) */
+@media (max-width: 640px), (max-height: 500px) { .top-actions .btn { min-width: 44px; min-height: 44px; } }
+@media (max-width: 480px) { .top-actions { flex-wrap: wrap; justify-content: flex-end; max-width: calc(100vw - 62px); } }
+/* loading: every row has a fixed height (numbers change, nothing moves); the bar and the sweep are
+   transforms, which keep animating while the main thread decodes the scan. Above the screens, so
+   its fade shows what comes next underneath. */
+.loading { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 16px; background: var(--bg); transition: opacity .26s ease; }
+.loading.leaving { opacity: 0; }
+/* a scene switch in flight (app/scene-host.ts): a small card over the dimmed view, no poster */
+.loading.compact { background: rgba(0, 0, 0, .5); }
+.loading.compact .load-card { width: min(360px, 100%); padding: 12px 14px; border-radius: 10px; background: var(--bg); }
+.loading.compact .load-poster { display: none; }
+#ui .loading.leaving button { pointer-events: none; }
+.load-card { width: min(440px, 100%); display: flex; flex-direction: column; gap: 8px; }
+.load-poster { aspect-ratio: 16 / 9; border-radius: var(--r); overflow: hidden; background: var(--bg2); border: 1px solid var(--line); }
+.load-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.load-title, .load-stage, .load-nums, .load-parts { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.load-title { font-weight: 600; height: 1.45em; }
+.load-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; height: 1.45em; }
+.load-stage { font-size: 16px; min-width: 0; flex: 1; }
+/* always turning while the scan loads (v0.9): the wait never looks frozen, whatever the numbers do */
+.load-spin { flex: none; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--accent); animation: load-spin .9s linear infinite; }
+.loading[data-stage="done"] .load-spin { animation: none; border-color: var(--accent); }
+@keyframes load-spin { to { transform: rotate(360deg); } }
+.load-elapsed, .load-nums, .load-parts { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.load-elapsed { flex: none; }
+.load-nums, .load-parts { height: 1.45em; }
+.load-bar { position: relative; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.load-bar > i { position: absolute; top: 0; bottom: 0; left: 0; }
+.load-bar .fill { right: 0; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform .3s linear; }
+.load-bar .sweep { width: 35%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); opacity: 0; transform: translateX(-100%); }
+.loading[data-indeterminate] .load-bar .sweep { opacity: 1; animation: load-sweep 1.3s linear infinite; }
+/* over a determinate bar too, fainter: the bar moves even while a big file's bytes are counted */
+.loading:not([data-indeterminate]):not([data-stage="done"]) .load-bar .sweep { opacity: .45; animation: load-sweep 1.6s linear infinite; }
+@keyframes load-sweep { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+.load-hint { height: 2.9em; overflow: hidden; font-size: 13px; color: var(--warn); }
+.load-hint.note { color: var(--fg); }
+.loading[data-stage="done"] .load-stage { color: var(--accent); }
+.loading[data-partial] .load-stage { color: var(--warn); }
+.load-actions { display: flex; flex-wrap: wrap; gap: 8px; min-height: 44px; visibility: hidden; }
+.loading[data-actions] .load-actions { visibility: visible; }
+@keyframes load-pulse { 50% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) {
+    .loading, .load-bar .fill { transition: none; }
+    /* no sweeping motion: a slow fade of the track says "working" instead */
+    .loading .load-bar .sweep, .loading[data-indeterminate] .load-bar .sweep, .loading:not([data-indeterminate]):not([data-stage="done"]) .load-bar .sweep { animation: none; opacity: 0; }
+    .loading[data-indeterminate] .load-bar { animation: load-pulse 2s ease-in-out infinite; }
+    .load-spin { animation: load-pulse 1.2s ease-in-out infinite; }
+}
+.center-msg { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); background: var(--panel); padding: 16px 20px; border-radius: 12px; max-width: min(92vw, 560px); text-align: center; }
+/* touch sticks */
+.touch-root { position: absolute; inset: 0; }
+/* the stick layer covers the screen but only the pads and ARM take touches: buttons, links and
+   the bake control underneath stay reachable */
+#ui .touch-root.interactive { pointer-events: none; }
+#ui .touch-root .touch-pad, #ui .touch-root .touch-arm { pointer-events: auto; }
+.touch-pad { position: absolute; bottom: max(24px, env(safe-area-inset-bottom)); width: min(40vw, 220px); height: min(40vw, 220px); border-radius: 50%; border: 2px solid rgba(255,255,255,.35); background: rgba(255,255,255,.06); touch-action: none; }
+.touch-pad.left { left: 24px; } .touch-pad.right { right: 24px; }
+.touch-knob { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px; border-radius: 50%; background: rgba(74,222,128,.85); pointer-events: none; }
+.touch-arm { position: absolute; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%); min-width: 96px; min-height: 56px; border-radius: 14px; border: 2px solid var(--warn); background: rgba(0,0,0,.6); color: var(--warn); font: 700 18px/1 system-ui; cursor: pointer; }
+.touch-arm.on { border-color: var(--accent); color: var(--accent); }
+/* with touch sticks on screen the bottom corners belong to the thumbs: OSD and credits move up */
+body.touch-on .osd.bl { bottom: calc(max(24px, env(safe-area-inset-bottom)) + min(40vw, 220px) + 16px); } /* 16 px over the pads, like them clear of the home bar */
+body.touch-on .osd.br { display: none; } /* keyboard shortcuts: nothing to press on a phone */
+body.touch-on .attribution { top: calc(max(10px, env(safe-area-inset-top)) + 128px + var(--banner-h, 0px)); bottom: auto; max-width: calc(100vw - 32px); } /* under the pad hint */
+/* the hint starts 8 px under the top buttons (they end 78 px down) and keeps to two lines, so
+   the credit under it has a fixed place */
+.touch-hint { position: absolute; left: 50%; top: calc(max(10px, env(safe-area-inset-top)) + 76px + var(--banner-h, 0px)); transform: translateX(-50%); font-size: 12px; line-height: 17px; max-height: 34px; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: #d1d5db; text-shadow: 0 1px 2px #000; text-align: center; width: 90vw; }
+/* the top of the HUD slides back up when a note goes, instead of jumping */
+.osd.tl, .osd.tr, .top-actions, .touch-hint, body.touch-on .attribution { transition: top .25s ease; }
+@media (prefers-reduced-motion: reduce) { .panel, .crash-overlay { animation: none; } .progress > i, .stick-anim::after, .osd.tl, .osd.tr, .top-actions, .touch-hint, body.touch-on .attribution { transition: none; } }
+/* a short window (a phone on its side): the credit goes up under the OSD's top line, so the bottom
+   middle stays free for the arm card and nothing sits over the middle of the view */
+@media (max-height: 500px) {
+    /* ...and ends 16 px before the row of buttons, however wide the row is (ui/top-row.ts --top-row-left) */
+    .attribution, body.touch-on .attribution { top: calc(max(10px, env(safe-area-inset-top)) + 34px + var(--banner-h, 0px)); bottom: auto; left: 16px; max-width: calc(var(--top-row-left, calc(100vw - 244px)) - 32px); }
+    /* the Detail line (app/builtin/detail.ts) rides on the walls line's row, so the credit stays two rows high and
+       does not reach the telemetry over the left pad (loadq2 LR-8) */
+    .attribution > [data-testid="walls-more"]:not([open]) { display: inline-block; vertical-align: top; }
+    .attribution > [data-testid="detail-line"]:not([hidden]) { display: inline-block; vertical-align: top; margin: 0 0 0 12px !important; max-width: calc(100% - 120px); }
+}
+body.clean .top-actions, body.clean .attribution, body.clean .osd.br, body.clean .crash-overlay, body.clean .gate-msg, body.clean .banner { display: none; }
+/* cinema mode: clean picture, only the record control and its note */
+.cinema-bar { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 92vw; }
+/* touch sticks: the bottom centre is the ARM button and the pads, so Record goes above them */
+body.touch-on .cinema-bar { bottom: calc(max(24px, env(safe-area-inset-bottom)) + min(40vw, 220px) + 12px); }
+.cinema-note { font-size: 13px; color: #e5e7eb; text-shadow: 0 1px 2px #000; text-align: center; background: rgba(0,0,0,.42); padding: 3px 10px; border-radius: 8px; }
+.cinema-note:empty { display: none; }
+.cinema-bar .btn.rec { background: rgba(12,14,18,.82); }
+/* the arm hint stacks above the Record control instead of printing under it: main.ts keeps
+   --cinema-top = distance from the bottom edge to the top of .cinema-bar */
+body.cinema .gate-msg { bottom: calc(var(--cinema-top, 96px) + 8px); }
+.btn.rec.on { border-color: var(--bad); color: var(--bad); }
+body.cinema .osd, body.cinema .attribution, body.cinema .badge-nowalls, body.cinema .touch-hint { display: none; }
+.import-text { width: 100%; min-height: 160px; margin: 8px 0; background: #0b0d11; color: #e5e7eb; border: 1px solid var(--line); border-radius: 10px; padding: 8px; font: 12px/1.35 ui-monospace, Consolas, monospace; }
+.import-out { margin-top: 8px; font-size: 13px; }
+.import-warnings { margin: 6px 0 0 18px; font-size: 12px; color: var(--warn); }
+/* walls switch and voxel grid (ui/voxels.ts): the same block in the walls menu and in Settings */
+.osd .walls-off { color: var(--warn); }
+[data-testid="walls-summary"] { box-sizing: border-box; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.08); }
+[data-testid="walls-summary"].walls-off { color: var(--warn); }
+/* V4 (lane voxview): the panel's header stays at the top while its body scrolls; 44 px targets */
+.walls-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 4px; margin: 0 -10px 6px; padding: 6px 6px 6px 12px; background: rgba(8,11,16,.97); border-bottom: 1px solid var(--line); }
+.walls-body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.walls-body[hidden] { display: none; }
+.wv { display: flex; flex-direction: column; gap: 8px; width: 100%; min-width: min(236px, 66vw); font-size: 13px; }
+.wv-row { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+.wv-row.wv-head { margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--line); }
+.wv-label { flex: 1; min-width: 0; color: var(--fg); font-weight: 600; }
+.wv kbd { font: 600 12px/1 ui-monospace, Consolas, monospace; padding: 3px 6px; border-radius: 5px; border: 1px solid #3a4654; color: var(--muted); background: rgba(255,255,255,.04); }
+.wv-note { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.35; }
+.wv-note[hidden] { display: none; }
+.wv-switch { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 10px 4px 4px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; }
+.wv-knob { width: 34px; height: 20px; border-radius: 999px; background: #2a323d; position: relative; transition: background .2s; }
+.wv-knob::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #cbd5e1; transition: transform .2s; }
+.wv-switch.on { color: var(--fg); border-color: rgba(74,222,128,.45); }
+.wv-switch.on .wv-knob { background: var(--accent); }
+.wv-switch.on .wv-knob::after { transform: translateX(14px); background: #fff; }
+.wv-switch:not(.on) .wv-state { color: var(--warn); }
+.wv-switch:disabled { opacity: .45; cursor: not-allowed; }
+.wv-switch:focus-visible, .wv-seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wv-seg { display: flex; flex-wrap: wrap; gap: 2px; padding: 2px; border-radius: 10px; border: 1px solid var(--line); background: rgba(0,0,0,.35); }
+.wv-seg button { flex: 1 1 auto; min-height: 32px; padding: 4px 8px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; }
+.wv-seg button.on { background: linear-gradient(135deg, rgba(34,211,238,.28), rgba(167,139,250,.28)); color: #fff; box-shadow: inset 0 0 0 1px rgba(125,211,252,.45); }
+.wv-seg button:disabled { opacity: .4; cursor: not-allowed; }
+.wv select { flex: 1; min-width: 0; min-height: 32px; background: var(--bg2); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 12px; }
+.wv input[type="range"] { flex: 1; min-width: 0; accent-color: #22d3ee; }
+.wv-out { min-width: 3.5em; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.set-section { margin: 12px 0; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.02); }
+.set-section h3 { margin-bottom: 8px; }
+/* walls menu on the credit line: a card, so the controls read over any scan */
+.walls-menu { position: fixed; z-index: 40; box-sizing: border-box; font-size: 12px; overflow-y: auto; overscroll-behavior: contain; padding: 0 10px 10px; border-radius: 12px; background: rgba(8,11,16,.86); border: 1px solid var(--line); backdrop-filter: blur(6px); color: var(--fg); text-shadow: none; }
+/* legend chip while the voxel grid is shown: under the top buttons, right */
+.voxel-legend { position: absolute; top: calc(max(10px, env(safe-area-inset-top)) + 84px + var(--banner-h, 0px)); right: 16px; display: flex; align-items: flex-start; gap: 8px; max-width: min(360px, calc(100vw - 32px)); padding: 7px 12px 7px 10px; border-radius: 12px; background: rgba(8,11,16,.72); border: 1px solid rgba(125,211,252,.28); backdrop-filter: blur(6px); pointer-events: none; }
+.voxel-legend[hidden] { display: none; }
+.voxel-legend .vl-text { flex: 1; min-width: 0; }
+.voxel-legend .vl-x { pointer-events: auto; margin: -3px -6px -3px 0; }
+.vl-dot { flex: none; width: 10px; height: 10px; margin-top: 3px; border-radius: 3px; background: #4df2ff; box-shadow: 0 0 8px rgba(77,242,255,.8); }
+.voxel-legend[data-style="solid"] .vl-dot { background: #a8dbf2; box-shadow: none; }
+.voxel-legend[data-style="height"] .vl-dot { background: linear-gradient(135deg, #4d38cc, #00d9eb, #ffdb33, #ff6626); box-shadow: 0 0 8px rgba(0,217,235,.6); }
+.voxel-legend[data-style="floaters"] .vl-dot { background: #ff2933; box-shadow: 0 0 8px rgba(255,41,51,.7); }
+.vl-main { font: 600 12px/1.35 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #e6fbff; }
+.vl-sub { font-size: 12px; line-height: 1.35; color: #9fb4c3; }
+body.cinema .voxel-legend, body.clean .voxel-legend, #ui.hud-off .voxel-legend { display: none; }
+#ui:has(> .screen.radio) > .voxel-legend { visibility: hidden; }
+/* On a narrow or short view the speaker stands alone under the top row at the right (rule above): the legend goes below it, so nothing lies over the legend's cross (integration F, seam c, measured by ui-audit-probe at 844x390 and 390x844). */
+@media (max-width: 640px), (max-height: 500px) { .voxel-legend { top: calc(var(--top-row-bottom, 78px) + 56px); } }
+/* voxview2 VR-6: the edit mode's window (course/editor/editor.css .course-editor, top right) lies over the chip; the chip goes
+   with the rest of the flight's HUD while the edit view is open (editor.css D5) and comes back in the test flight and after Exit */
+body:has(.course-editor:not(.ce-flying)) .voxel-legend { display: none; }
+@media (prefers-reduced-motion: reduce) { .wv-knob, .wv-knob::after { transition: none; } }
+
+/* "Clean floating voxels" (ui/floaters.ts): beside the flight view, so the scan and its red pieces stay in sight */
+/* desktop: the left column, under the OSD's top line and above the credit and the telemetry at the bottom */
+.panel.floaters-panel { left: 16px; top: calc(max(14px, env(safe-area-inset-top)) + 50px + var(--banner-h, 0px)); transform: none; width: min(360px, calc(100vw - 32px)); max-height: calc(100vh - 64px - 76px - var(--banner-h, 0px)); z-index: 6; }
+/* touch sticks on a wide screen: the credit and the telemetry are on the left, so the right side, under the buttons, above the right pad */
+body.touch-on .panel.floaters-panel { left: auto; right: 16px; top: calc(max(10px, env(safe-area-inset-top)) + 90px + var(--banner-h, 0px)); max-height: calc(100vh - 100px - min(40vw, 220px) - 40px - var(--banner-h, 0px)); }
+.fl-explain { margin: 0 0 8px; font-size: 14px; line-height: 1.45; }
+.fl-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0 0 10px; color: var(--muted); }
+.fl-swatch { width: 14px; height: 14px; border-radius: 3px; display: inline-block; flex: none; }
+.fl-swatch.drop { background: #ff2933; }
+.fl-swatch.keep { background: #808791; margin-left: 10px; }
+.fl-label { display: block; font-weight: 500; margin: 6px 0 2px; }
+.fl-row { display: flex; align-items: center; gap: 10px; }
+.fl-row input[type="range"] { flex: 1; min-width: 0; min-height: 32px; accent-color: var(--accent); }
+.fl-out { min-width: 2.5em; text-align: right; font: 600 16px/1 ui-monospace, Consolas, monospace; }
+.fl-effect { margin: 10px 0; padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,.06); font-weight: 600; line-height: 1.4; }
+.fl-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.fl-actions .btn { flex: 1 1 140px; }
+.fl-note { margin: 6px 0 0; }
+.wv-clean { min-height: 36px; padding: 6px 12px; }
+@media (max-width: 600px) {
+    .panel.floaters-panel, body.touch-on .panel.floaters-panel { left: 0; right: 0; top: auto; bottom: 0; transform: none; width: 100vw; max-height: 55vh; border-radius: 14px 14px 0 0; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+    .fl-explain { font-size: 13px; }
+}
+
+/* the recording dot (builtin/cinema.ts): first in the top-right row while a recording runs; a click stops it.
+   It blinks; held (the flight paused) or with reduced motion it stays lit. Not in cinema mode: the bar says it there. */
+.top-actions .btn.rec-dot { gap: 8px; border-color: rgba(248,113,113,.6); color: #fecaca; font: 600 14px/1 ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.rec-dot[hidden] { display: none; }
+.rec-dot-i { width: 12px; height: 12px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 8px rgba(239,68,68,.8); flex: none; animation: rec-blink 1.2s steps(1, end) infinite; }
+.rec-dot.held .rec-dot-i { animation: none; }
+@keyframes rec-blink { 0% { opacity: 1; } 50% { opacity: .2; } }
+body.cinema .rec-dot { display: none; }
+/* a phone: the row of buttons fills the width, so the dot goes to the free corner left of the OSD's
+   top line (it starts at 44 px), the dot alone; its name keeps the time, the bar says it too */
+@media (max-width: 600px) {
+    .top-actions .btn.rec-dot { position: fixed; left: 6px; top: calc(max(14px, env(safe-area-inset-top)) - 6px + var(--banner-h, 0px)); width: 32px; height: 32px; min-height: 32px; padding: 0; justify-content: center; border-radius: 50%; }
+    .rec-dot-time { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .rec-dot-i { animation: none; } }
+/* the Catalogue tab as a storefront (ui/scenes.ts): Featured row, collection chips, section heads; they sit in the grid, so they span it */
+.sf-featured, .sf-chips, .sf-head { grid-column: 1 / -1; min-width: 0; }
+.sf-head { margin: 6px 0 0; font-size: 15px; font-weight: 600; color: var(--muted); }
+.sf-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(280px, calc(50% - 6px)); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding: 4px 2px 10px; }
+.sf-item { scroll-snap-align: start; min-width: 0; }
+.sf-item > .scene-cell, .sf-big { height: 100%; }
+.sf-big img { height: auto; } /* the 16:9 box, not the width/height attributes */
+.sf-big .scene-title { font-size: 18px; }
+.sf-pitch { padding: 0 10px; font-size: 14px; }
+.sf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.sf-chip[aria-pressed="true"] { color: var(--fg); border-color: var(--accent); }
+.sf-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.sf-badge { font-size: 12px; line-height: 1.5; padding: 0 7px; border-radius: 999px; border: 1px solid var(--line); }
+.sf-badge.walls { color: var(--accent); border-color: rgba(74,222,128,.45); }
+.sf-badge.nowalls { color: var(--warn); border-color: rgba(251,191,36,.45); }
+@media (max-width: 640px) { .sf-row { grid-auto-columns: 86%; } }
+/* GA4 consent (app/analytics.ts): a card at the bottom edge until answered, both buttons of one weight; the pause menu's "Cookie settings" */
+.consent-card { position: fixed; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 70; width: min(560px, calc(100vw - 24px)); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; box-shadow: 0 8px 30px rgba(0,0,0,.5); pointer-events: auto; font-size: 14px; }
+.consent-card p { margin: 0 0 10px; color: var(--muted); } .consent-card strong { color: var(--fg); } .consent-card a { color: var(--accent); }
+.consent-actions { display: flex; flex-wrap: wrap; gap: 8px; } .consent-actions .btn { min-width: 120px; }
+.pm-cookies { margin: 10px 0 0; text-align: center; } .pm-cookies .linkish { background: none; border: 0; padding: 8px; min-height: 44px; color: var(--muted); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; } .pm-cookies .linkish:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* "Before you fly": the question "Have you flown FPV before?" (ui/panels.ts warningModal), one answer a row, its name over a short hint */
+.level-ask h3 { margin: 14px 0 6px; font-size: 16px; }
+.level-answer { flex-direction: column; align-items: flex-start; text-align: left; min-height: 44px; gap: 2px; }
+.level-answer .level-name { font-weight: 600; } .level-answer .level-hint { font-size: 13px; font-weight: 400; opacity: .85; }
+/* lane gen4b B1: the Generate a course dialog (course/generate-dialog.ts); a .panel, fits 1366x768 and 844x390 */
+.gen-dialog { z-index: 30; font-size: 16px; } .gen-dialog h2 { font-size: 20px; margin: 0; }
+.gen-row { display: flex; gap: 8px; margin: 12px 0 4px; } .gen-row .gen-choice { flex: 1 1 0; min-height: 48px; font-size: 17px; }
+/* lane m90-gen S3: Distance between gates: from [ ] m to [ ] m  Reset (fields and Reset at least 44 px high) */
+.gen-gaps { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 4px 0; font-size: 16px; } .gen-gaps-title { font-weight: 600; }
+.gen-gap { width: 4.2em; min-height: 44px; box-sizing: border-box; padding: 4px 6px; font-size: 17px; border-radius: 6px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); color: inherit; }
+.gen-gaps-reset { min-height: 44px; font-size: 15px; } .gen-gaps-reset[hidden], .gen-warn[hidden] { display: none; }
+.gen-line { margin: 4px 0 8px; color: var(--muted); font-size: 15px; line-height: 1.35; } .gen-warn { margin: 8px 0; padding: 8px 10px; border-radius: 8px; background: rgba(245, 158, 11, .14); border: 1px solid rgba(245, 158, 11, .5); font-size: 16px; }
+.gen-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 14px; } .gen-actions .btn { min-width: 140px; font-size: 16px; }
+.gen-box { position: absolute; left: 50%; transform: translateX(-50%); top: var(--gen-top, calc(max(var(--top-row-bottom, 78px), var(--bake-bottom, 0px)) + 8px)); width: min(92vw, 460px); box-sizing: border-box; z-index: 12; background: rgba(12,14,18,.9); color: #fff; border: 1px solid rgba(255,255,255,.18); border-radius: 10px; padding: 10px 14px; font-size: 16px; line-height: 1.35; display: flex; flex-direction: column; gap: 8px; }
+.gen-box-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .gen-box-head strong { font-size: 17px; }
+.gen-box-foot { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; } .gen-left { margin-right: auto; }
+.gen-box-btn { min-height: 44px; min-width: 96px; font-size: 16px; } .gen-noroom-text { margin: 0; font-size: 17px; }
+.gen-bar { height: 10px; border-radius: 5px; background: rgba(255,255,255,.15); overflow: hidden; } .gen-bar > span { display: block; height: 100%; width: 0; background: var(--accent, #3b82f6); transition: width .9s linear; }
+@media (max-height: 420px) { .gen-box { padding: 6px 10px; gap: 4px; } }
+/* lane m90-gen S3: with the distance row the dialog at 844x390 takes the width and tighter margins, so it fits without a scroll */
+@media (max-height: 420px) { .gen-dialog { width: min(800px, calc(100vw - 24px)); max-height: calc(100vh - 12px); padding: 6px 14px; } .gen-row { margin: 4px 0 2px; } .gen-dialog .gen-row .gen-choice { min-height: 44px; } .gen-line { margin: 1px 0 2px; } .gen-warn { margin: 2px 0; padding: 2px 8px; } .gen-gaps { margin: 0; } .gen-actions { margin-top: 4px; } }
+
+@media (max-width: 620px) {
+    .home-head { padding-bottom: 10px; }
+    .home-logo { width: 42px; height: 42px; }
+    .home-title-line h1 { font-size: 22px; }
+    .home-lang { width: 100%; }
+    .home-lang-select { flex: 1; min-width: 0; }
+    .home-section { padding: 12px; }
+}

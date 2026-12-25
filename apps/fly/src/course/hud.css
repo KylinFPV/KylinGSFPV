@@ -1,0 +1,218 @@
+/* The course's lines on the flight view (course/hud.ts): top centre, under the HUD's own lines; H hides them (#ui.hud-off).
+   Lane review TR-11: below the flash line (.hud-note in fly.css starts at the same top expression; 76px clears a note of three
+   13px lines with its padding, an estimate from fly.css, not measured on a page). That fixed slot misses the note when
+   top-row.ts moves it under the buttons (#ui.note-crowded: 1366x768, a phone on its side), so hud.ts adds --course-push:
+   the block's top stays NOTE_GAP_PX under the lowest bottom the note had since the last resize (lane look L2,
+   tools/bench/src/tracks-page.ts hintClearOfTimer). */
+.course-hud {
+    position: absolute;
+    top: calc(max(14px, env(safe-area-inset-top)) + 30px + var(--banner-h, 0px) + 76px + var(--course-push, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    text-align: center;
+    font: 600 0.85rem/1.3 system-ui, sans-serif;
+    color: #fff;
+    text-shadow: 0 1px 2px #000, 0 0 4px #000;
+    z-index: 4;
+}
+.course-hud[hidden],
+.course-hud.course-covered,
+.hud-off .course-hud {
+    display: none;
+}
+/* lane n-level2 S2: the course chip, the course's name and its level, one quiet line over the clock */
+.course-chip {
+    font-weight: 500;
+    font-size: 0.8rem;
+    opacity: 0.9;
+}
+.course-chip[hidden] {
+    display: none;
+}
+.course-time {
+    font-size: 1.6rem;
+    font-variant-numeric: tabular-nums;
+}
+.course-lines {
+    white-space: pre-line;
+    font-variant-numeric: tabular-nums;
+}
+/* The guide to the next gate (course/hud.ts guide, course/guide.ts placeGuide): placed by a transform from the top left corner,
+   with the backdrop of .hud-note (fly.css) so it reads on a light sky. The arrow is a triangle pointing right, turned by
+   hud.ts; behind the craft a turn mark (clockwise to the right, anticlockwise to the left) goes before it. */
+.course-guide {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: none;
+    white-space: nowrap;
+    background: rgba(0, 0, 0, .6);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font: 600 13px/1.2 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    z-index: 4;
+    will-change: transform;
+}
+.course-guide[hidden],
+.course-guide.course-covered,
+.hud-off .course-guide {
+    display: none;
+}
+.course-guide-arrow {
+    width: 0;
+    height: 0;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-left: 14px solid #a6ff1a;
+}
+.course-guide.behind-right::before,
+.course-guide.behind-left::before {
+    font-size: 18px;
+    line-height: 1;
+    color: #ffb81a;
+}
+.course-guide.behind-right::before {
+    content: '\21BB';
+}
+.course-guide.behind-left::before {
+    content: '\21BA';
+}
+/* Lane course4 (lead decisions S4 and S5; course/hud.ts splash, card): the lap's time when a lap ends, centred in the upper
+   middle (its centre at 20 % of the height, never in the middle third where the pilot aims), digits 8 % of the view's height,
+   no box, a soft shadow; green for a new best, white otherwise; 'small' half that size. The results card at the end of the
+   last lap in the same place. hud.ts fades it by opacity; it never takes a pointer or a key. While it shows the clock's block
+   dims (the two overlap at 1080 p). */
+.course-splash {
+    position: absolute;
+    left: 50%;
+    top: 20vh;
+    transform: translate(-50%, -50%);
+    max-height: 26vh;
+    overflow: hidden;
+    pointer-events: none;
+    text-align: center;
+    white-space: nowrap;
+    color: #fff;
+    font: 800 8vh/1 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, .75), 0 0 14px rgba(0, 0, 0, .45);
+    z-index: 5;
+}
+.course-splash.small {
+    font-size: 4vh;
+}
+.course-splash.best {
+    color: #a6ff1a;
+}
+.course-splash-delta {
+    font-size: .45em;
+    line-height: 1.2;
+}
+.course-splash.card {
+    font-size: 6vh;
+}
+.course-splash.card.small {
+    font-size: 3.4vh;
+}
+.course-card-title,
+.course-card-line,
+.course-card-lap {
+    color: #fff;
+    font-size: .4em;
+    font-weight: 700;
+    line-height: 1.25;
+}
+.course-card-lap {
+    font-weight: 600;
+    /* course4 review CU-8: the laps wrap inside a narrow (portrait) view instead of running off both sides */
+    max-width: 92vw;
+    white-space: normal;
+}
+.course-splash[hidden],
+.course-splash.course-covered,
+.hud-off .course-splash {
+    display: none;
+}
+/* Course5 Z1: the clock's block is hidden (not dimmed) while the splash or the card shows: dimmed, its lines showed through
+   the card (course4-finish-card-wroclaw at 1280x720). The splash says the lap's time meanwhile. */
+.course-hud.course-dim {
+    visibility: hidden;
+}
+/* Course5 Z1: a short view (a phone on its side, 844x390): the top bar's buttons fill the upper third, so the clock's block
+   goes to the side (lane clockfix, below) and the splash and the card to the lower middle; nothing stands
+   in the middle third (course-finish-probe.mjs measures the rectangles). Font sizes here are design values. */
+@media (max-height: 500px) {
+    .course-hud {
+        transform: none;
+        /* lane uiaudit U3: 12 px at the least (0.7rem measured 10.5 px at 844x390, ui-audit-probe.mjs) */
+        font-size: 12px;
+        line-height: 1.25;
+    }
+    .course-time {
+        font-size: 1.15rem;
+    }
+    .course-splash {
+        top: auto;
+        bottom: calc(max(14px, env(safe-area-inset-bottom)) + 26px);
+        transform: translateX(-50%);
+        max-height: 32vh;
+    }
+}
+/* lane uiaudit fault 4 (U1): the clock block's cross, a 44 px target at the block's right (ui/panel-head.css gives the shape);
+   the block itself lets the pointer through, the cross alone takes it */
+.course-hud .course-hud-x { position: absolute; top: 0; left: 100%; margin-left: 8px; pointer-events: auto; text-shadow: none; }
+.course-hud .course-hud-x::before { content: '\00d7'; }
+/* lane clockfix (review of 7af2aad5, F1): on a short view the clock's text and its cross stand in ONE chip with the backdrop
+   of .hud-note (fly.css), the cross inside it at the right, so it reads as the clock's own and not as another thing's close
+   button. Its place lies over nothing else at 932x430, 844x390, 740x360 and 667x375, before take-off, in a flight and at
+   the finish (measured by tools/bench/scripts/clock-place-probe.mjs). No value kept by a script decides the place (the
+   lift by --cinema-top kept a stale height after a rotation in a flight): it follows the layout by itself.
+   Keyboard: the left column, under the scene credit and the walls caption (its bottom measured at 101 to 104 px; --bake-bottom
+   is the walls box's, not the caption's) and under
+   the course note (--course-push); at most a third of the view less 32 px wide, so it stays out of the middle third and
+   left of the take-off prompt. Touch: the bottom middle between the stick pads (fly.css .touch-pad), under the REC row,
+   above the ARM button when that shows. */
+@media (max-height: 500px) {
+    .course-hud {
+        display: grid;
+        grid-template-columns: minmax(0, auto) 44px;
+        column-gap: 6px;
+        align-items: center;
+        box-sizing: border-box;
+        padding: 6px 6px 6px 12px;
+        border-radius: 8px;
+        background: rgba(0, 0, 0, .6);
+    }
+    .course-hud > .course-chip,
+    .course-hud > .course-time,
+    .course-hud > .course-lines {
+        grid-column: 1;
+    }
+    .course-hud .course-hud-x { position: static; grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+    body:not(.touch-on) .course-hud {
+        top: calc(max(calc(max(10px, env(safe-area-inset-top)) + 102px + var(--banner-h, 0px)), calc(var(--bake-bottom, 0px) + 8px)) + var(--course-push, 0px));
+        left: max(16px, env(safe-area-inset-left));
+        right: auto;
+        bottom: auto;
+        max-width: calc(100vw / 3 - 32px);
+        text-align: left;
+    }
+    body.touch-on .course-hud {
+        top: auto;
+        left: 50%;
+        right: auto;
+        bottom: max(24px, env(safe-area-inset-bottom));
+        transform: translateX(-50%);
+        max-width: calc(100vw - 2 * (24px + min(40vw, 220px)) - 16px);
+        text-align: center;
+    }
+    body.touch-on #ui:has(.touch-arm:not([hidden])) .course-hud {
+        bottom: calc(max(24px, env(safe-area-inset-bottom)) + 64px);
+    }
+}

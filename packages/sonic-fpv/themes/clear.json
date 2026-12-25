@@ -1,0 +1,124 @@
+{
+  "duckDb": 12,
+  "format": "shramko-sonic-theme/1",
+  "id": "clear",
+  "layers": {
+    "height": {
+      "gainDb": -11,
+      "params": {
+        "bandSoftM": 0.3,
+        "baseStep": 3,
+        "glideMs": 40,
+        "maxStep": 17,
+        "metresPerStep": 0.5,
+        "roughDepth": 0.7,
+        "roughHz": 38,
+        "targetDb": 0,
+        "targetNoteMs": 280,
+        "targetPeriodMs": 1250
+      },
+      "timbre": "sine"
+    },
+    "room": {
+      "gainDb": -24,
+      "params": {
+        "bedLowpassHz": 1200,
+        "bedOrder": 0,
+        "bedStep": 0,
+        "opennessFullM": 25,
+        "reverbMax": 0.35,
+        "reverbMin": 0.1
+      },
+      "timbre": "air"
+    },
+    "safety": {
+      "gainDb": -5,
+      "params": {
+        "distFarM": 12,
+        "freePeriodMs": 600,
+        "freeStep": 13,
+        "ildBoostDb": 6,
+        "lowpassFarHz": 4000,
+        "lowpassNearHz": 16000,
+        "periodFarMs": 1200,
+        "periodNearMs": 90,
+        "pingMs": 120,
+        "pingStep": 10,
+        "pitchCeilingStep": 12,
+        "pitchFloorStep": 0,
+        "pitchObstacleStep": 9,
+        "pitchWallStep": 7,
+        "pulseDistM": 2,
+        "pulseMs": 40,
+        "reverbSendFar": 0.2,
+        "ttcFarS": 4
+      },
+      "timbre": "click"
+    },
+    "shape": {
+      "gainDb": -9,
+      "params": {
+        "cornerMs": 40,
+        "faceHz": 2.5,
+        "orbitHz": 0.9,
+        "shapeStep": 9,
+        "sizeBoostDb": 4,
+        "sweepHz": 0.5
+      },
+      "timbre": "click"
+    },
+    "speed": {
+      "gainDb": -18,
+      "params": {
+        "noiseMix": 0.1,
+        "speedMaxMps": 15,
+        "tempoMaxHz": 9,
+        "tempoMinHz": 1,
+        "tickMs": 10,
+        "tickStep": 5
+      },
+      "timbre": "click"
+    },
+    "target": {
+      "gainDb": -9,
+      "params": {
+        "farM": 40,
+        "humStep": 2,
+        "lapChimeMs": 900,
+        "missFullM": 3,
+        "nearM": 2,
+        "noteMs": 260,
+        "rateFarHz": 1.2,
+        "rateNearHz": 8,
+        "roughMax": 0.8
+      },
+      "timbre": "sine"
+    },
+    "voice": {
+      "gainDb": -3,
+      "params": {
+        "pitch": 1,
+        "volume": 0.87
+      },
+      "timbre": "sine"
+    }
+  },
+  "master": {
+    "ceilingDb": -6,
+    "fadeInS": 1,
+    "gainDb": -9
+  },
+  "materials": {
+    "ceiling": "air",
+    "floor": "thud",
+    "obstacle": "click",
+    "wall": "sine"
+  },
+  "name": "Clear",
+  "scale": {
+    "octaves": 4,
+    "rootHz": 130.8128,
+    "steps": [0, 2, 4, 7, 9]
+  },
+  "version": 2
+}

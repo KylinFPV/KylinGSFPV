@@ -1,0 +1,142 @@
+{
+  "assists": {
+    "altitude": "hold",
+    "autoArm": true,
+    "control": "velocity",
+    "maxClimbMps": 1,
+    "maxSpeedMps": 3,
+    "maxYawDps": 90,
+    "onTouch": "bump"
+  },
+  "attemptLimitS": 60,
+  "checkpoints": [],
+  "fastPath": true,
+  "format": "shramko-sonic-lesson/2",
+  "goals": [
+    {
+      "kind": "approach-stop",
+      "objectId": null,
+      "stopWithinM": 1.5
+    }
+  ],
+  "id": "walls-hall",
+  "intro": [
+    {
+      "key": "lesson.walls-hall.goal.1"
+    }
+  ],
+  "layers": {
+    "hazardVoices": 2,
+    "heightBandM": null,
+    "on": [
+      "safety",
+      "height",
+      "room",
+      "voice"
+    ]
+  },
+  "module": 3,
+  "moments": [
+    {
+      "cue": "safety.wall",
+      "do": {
+        "key": "moment.wall-ahead.do"
+      },
+      "forms": [
+        {
+          "dir": [0, 0, -1],
+          "distanceM": 3,
+          "durS": 1.25
+        },
+        {
+          "dir": [0, 0, -1],
+          "distanceM": 1,
+          "durS": 1.25
+        }
+      ],
+      "hint": {
+        "key": "moment.wall-ahead.hint"
+      },
+      "hintAfterS": 20,
+      "id": "wall-ahead",
+      "task": {
+        "kind": "approach-stop",
+        "objectId": null,
+        "stopWithinM": 1.5
+      },
+      "when": {
+        "dir": "front",
+        "kind": "near",
+        "withinM": 3
+      }
+    },
+    {
+      "cue": "height.tone",
+      "do": {
+        "key": "moment.height.do"
+      },
+      "forms": [
+        {
+          "dir": [0, 0, -1],
+          "distanceM": null,
+          "durS": 2.5
+        }
+      ],
+      "hint": {
+        "key": "moment.height.hint"
+      },
+      "hintAfterS": 15,
+      "id": "height",
+      "task": {
+        "bandM": [2, 2.6],
+        "kind": "hold-height",
+        "seconds": 1,
+        "shareMin": 0.8
+      },
+      "when": {
+        "kind": "start"
+      }
+    }
+  ],
+  "order": 10,
+  "pass": {
+    "attempts": 3,
+    "blocking": true,
+    "maxTouches": 1,
+    "required": 3
+  },
+  "speech": {
+    "hints": [
+      {
+        "key": "lesson.walls-hall.hint.1"
+      }
+    ],
+    "pass": {
+      "key": "lesson.walls-hall.pass"
+    },
+    "retry": {
+      "key": "lesson.walls-hall.retry"
+    }
+  },
+  "start": {
+    "pos": [0, 1.5, 0],
+    "yawDeg": 0
+  },
+  "title": {
+    "key": "lesson.walls-hall.title"
+  },
+  "version": 5,
+  "world": {
+    "kind": "analytic",
+    "spec": {
+      "generator": "hall",
+      "params": {
+        "depthM": 12,
+        "heightM": 3.2,
+        "widthM": 10
+      },
+      "seed": 0,
+      "version": 2
+    }
+  }
+}

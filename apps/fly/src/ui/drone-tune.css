@@ -1,0 +1,26 @@
+/* v0.8 "help us tune this drone" in the drone picker (ui/drone.ts) and the settings screen (app/builtin/tune.ts). */
+.drone-tune { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 4px 0 14px; padding: 10px 14px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--r); background: var(--bg2); }
+.drone-tune p { flex: 1 1 320px; margin: 0; }
+.drone-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.tune-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 6px 0 2px; font-size: 14px; color: var(--muted); }
+.tune-row p { flex: 1 1 260px; margin: 0; }
+/* v0.9: the card whose drone is on the 3D stage */
+.drone-card[data-viewing] { box-shadow: inset 3px 0 0 var(--accent); }
+/* lane p-drone: "This drone's settings" on the Drones page (ui/drone-settings.ts): the same number control as the settings screen */
+.dset { margin: 4px 0 14px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg2); }
+.dset-title { margin: 0 0 8px; font-size: 17px; }
+.dset-rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 20px; }
+.dset-row { display: grid; gap: 4px; min-width: 0; }
+.dset-name { font-weight: 600; }
+.dset-row .num { width: 5.5em; min-height: 44px; font-size: 16px; }
+.dset-hint { margin: 0; }
+.dset-all { margin-top: 10px; min-height: 44px; }
+.dset-where { margin: 8px 0 0; overflow-wrap: anywhere; }
+/* lane p-drone S3: Save this drone to a file / Load a drone from a file, the line of what happened, the load's preview */
+.dset-file { margin-top: 10px; }
+.dset-file-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.dset-file-row .btn, .dset-file-msg .btn { min-height: 44px; }
+.dset-file-msg { margin: 8px 0 0; font-size: 15px; overflow-wrap: anywhere; }
+.dset-file-msg:empty { display: none; }
+.dset-file-msg .btn { margin-left: 8px; }
+.dset-file-preview { margin-top: 8px; }

@@ -1,0 +1,10 @@
+{
+  "set.camera.headLook": "Żyroskop gogli (rozglądanie się głową)",
+  "set.camera.headLook.help": "W goglach DJI Goggles 3 z Shramko Goggles Link obrót głowy obraca kamerę drona, więc w locie możesz się rozglądać. Na wprost to pozycja głowy w chwili startu śledzenia; Goggles Link ją wyśrodkowuje. Bez gogli nic się nie zmienia.",
+  "headlook.on": "Żyroskop gogli: obracaj głowę, żeby się rozejrzeć. Wyłączenie: Ustawienia, Kamera.",
+  "headlook.f3.none": "Żyroskop gogli: pozycja głowy jeszcze nie dotarła",
+  "headlook.f3": "Żyroskop gogli {state}: {rate}/s, odchylenie {yaw}, pochylenie {pitch}, przechylenie {roll}, {age} ms temu",
+  "headlook.state.on": "wł.",
+  "headlook.state.off": "wył. (Ustawienia, Kamera)",
+  "headlook.state.lost": "utracony, powrót do środka"
+}

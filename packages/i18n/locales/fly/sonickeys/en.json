@@ -1,0 +1,15 @@
+{
+  "keys.sonic.whatSound": "Fly by Sound: what is this sound? (each sound playing now, named and played alone)",
+  "keys.sonic.hearKeys": "Fly by Sound: hear the keys",
+  "keys.sonic.home": "Fly by Sound: leave the lesson for the main menu",
+  "keys.sonic.narrator": "Fly by Sound: narrator off or on (sounds only)",
+  "keys.sonic.menu": "Fly by Sound: lesson menu (Esc), pause menu (P)",
+  "keys.sonic.next": "Fly by Sound: next step",
+  "keys.sonic.previous": "Fly by Sound: one step back",
+  "keys.sonic.record": "Fly by Sound: start or stop recording",
+  "keys.sonic.repeat": "Fly by Sound: hear the task again",
+  "keys.sonic.send": "Fly by Sound: send the flight to the author",
+  "keys.sonic.shareLink": "Fly by Sound: copy a link to this lesson",
+  "keys.sonic.status": "Fly by Sound: hear the lesson and recording status",
+  "keys.sonic.know": "Fly by Sound: I know this sound (its moment is skipped)"
+}

@@ -1,0 +1,15 @@
+{
+  "keys.sonic.whatSound": "Fly by Sound: ¿qué es este sonido? (cada sonido de ahora, con su nombre y solo)",
+  "keys.sonic.hearKeys": "Fly by Sound: oír las teclas",
+  "keys.sonic.home": "Fly by Sound: salir de la lección al menú principal",
+  "keys.sonic.narrator": "Fly by Sound: desactivar o activar el narrador (solo sonidos)",
+  "keys.sonic.menu": "Fly by Sound: menú de la lección (tecla Esc), menú de pausa (tecla P)",
+  "keys.sonic.next": "Fly by Sound: paso siguiente",
+  "keys.sonic.previous": "Fly by Sound: un paso atrás",
+  "keys.sonic.record": "Fly by Sound: empezar o parar la grabación",
+  "keys.sonic.repeat": "Fly by Sound: oír otra vez la tarea",
+  "keys.sonic.send": "Fly by Sound: enviar el vuelo al autor",
+  "keys.sonic.shareLink": "Fly by Sound: copiar un enlace a esta lección",
+  "keys.sonic.status": "Fly by Sound: oír el estado de la lección y de la grabación",
+  "keys.sonic.know": "Fly by Sound: ya conozco este sonido (se salta su momento)"
+}

@@ -1,0 +1,15 @@
+{
+  "keys.sonic.whatSound": "声音飞行：这是什么声音？（单独播放并说出当前每个声音）",
+  "keys.sonic.hearKeys": "声音飞行：听按键说明",
+  "keys.sonic.home": "声音飞行：离开课程回到主菜单",
+  "keys.sonic.narrator": "声音飞行：旁白 关/开（仅声音）",
+  "keys.sonic.menu": "声音飞行：课程菜单（Esc），暂停菜单（P）",
+  "keys.sonic.next": "声音飞行：下一步",
+  "keys.sonic.previous": "声音飞行：后退一步",
+  "keys.sonic.record": "声音飞行：开始或停止录制",
+  "keys.sonic.repeat": "声音飞行：再听一次任务",
+  "keys.sonic.send": "声音飞行：把飞行记录发送给作者",
+  "keys.sonic.shareLink": "声音飞行：复制此课程的链接",
+  "keys.sonic.status": "声音飞行：听取课程与录制状态",
+  "keys.sonic.know": "声音飞行：我知道这个声音（跳过该片段）"
+}

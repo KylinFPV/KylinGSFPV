@@ -1,0 +1,23 @@
+node_modules/
+dist/
+dist-*/
+.cache/
+.vite/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.pfx
+*.p12
+.DS_Store
+Thumbs.db
+
+# Machine-local Windows launcher shortcut
+/KylinGSFPV.lnk
+
+/packages/input/test/fixtures/dji-rc2/owner-session-2026-11-13.jsonl
+/packages/input/test/owner-rc2-session.test.ts

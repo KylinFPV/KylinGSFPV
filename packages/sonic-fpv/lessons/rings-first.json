@@ -1,0 +1,133 @@
+{
+  "assists": {
+    "altitude": "hold",
+    "autoArm": true,
+    "control": "velocity",
+    "maxClimbMps": 1.5,
+    "maxSpeedMps": 3,
+    "maxYawDps": 90,
+    "onTouch": "bump"
+  },
+  "attemptLimitS": 60,
+  "checkpoints": [],
+  "fastPath": true,
+  "format": "shramko-sonic-lesson/2",
+  "goals": [
+    {
+      "gateIds": [
+        "ring-1"
+      ],
+      "inOrder": true,
+      "kind": "pass-gates"
+    }
+  ],
+  "id": "rings-first",
+  "intro": [
+    {
+      "key": "lesson.rings-first.goal.1"
+    }
+  ],
+  "layers": {
+    "hazardVoices": 2,
+    "heightBandM": null,
+    "on": [
+      "safety",
+      "height",
+      "target",
+      "shape",
+      "room",
+      "voice"
+    ]
+  },
+  "module": 5,
+  "moments": [
+    {
+      "cue": "height.target",
+      "do": {
+        "key": "moment.gate-height.do"
+      },
+      "forms": [
+        {
+          "dir": [0, 0, -1],
+          "distanceM": null,
+          "durS": 2.5
+        }
+      ],
+      "hint": {
+        "key": "moment.gate-height.hint"
+      },
+      "hintAfterS": 20,
+      "id": "gate-height",
+      "task": null,
+      "when": {
+        "kind": "start"
+      }
+    },
+    {
+      "cue": "target.note",
+      "do": {
+        "key": "moment.gate-passed.do"
+      },
+      "forms": [
+        {
+          "dir": [0, 0, -1],
+          "distanceM": null,
+          "durS": 2
+        }
+      ],
+      "hint": {
+        "key": "moment.gate-passed.hint"
+      },
+      "hintAfterS": 20,
+      "id": "gate-passed",
+      "task": null,
+      "when": {
+        "kind": "passed"
+      }
+    }
+  ],
+  "order": 20,
+  "pass": {
+    "attempts": 3,
+    "blocking": true,
+    "maxTouches": null,
+    "required": 3
+  },
+  "speech": {
+    "hints": [
+      {
+        "key": "lesson.rings-first.hint.1"
+      }
+    ],
+    "pass": {
+      "key": "lesson.rings-first.pass"
+    },
+    "retry": {
+      "key": "lesson.rings-first.retry"
+    }
+  },
+  "start": {
+    "pos": [0, 3, 4.75],
+    "yawDeg": 0
+  },
+  "title": {
+    "key": "lesson.rings-first.title"
+  },
+  "version": 4,
+  "world": {
+    "kind": "analytic",
+    "spec": {
+      "generator": "rings",
+      "params": {
+        "aheadM": 5.5,
+        "depthM": 12.5,
+        "heightM": 5.2,
+        "layout": "single",
+        "sizeM": 3,
+        "widthM": 10
+      },
+      "seed": 0,
+      "version": 2
+    }
+  }
+}

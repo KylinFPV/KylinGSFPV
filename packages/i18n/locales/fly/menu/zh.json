@@ -1,0 +1,16 @@
+{
+  "menu.level.ask": "你以前飞过 FPV 吗？",
+  "menu.level.first": "从没飞过，先简单点",
+  "menu.level.first.hint": "按钮少，无人机会帮你飞。",
+  "menu.level.sim": "飞过，在其他模拟器或飞过真机",
+  "menu.level.sim.hint": "用你熟悉的名称显示飞行模式、手感曲线、摄像头上仰角和遥控器。",
+  "menu.level.expert": "全部展示给我",
+  "menu.level.expert.hint": "一次显示所有按钮和设置。",
+  "menu.level.later": "随时可以更改：设置 → 显示 → 菜单。",
+  "menu.level.camera": "摄像头上仰角：按 {key} 打开{settings}，再进入{group} → {row}。",
+  "menu.more": "更多（{n}）",
+  "menu.showAll": "始终显示全部",
+  "menu.settings.showAll": "显示所有设置（还有 {n} 项）",
+  "menu.settings.inFull": "在完整菜单中",
+  "menu.settings.changed": "已修改"
+}

@@ -1,0 +1,135 @@
+{
+  "assists": {
+    "altitude": "hold",
+    "autoArm": true,
+    "control": "velocity",
+    "maxClimbMps": 1.5,
+    "maxSpeedMps": 4,
+    "maxYawDps": 120,
+    "onTouch": "bump"
+  },
+  "attemptLimitS": 300,
+  "checkpoints": [],
+  "fastPath": true,
+  "format": "shramko-sonic-lesson/2",
+  "goals": [
+    {
+      "gateIds": "all",
+      "inOrder": true,
+      "kind": "pass-gates"
+    }
+  ],
+  "id": "rings-course",
+  "intro": [
+    {
+      "key": "lesson.rings-course.goal.1"
+    }
+  ],
+  "layers": {
+    "hazardVoices": 3,
+    "heightBandM": null,
+    "on": [
+      "safety",
+      "height",
+      "target",
+      "room",
+      "voice",
+      "speed"
+    ]
+  },
+  "module": 5,
+  "moments": [
+    {
+      "cue": "speed.tick",
+      "do": {
+        "key": "moment.speed.do"
+      },
+      "forms": [
+        {
+          "dir": [0, 0, -1],
+          "distanceM": null,
+          "durS": 2.5
+        }
+      ],
+      "hint": {
+        "key": "moment.speed.hint"
+      },
+      "hintAfterS": 20,
+      "id": "speed",
+      "task": null,
+      "when": {
+        "aboveMps": 2,
+        "kind": "speed"
+      }
+    },
+    {
+      "cue": "speed.brake",
+      "do": {
+        "key": "moment.brake.do"
+      },
+      "forms": [
+        {
+          "dir": [0, 0, -1],
+          "distanceM": null,
+          "durS": 2
+        }
+      ],
+      "hint": {
+        "key": "moment.brake.hint"
+      },
+      "hintAfterS": 20,
+      "id": "brake",
+      "task": null,
+      "when": {
+        "aboveMps": 3,
+        "kind": "speed"
+      }
+    }
+  ],
+  "order": 24,
+  "pass": {
+    "attempts": 3,
+    "blocking": true,
+    "maxTouches": 0,
+    "required": 1
+  },
+  "speech": {
+    "hints": [
+      {
+        "key": "lesson.rings-course.hint.1"
+      }
+    ],
+    "pass": {
+      "key": "lesson.rings-course.pass"
+    },
+    "retry": {
+      "key": "lesson.rings-course.retry"
+    }
+  },
+  "start": {
+    "pos": [0, 3, 20.25],
+    "yawDeg": 0
+  },
+  "title": {
+    "key": "lesson.rings-course.title"
+  },
+  "version": 4,
+  "world": {
+    "kind": "analytic",
+    "spec": {
+      "generator": "rings",
+      "params": {
+        "aheadM": 6,
+        "count": 6,
+        "depthM": 43.5,
+        "heightM": 5.5,
+        "layout": "course",
+        "sizeM": 3,
+        "spacingM": 7,
+        "widthM": 15
+      },
+      "seed": 7,
+      "version": 2
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "assists": {
+    "altitude": "hold",
+    "autoArm": true,
+    "control": "velocity",
+    "maxClimbMps": 1,
+    "maxSpeedMps": 3,
+    "maxYawDps": 90,
+    "onTouch": "bump-recentre"
+  },
+  "attemptLimitS": 120,
+  "checkpoints": [
+    {
+      "at": [0, 1.5, 0],
+      "id": "cp-1",
+      "pose": {
+        "pos": [0, 1.5, 0],
+        "yawDeg": 0
+      },
+      "radiusM": 2.1
+    },
+    {
+      "at": [12, 1.5, -23],
+      "id": "cp-2",
+      "pose": {
+        "pos": [12, 1.5, -23],
+        "yawDeg": 0
+      },
+      "radiusM": 2.1
+    }
+  ],
+  "fastPath": false,
+  "format": "shramko-sonic-lesson/2",
+  "goals": [
+    {
+      "kind": "track-end"
+    }
+  ],
+  "id": "tunnel-wide",
+  "intro": [
+    {
+      "key": "lesson.tunnel-wide.intro.1"
+    },
+    {
+      "key": "lesson.tunnel-wide.intro.2"
+    },
+    {
+      "key": "lesson.tunnel-wide.goal.1"
+    }
+  ],
+  "layers": {
+    "hazardVoices": 3,
+    "heightBandM": null,
+    "on": [
+      "safety",
+      "height",
+      "target",
+      "room",
+      "voice"
+    ]
+  },
+  "module": 4,
+  "order": 14,
+  "pass": {
+    "attempts": 3,
+    "blocking": true,
+    "maxTouches": null,
+    "required": 1
+  },
+  "speech": {
+    "hints": [
+      {
+        "key": "lesson.tunnel-wide.hint.1"
+      }
+    ],
+    "pass": {
+      "key": "lesson.tunnel-wide.pass"
+    },
+    "retry": {
+      "key": "lesson.tunnel-wide.retry"
+    }
+  },
+  "start": {
+    "pos": [0, 1.5, 0],
+    "yawDeg": 0
+  },
+  "title": {
+    "key": "lesson.tunnel-wide.title"
+  },
+  "version": 2,
+  "world": {
+    "kind": "analytic",
+    "spec": {
+      "generator": "corridor",
+      "params": {
+        "bendCount": 4,
+        "endM": 6,
+        "heightM": 3,
+        "layout": "tunnel",
+        "segmentM": 6,
+        "startHeightM": 1.5,
+        "straightM": 6,
+        "widthM": 3
+      },
+      "seed": 0,
+      "version": 2
+    }
+  }
+}

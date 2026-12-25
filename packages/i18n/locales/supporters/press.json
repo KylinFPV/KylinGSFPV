@@ -1,0 +1,15 @@
+{
+  "_doc": "Publications about ShramkoGSFPV besides each joined supporter's main review (people.json, review). The site lists both together, newest first: the press section of the supporters wall and the press band of the landing. slug = the outlet's page in people.json when it has one (a draft page is never linked); outlet and photo are needed only without a slug; lang = the publication's language; thumb = a local copy (the CSP allows images from this site only). Titles stay as their authors wrote them. Names, pictures and titles belong to their authors, are not under the MIT license and are removed on request.",
+  "items": [
+    {
+      "slug": "helicomicro",
+      "kind": "video",
+      "href": "https://www.youtube.com/watch?v=vlN9tMQM8Xg",
+      "title": "ShramkoGSFPV",
+      "date": "2026-10-11",
+      "platform": "YouTube",
+      "lang": "fr",
+      "thumb": "/media/supporters/helicomicro-video-review.webp"
+    }
+  ]
+}

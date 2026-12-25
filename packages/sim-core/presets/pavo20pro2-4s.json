@@ -1,0 +1,215 @@
+{
+  "id": "pavo20pro2-4s",
+  "name": "BetaFPV Pavo20 Pro II class, 4S",
+  "class": "2.2-inch brushless cinewhoop",
+  "notes": "Neighbour preset of the default.",
+  "fields": {
+    "wheelbase_mm": {
+      "value": 93.9,
+      "source": "manufacturer",
+      "ref": "https://betafpv.com/products/pavo20-pro-ii-brushless-whoop-quadcopter"
+    },
+    "motor": {
+      "value": "5500KV",
+      "source": "manufacturer",
+      "ref": "https://betafpv.com/products/pavo20-pro-ii-brushless-whoop-quadcopter"
+    },
+    "motor_kv": {
+      "value": 5500,
+      "source": "manufacturer"
+    },
+    "prop": {
+      "value": "Gemfan D2.2",
+      "source": "manufacturer"
+    },
+    "prop_diameter_mm": { "value": 55.9, "source": "manufacturer", "note": "Gemfan D2.2: 2.2 inch; the rotor disk of the prop wash model (sim-core wake.ts)" },
+    "ducted": { "value": true, "source": "manufacturer", "note": "whoop: every prop runs in a duct; the prop wash band moves by WAKE_DUCT_SHIFT (sim-core wake.ts)" },
+    "dry_mass_g": {
+      "value": 116.2,
+      "source": "manufacturer",
+      "ref": "https://betafpv.com/products/pavo20-pro-ii-brushless-whoop-quadcopter",
+      "note": "with DJI O4 Pro; 72.6 g without"
+    },
+    "battery": {
+      "value": "4S 580 mAh",
+      "source": "manufacturer"
+    },
+    "battery_cells": {
+      "value": 4,
+      "source": "manufacturer"
+    },
+    "battery_capacity_mah": {
+      "value": 580,
+      "source": "manufacturer"
+    },
+    "battery_mass_g": {
+      "value": 60,
+      "source": "estimate"
+    },
+    "auw_g": {
+      "value": 176,
+      "source": "estimate",
+      "note": "dry mass + battery estimate"
+    },
+    "twr": {
+      "value": 5.5,
+      "source": "manufacturer",
+      "ref": "https://betafpv.com/products/pavo20-pro-ii-brushless-whoop-quadcopter",
+      "min": 3.5,
+      "max": 7.0
+    },
+    "inertia_roll_pitch_kgm2": {
+      "value": 0.000117,
+      "source": "estimate"
+    },
+    "inertia_yaw_kgm2": {
+      "value": 0.000181,
+      "source": "estimate"
+    },
+    "motor_tau_ms": {
+      "value": 15,
+      "source": "estimate",
+      "min": 8,
+      "max": 30
+    },
+    "motor_kappa_m": {
+      "value": 0.0075,
+      "source": "estimate",
+      "note": "reaction torque / thrust"
+    },
+    "motor_idle": {
+      "value": 0.055,
+      "source": "bf-default",
+      "note": "dshot_idle_value 550"
+    },
+    "rpm_loaded_fraction": {
+      "value": 0.75,
+      "source": "estimate",
+      "note": "loaded rpm / (KV * V), only used for battery current"
+    },
+    "cda_horizontal_cm2": {
+      "value": 55,
+      "source": "estimate",
+      "note": "tune against top speed"
+    },
+    "cda_vertical_cm2": {
+      "value": 150,
+      "source": "estimate"
+    },
+    "collider_duct_radius_mm": {
+      "value": 30,
+      "source": "estimate"
+    },
+    "collider_duct_offset_mm": {
+      "value": 33.2,
+      "source": "estimate",
+      "note": "wheelbase / 2 / sqrt(2)"
+    },
+    "collider_body_radius_mm": {
+      "value": 25,
+      "source": "estimate"
+    },
+    "v_bounce_ms": {
+      "value": 1.5,
+      "source": "estimate"
+    },
+    "v_crash_ms": {
+      "value": 4.0,
+      "source": "estimate"
+    },
+    "pack_resistance_per_cell_ohm": {
+      "value": 0.012,
+      "source": "estimate"
+    },
+    "efficiency": {
+      "value": 0.7,
+      "source": "estimate"
+    },
+    "flight_time": {
+      "value": "7'30\" (3S 580)",
+      "source": "manufacturer"
+    },
+    "camera_uptilt_deg": {
+      "value": 20,
+      "source": "estimate"
+    },
+    "camera_fov_deg": {
+      "value": 115,
+      "source": "estimate",
+      "note": "horizontal field of view of the simulated camera"
+    },
+    "rates": {
+      "value": {
+        "type": "ACTUAL",
+        "roll": [
+          7,
+          67,
+          0
+        ],
+        "pitch": [
+          7,
+          67,
+          0
+        ],
+        "yaw": [
+          7,
+          67,
+          0
+        ],
+        "rate_limit": 1998
+      },
+      "source": "bf-default",
+      "note": "Betaflight 4.5 defaults, rc_rate/srate/expo as CLI integers"
+    },
+    "pid_roll": {
+      "value": [
+        45,
+        80,
+        40,
+        120
+      ],
+      "source": "bf-default",
+      "note": "P, I, D, F"
+    },
+    "pid_pitch": {
+      "value": [
+        47,
+        84,
+        46,
+        125
+      ],
+      "source": "bf-default"
+    },
+    "pid_yaw": {
+      "value": [
+        45,
+        80,
+        0,
+        120
+      ],
+      "source": "bf-default"
+    },
+    "throttle": {
+      "value": {
+        "mid": 50,
+        "expo": 0
+      },
+      "source": "bf-default"
+    },
+    "rotor_drag_per_s": {
+      "value": 0.56,
+      "source": "estimate",
+      "ref": "https://arxiv.org/abs/1712.02402",
+      "min": 0.28,
+      "max": 0.82,
+      "note": "rotor and duct momentum drag at hover rotor speed: momentum theory sqrt(g rho A_rotors / m) = 0.82 1/s, scaled like the Pavo20 Pro (0.6 = 0.68 of its 0.88 1/s ideal)"
+    },
+    "rotor_inertia_kgm2": {
+      "value": 2e-7,
+      "source": "estimate",
+      "min": 1e-7,
+      "max": 3e-7,
+      "note": "D2.2 prop + 1104 bell, as the Pavo20 Pro; drives the yaw reaction to motor speed changes"
+    }
+  }
+}

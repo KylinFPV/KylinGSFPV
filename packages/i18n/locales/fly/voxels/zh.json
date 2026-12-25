@@ -1,0 +1,16 @@
+{
+  "set.scene.dropFloaters": "移除小于 N 个方块的悬浮碎块",
+  "set.scene.dropFloaters.help": "噪点多的扫描会有悬浮碎点，变成看不见的墙导致炸机。小于此方块数的墙体碎块会被移除（一个方块 = 4×4×4 体素），仅对当前场景生效。0 表示全部保留；体素网格可查看剩余部分。",
+  "voxels.dropFloaters.on": "已移除小于 {n} 个方块的悬浮碎块：{pieces}",
+  "voxels.dropFloaters.off": "已保留悬浮碎块：所有碎块重新算作墙体",
+  "voxels.dropped": "已从碰撞墙体中移除 {pieces} 个小于 {n} 个方块的悬浮碎块",
+  "voxels.dropHint": "设置 → 碰撞墙体与体素网格 可移除墙体中的小碎块",
+  "voxels.panel.title": "碰撞墙体与体素",
+  "voxels.panel.fold": "折叠面板",
+  "voxels.panel.unfold": "展开面板",
+  "voxels.panel.close": "关闭",
+  "voxels.legendOff": "隐藏体素网格",
+  "voxels.nearThin": "机身下方的碰撞墙体几乎是空的（此处扫描较薄）：体素显示有空洞，无人机在这里不会撞到地面。",
+  "voxels.nearThinOnly": "选择“{mode}”查看场景。",
+  "voxels.outsideWalls": "无人机在此场景的碰撞墙体之外：体素只存在于墙体内部。"
+}

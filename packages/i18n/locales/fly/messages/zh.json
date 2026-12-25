@@ -1,0 +1,13 @@
+{
+  "messages.send": "发送给作者",
+  "messages.close": "关闭此消息",
+  "messages.fix.default": "如果再次出现，请发送给作者：点击下方按钮。",
+  "messages.more": "消息中还有 +{n} 条",
+  "messages.title": "消息",
+  "messages.empty": "暂无消息。",
+  "messages.unread": "未读问题：{n}",
+  "messages.kind.info": "提示",
+  "messages.kind.done": "完成",
+  "messages.kind.problem": "问题",
+  "messages.kind.progress": "进行中"
+}

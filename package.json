@@ -1,0 +1,32 @@
+{
+  "name": "kylingsfpv",
+  "version": "0.1.13-alpha",
+  "private": true,
+  "description": "基于 ShramkoGSFPV 的 3DGS 实景查看器、FPV 模拟和全景创作预演工具，支持本地 PLY/SOG、双平台场景、3D 物体标注及天空盒。 A ShramkoGSFPV fork for 3DGS scene viewing, FPV simulation and panoramic previsualization, with local PLY/SOG, online scenes, 3D annotations and skyboxes.",
+  "license": "MIT",
+  "author": "KylinFPV",
+  "type": "module",
+  "packageManager": "pnpm@11.5.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @gsfpv/fly dev",
+    "typecheck": "pnpm --filter @gsfpv/fly typecheck",
+    "test": "vitest run",
+    "build": "pnpm --filter @gsfpv/fly build",
+    "preview": "pnpm --filter @gsfpv/fly preview"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.1"
+  },
+  "contributors": [
+    {
+      "name": "Andrii Shramko",
+      "url": "https://github.com/AndriiShramko"
+    }
+  ]
+}

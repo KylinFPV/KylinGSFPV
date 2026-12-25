@@ -1,0 +1,15 @@
+{
+  "keys.sonic.whatSound": "Lot na słuch: co to za dźwięk? (każdy dźwięk, który teraz gra, nazwany i zagrany osobno)",
+  "keys.sonic.hearKeys": "Lot na słuch: usłysz klawisze",
+  "keys.sonic.home": "Lot na słuch: z lekcji do menu głównego",
+  "keys.sonic.narrator": "Lot na słuch: wyłącz lub włącz narratora (same dźwięki)",
+  "keys.sonic.menu": "Lot na słuch: menu lekcji (klawisz Esc), menu pauzy (klawisz P)",
+  "keys.sonic.next": "Lot na słuch: następny krok",
+  "keys.sonic.previous": "Lot na słuch: krok wstecz",
+  "keys.sonic.record": "Lot na słuch: zacznij lub zatrzymaj nagrywanie",
+  "keys.sonic.repeat": "Lot na słuch: usłysz zadanie jeszcze raz",
+  "keys.sonic.send": "Lot na słuch: wyślij lot autorowi",
+  "keys.sonic.shareLink": "Lot na słuch: skopiuj link do tej lekcji",
+  "keys.sonic.status": "Lot na słuch: usłysz stan lekcji i nagrywania",
+  "keys.sonic.know": "Lot na słuch: znam ten dźwięk (jego chwila zostaje pominięta)"
+}

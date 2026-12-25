@@ -1,0 +1,15 @@
+{
+  "set.camera.fpvLink": "FPV link latency",
+  "set.camera.fpvLink.help": "Mimics the delay between the camera and your goggles, and between your sticks and the drone. Pick your FPV system to get used to its delay; Off adds none.",
+  "set.camera.fpvLink.opt.off": "Off",
+  "set.camera.fpvLink.opt.analog": "Analog (20 + 7 ms)",
+  "set.camera.fpvLink.opt.hdzero": "HDZero (15 + 7 ms)",
+  "set.camera.fpvLink.opt.walksnail": "Walksnail (25 + 7 ms)",
+  "set.camera.fpvLink.opt.djiO3": "DJI O3 (30 + 7 ms)",
+  "set.camera.fpvLink.opt.djiO4": "DJI O4 (28 + 7 ms)",
+  "set.camera.fpvLink.opt.custom": "Custom",
+  "set.camera.linkVideoMs": "Video latency",
+  "set.camera.linkVideoMs.help": "Camera to goggles: the view and the flight numbers on screen show the flight this long ago. A change here picks Custom.",
+  "set.camera.linkControlMs": "Control latency",
+  "set.camera.linkControlMs.help": "Sticks to drone: your sticks reach the drone this much later. A change here picks Custom."
+}

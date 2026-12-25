@@ -1,0 +1,12 @@
+{
+  "summary.mode": "模式：{mode}",
+  "summary.mode.acro": "ACRO 手动",
+  "summary.mode.angle": "ANGLE 自稳",
+  "summary.mode.horizon": "HORIZON 半自稳",
+  "summary.menu": "菜单",
+  "summary.keys": "键盘快捷键",
+  "summary.kbdFlying": "键盘飞行",
+  "summary.kbd.throttle": "油门加 / 减",
+  "summary.kbd.yaw": "偏航 左 / 右",
+  "summary.kbd.sticks": "俯仰与横滚"
+}

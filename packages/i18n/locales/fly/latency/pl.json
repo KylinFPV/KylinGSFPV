@@ -1,0 +1,15 @@
+{
+  "set.camera.fpvLink": "Opóźnienie łącza FPV",
+  "set.camera.fpvLink.help": "Naśladuje opóźnienie między kamerą a goglami oraz między drążkami a dronem. Wybierz swój system FPV, by przyzwyczaić się do jego opóźnienia; Wyłączone nie dodaje nic.",
+  "set.camera.fpvLink.opt.off": "Wyłączone",
+  "set.camera.fpvLink.opt.analog": "Analog (20 + 7 ms)",
+  "set.camera.fpvLink.opt.hdzero": "HDZero (15 + 7 ms)",
+  "set.camera.fpvLink.opt.walksnail": "Walksnail (25 + 7 ms)",
+  "set.camera.fpvLink.opt.djiO3": "DJI O3 (30 + 7 ms)",
+  "set.camera.fpvLink.opt.djiO4": "DJI O4 (28 + 7 ms)",
+  "set.camera.fpvLink.opt.custom": "Własne",
+  "set.camera.linkVideoMs": "Opóźnienie obrazu",
+  "set.camera.linkVideoMs.help": "Od kamery do gogli: widok i dane lotu na ekranie pokazują lot sprzed tylu milisekund. Zmiana tutaj wybiera Własne.",
+  "set.camera.linkControlMs": "Opóźnienie sterowania",
+  "set.camera.linkControlMs.help": "Od drążków do drona: ruch drążków dociera do drona o tyle później. Zmiana tutaj wybiera Własne."
+}

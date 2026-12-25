@@ -1,0 +1,97 @@
+{
+  "assists": {
+    "altitude": "hold",
+    "autoArm": true,
+    "control": "velocity",
+    "maxClimbMps": 0.5,
+    "maxSpeedMps": 0.5,
+    "maxYawDps": 90,
+    "onTouch": "bump"
+  },
+  "attemptLimitS": 30,
+  "checkpoints": [],
+  "fastPath": false,
+  "format": "shramko-sonic-lesson/2",
+  "goals": [
+    {
+      "kind": "turn-to",
+      "objectId": "ring-1",
+      "toleranceDeg": 12
+    }
+  ],
+  "id": "turn-listen",
+  "intro": [
+    {
+      "cues": [
+        {
+          "cue": "target.hum",
+          "from": "right"
+        }
+      ],
+      "key": "lesson.turn-listen.intro.1"
+    },
+    {
+      "key": "lesson.turn-listen.intro.2"
+    },
+    {
+      "key": "lesson.turn-listen.goal.1"
+    }
+  ],
+  "layers": {
+    "hazardVoices": 0,
+    "heightBandM": null,
+    "on": [
+      "height",
+      "target",
+      "room",
+      "voice"
+    ]
+  },
+  "module": 1,
+  "order": 6,
+  "pass": {
+    "attempts": 3,
+    "blocking": true,
+    "maxTouches": null,
+    "required": 3
+  },
+  "speech": {
+    "hints": [
+      {
+        "key": "lesson.turn-listen.hint.1"
+      }
+    ],
+    "pass": {
+      "key": "lesson.turn-listen.pass"
+    },
+    "retry": {
+      "key": "lesson.turn-listen.retry"
+    }
+  },
+  "start": {
+    "pos": [0, 3, 1],
+    "yawDeg": 180
+  },
+  "title": {
+    "key": "lesson.turn-listen.title"
+  },
+  "version": 3,
+  "world": {
+    "kind": "analytic",
+    "spec": {
+      "generator": "rings",
+      "params": {
+        "aheadM": 0.5,
+        "depthM": 10,
+        "heightM": 5.2,
+        "layout": "single",
+        "offsetXM": -2,
+        "sizeM": 3,
+        "startBackM": 4,
+        "widthM": 14
+      },
+      "seed": 0,
+      "version": 2
+    }
+  }
+}

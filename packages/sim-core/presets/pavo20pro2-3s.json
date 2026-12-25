@@ -1,0 +1,227 @@
+{
+  "id": "pavo20pro2-3s",
+  "name": "BetaFPV Pavo20 Pro II class, 3S",
+  "class": "2.2-inch brushless cinewhoop",
+  "notes": "Neighbour preset of the default.",
+  "fields": {
+    "wheelbase_mm": {
+      "value": 93.9,
+      "source": "manufacturer",
+      "ref": "https://betafpv.com/products/pavo20-pro-ii-brushless-whoop-quadcopter"
+    },
+    "motor": {
+      "value": "7200KV",
+      "source": "manufacturer",
+      "ref": "https://betafpv.com/products/pavo20-pro-ii-brushless-whoop-quadcopter"
+    },
+    "motor_kv": {
+      "value": 7200,
+      "source": "manufacturer"
+    },
+    "prop": {
+      "value": "Gemfan D2.2",
+      "source": "manufacturer"
+    },
+    "prop_diameter_mm": { "value": 55.9, "source": "manufacturer", "note": "Gemfan D2.2: 2.2 inch; the rotor disk of the prop wash model (sim-core wake.ts)" },
+    "ducted": { "value": true, "source": "manufacturer", "note": "whoop: every prop runs in a duct; the prop wash band moves by WAKE_DUCT_SHIFT (sim-core wake.ts)" },
+    "dry_mass_g": {
+      "value": 116.2,
+      "source": "manufacturer",
+      "ref": "https://betafpv.com/products/pavo20-pro-ii-brushless-whoop-quadcopter",
+      "note": "with DJI O4 Pro; 72.6 g without"
+    },
+    "battery": {
+      "value": "3S 580 mAh",
+      "source": "manufacturer"
+    },
+    "battery_cells": {
+      "value": 3,
+      "source": "manufacturer"
+    },
+    "battery_capacity_mah": {
+      "value": 580,
+      "source": "manufacturer"
+    },
+    "battery_mass_g": {
+      "value": 42,
+      "source": "manufacturer",
+      "ref": "https://betafpv.com/products/lava-ii-3s-battery",
+      "note": "LAVA II 3S 580 mAh"
+    },
+    "auw_g": {
+      "value": 158,
+      "source": "manufacturer",
+      "ref": "https://betafpv.com/products/pavo20-pro-ii-brushless-whoop-quadcopter",
+      "note": "116.2 g with the O4 Pro + 42 g LAVA II battery; unmanned.tech measured 155.9 g with a LAVA 550 3S"
+    },
+    "twr": {
+      "value": 5.9,
+      "source": "manufacturer",
+      "ref": "https://betafpv.com/products/pavo20-pro-ii-brushless-whoop-quadcopter",
+      "min": 3.5,
+      "max": 7.0
+    },
+    "inertia_roll_pitch_kgm2": {
+      "value": 0.000117,
+      "source": "estimate"
+    },
+    "inertia_yaw_kgm2": {
+      "value": 0.000181,
+      "source": "estimate"
+    },
+    "motor_tau_ms": {
+      "value": 15,
+      "source": "estimate",
+      "min": 8,
+      "max": 30
+    },
+    "motor_kappa_m": {
+      "value": 0.0075,
+      "source": "estimate",
+      "note": "reaction torque / thrust"
+    },
+    "motor_idle": {
+      "value": 0.10,
+      "source": "manufacturer",
+      "ref": "https://support.betafpv.com/hc/en-us/articles/52638111624217",
+      "note": "BetaFPV CLI, F405 board (BF 4.5.3): dshot_idle_value 1000; the AT32 board (BF 2025.12+) ships motor_idle 800 = 0.08"
+    },
+    "rpm_loaded_fraction": {
+      "value": 0.75,
+      "source": "estimate",
+      "note": "loaded rpm / (KV * V), only used for battery current"
+    },
+    "cda_horizontal_cm2": {
+      "value": 55,
+      "source": "estimate",
+      "note": "tune against top speed"
+    },
+    "cda_vertical_cm2": {
+      "value": 150,
+      "source": "estimate"
+    },
+    "collider_duct_radius_mm": {
+      "value": 30,
+      "source": "estimate"
+    },
+    "collider_duct_offset_mm": {
+      "value": 33.2,
+      "source": "estimate",
+      "note": "wheelbase / 2 / sqrt(2)"
+    },
+    "collider_body_radius_mm": {
+      "value": 25,
+      "source": "estimate"
+    },
+    "v_bounce_ms": {
+      "value": 1.5,
+      "source": "estimate"
+    },
+    "v_crash_ms": {
+      "value": 4.0,
+      "source": "estimate"
+    },
+    "pack_resistance_per_cell_ohm": {
+      "value": 0.012,
+      "source": "estimate"
+    },
+    "efficiency": {
+      "value": 0.7,
+      "source": "estimate"
+    },
+    "flight_time": {
+      "value": "7'30\" (3S 580)",
+      "source": "manufacturer"
+    },
+    "camera_uptilt_deg": {
+      "value": 20,
+      "source": "estimate"
+    },
+    "camera_fov_deg": {
+      "value": 115,
+      "source": "estimate",
+      "note": "horizontal field of view of the simulated camera"
+    },
+    "rates": {
+      "value": {
+        "type": "ACTUAL",
+        "roll": [
+          7,
+          67,
+          0
+        ],
+        "pitch": [
+          7,
+          67,
+          0
+        ],
+        "yaw": [
+          7,
+          67,
+          0
+        ],
+        "rate_limit": 1998
+      },
+      "source": "manufacturer",
+      "ref": "https://support.betafpv.com/hc/en-us/articles/52638111624217",
+      "note": "the BetaFPV CLI keeps the Betaflight 4.5 defaults; rc_rate/srate/expo as CLI integers"
+    },
+    "pid_roll": {
+      "value": [
+        51,
+        105,
+        46,
+        41
+      ],
+      "source": "manufacturer",
+      "ref": "https://support.betafpv.com/hc/en-us/articles/52638111624217",
+      "note": "P, I, D, F; BetaFPV CLI, F405 board (BF 4.5.3), profile 0 'O4 Pro'"
+    },
+    "pid_pitch": {
+      "value": [
+        64,
+        133,
+        63,
+        51
+      ],
+      "source": "manufacturer",
+      "ref": "https://support.betafpv.com/hc/en-us/articles/52638111624217",
+      "note": "BetaFPV CLI, F405 board, profile 0 'O4 Pro'"
+    },
+    "pid_yaw": {
+      "value": [
+        51,
+        105,
+        0,
+        41
+      ],
+      "source": "manufacturer",
+      "ref": "https://support.betafpv.com/hc/en-us/articles/52638111624217",
+      "note": "BetaFPV CLI, F405 board, profile 0 'O4 Pro'"
+    },
+    "throttle": {
+      "value": {
+        "mid": 50,
+        "expo": 0
+      },
+      "source": "manufacturer",
+      "ref": "https://support.betafpv.com/hc/en-us/articles/52638111624217",
+      "note": "the BetaFPV CLI keeps the default curve"
+    },
+    "rotor_drag_per_s": {
+      "value": 0.6,
+      "source": "estimate",
+      "ref": "https://arxiv.org/abs/1712.02402",
+      "min": 0.3,
+      "max": 0.9,
+      "note": "rotor and duct momentum drag at hover rotor speed; momentum theory gives at most 0.86 1/s (sqrt(g rho A_rotors / m)); Faessler et al. 2018 measured 0.24-0.54 on an open-prop quad; a blackbox coast-down fits it"
+    },
+    "rotor_inertia_kgm2": {
+      "value": 2e-7,
+      "source": "estimate",
+      "min": 1e-7,
+      "max": 3e-7,
+      "note": "D2.2 prop + 1104 bell, as the Pavo20 Pro; drives the yaw reaction to motor speed changes"
+    }
+  }
+}

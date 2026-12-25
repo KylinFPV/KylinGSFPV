@@ -1,0 +1,1373 @@
+{
+  "meta": {
+    "title": "ShramkoGSFPV — FPV drone simulator for real 3D scans, in your browser",
+    "description": "Free, open-source FPV simulator in your browser: fly 1,300+ real Gaussian Splatting scans from SuperSplat, shrink to fly a room like a city, crash into real walls, use your radio over USB. No install.",
+    "ogTitle": "Fly an FPV drone through real 3D scans — right in your browser"
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "home": "ShramkoGSFPV — home",
+    "sections": "Sections",
+    "language": "Language",
+    "fly": "Fly now",
+    "flySound": "Fly by Sound",
+    "goggles": "DJI Goggles 3",
+    "anchors": {
+      "locations": "Places",
+      "features": "Features",
+      "how": "How it works",
+      "real": "Physics",
+      "numbers": "Numbers",
+      "scenes": "Scans",
+      "radios": "Radios",
+      "faq": "FAQ",
+      "contact": "Contact"
+    }
+  },
+  "hero": {
+    "eyebrow": "Open-source FPV simulator · MIT",
+    "h1": "Fly an FPV drone through real 3D scans — right in your browser",
+    "sub": "ShramkoGSFPV turns 1,300+ Gaussian Splatting scans from SuperSplat into places you can fly: real rooms, streets and gardens with walls you actually crash into, Betaflight-style rates and PID, and your own radio over USB or touch sticks. Nothing to install.",
+    "cta": "Fly now — no install",
+    "ctaNote": "Works best in desktop Chrome or Edge with WebGPU.",
+    "paste": {
+      "label": "Or paste a SuperSplat link",
+      "placeholder": "https://superspl.at/scene/…",
+      "button": "Open scene",
+      "hint": "A scene link, a superspl.at/s?id= link or just the scene id.", "empty": "Paste a SuperSplat link or a scene id first."
+    },
+    "facts": ["1,300+ walkable scans", "Scene scale ×0.25 to ×100", "WebGPU + PlayCanvas", "Rates checked against Betaflight 4.5.1", "Swept voxel collision", "MIT license"]
+  },
+  "features": {
+    "eyebrow": "What you can set up",
+    "h2": "Everything you can tune today — and what is coming",
+    "lead": "Radios, drones, physics, scenes and video: every option that works on the site today, what is being built right now and what comes next.",
+    "status": { "done": "Done", "progress": "In progress", "planned": "Planned" },
+    "count": { "done": "done", "progress": "in progress", "planned": "planned" },
+    "nowTitle": "Available now",
+    "nowNote": "“Done” means you can use it on the site today. How each input was tested: <link>Works with your radio</link>.",
+    "groups": {
+      "radio": "Radio & calibration",
+      "controls": "Controls & flight modes",
+      "drone": "Drone & tuning",
+      "crash": "Gravity, crashes & respawn",
+      "camera": "Camera, view & video",
+      "scenes": "Scenes & SuperSplat",
+      "walls": "Walls & voxel grid",
+      "settings": "Settings, stats & flight data"
+    },
+    "more": "More",
+    "pilot": "Pilot's idea",
+    "progressTitle": "In progress",
+    "progressNote": "Being built now.",
+    "plannedTitle": "Planned",
+    "plannedNote": "Accepted and queued for the next builds.",
+    "empty": "Nothing here right now.",
+    "suggest": "Have an idea for the simulator?",
+    "suggestNote": "Accepted ideas join this list marked “Pilot's idea”; no names are shown.",
+    "suggestLink": "Suggest an idea"
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "h2": "Three steps from a scan to the air",
+    "lead": "No account, no download. The scene streams straight from SuperSplat into your browser.",
+    "steps": [
+      { "t": "Pick a scan", "d": "Pick one of 1,300+ walkable scans in the simulator's SuperSplat tab, one of Andrii's, or paste the link to any public SuperSplat scene." },
+      { "t": "Connect your controls", "d": "Plug in an EdgeTX radio in USB joystick mode (WebHID), use a gamepad, or fly with touch sticks." },
+      { "t": "Calibrate, arm, fly", "d": "Move the sticks once to calibrate, arm with the throttle all the way down — like a real quad — and go." }
+    ]
+  },
+  "real": {
+    "eyebrow": "Why it feels real",
+    "h2": "A quad that behaves like the one in your hands",
+    "lead": "An own flight model — four motors, a mixer and a rate PID — flying inside the real geometry of the scan.",
+    "items": [
+      { "t": "Walls are solid", "d": "Every physics tick sweeps the drone's body against the scan's voxel collision data, so a fast quad can't slip through a thin wall between frames." },
+      { "t": "Crashes are crashes", "d": "Hit something hard and the quad tumbles and throws debris. Brush a wall gently and it slides along it." },
+      { "t": "Your rates, Betaflight's formulas", "d": "Betaflight, Actual, KISS and Raceflight rate curves match Betaflight 4.5.1's own code with 0 error at 1880 points, both computed in double precision (in float32 they differ by at most 0.00063 °/s)." },
+      { "t": "Replays you can trust", "d": "Flights are recorded as stick input and replay deterministically: the same inputs always give the same flight." },
+      { "t": "Gravity is a setting", "d": "Earth, Moon, Mars or zero-g. On the Moon the same drone gets extremely twitchy — the “keep thrust-to-weight” switch tames it." }
+    ],
+    "craft": {
+      "eyebrow": "Default craft",
+      "title": "BetaFPV Pavo20 Pro class, 3S",
+      "sub": "Every number says where it comes from.",
+      "rows": [
+        { "k": "Wheelbase", "v": "93.7 mm", "src": "manufacturer" },
+        { "k": "Motors", "v": "LAVA 1104 7200KV", "src": "manufacturer" },
+        { "k": "Weight", "v": "70.1 g · 108 g with O3", "src": "measured" },
+        { "k": "Thrust-to-weight", "v": ">5:1", "src": "claim" },
+        { "k": "Battery weight", "v": "≈ 45 g", "src": "estimate" },
+        { "k": "Duct size", "v": "≈ 30 mm radius", "src": "estimate" }
+      ],
+      "src": {
+        "manufacturer": "manufacturer",
+        "measured": "measured by Oscar Liang",
+        "claim": "manufacturer claim",
+        "estimate": "estimate"
+      },
+      "note": "“Class” means the numbers follow public specs and measurements. BetaFPV does not endorse this preset."
+    }
+  },
+  "tune": {
+    "eyebrow": "Settings catalogue",
+    "h2": "Every setting, key and drone, with its default and range",
+    "lead": "Generated from the simulator's own settings schema at every release: exactly what you can change today, nothing planned, nothing made up. Search it or filter by group.",
+    "count": {
+      "settings": "settings",
+      "groups": "groups",
+      "keys": "keyboard keys",
+      "drones": "drone presets",
+      "rateTypes": "rate-curve types",
+      "modes": "flight modes"
+    },
+    "search": {
+      "label": "Search the settings",
+      "placeholder": "FOV, gravity, PID…",
+      "clear": "Clear the search"
+    },
+    "filter": {
+      "label": "Groups",
+      "all": "All"
+    },
+    "shown": "Shown: {n} of {total}",
+    "empty": "No setting matches this search. Try another word.",
+    "default": "Default",
+    "range": "Range",
+    "options": "Options",
+    "preset": "from the drone preset",
+    "scope": {
+      "drone": "Per drone",
+      "scene": "Per scene"
+    },
+    "scopeNote": "“Per drone” values are kept separately for each drone, “per scene” ones for each scan.",
+    "adv": "Advanced",
+    "open": "Open in the simulator",
+    "keys": {
+      "title": "Keyboard shortcuts",
+      "note": "In the simulator each key is shown next to its menu item.",
+      "flying": "Keyboard flying",
+      "flyingNote": "No radio? These keys are the sticks."
+    },
+    "drones": {
+      "title": "{n} drone presets",
+      "note": "Every number says where it comes from: manufacturer, independent measurement or estimate.",
+      "fly": "Fly this drone",
+      "default": "default",
+      "tuneNote": "Built from published numbers and estimates. Fly one of them for real and it feels different here? Send your Betaflight diff all, a blackbox log and a few words through the simulator's Drone physics form, or ask there for a drone that is missing.",
+      "tune": "Help tune it"
+    },
+    "footer": {
+      "note": "Generated on {date} from the settings schema. A setting that is still being built appears here the day it ships.",
+      "docs": "The full list on GitHub",
+      "cta": "Try them in the simulator"
+    },
+    "text": {
+      "count": {
+        "settings": { "one": "setting", "few": "settings", "many": "settings", "other": "settings" },
+        "groups": { "one": "group", "few": "groups", "many": "groups", "other": "groups" },
+        "keys": { "one": "keyboard key", "few": "keyboard keys", "many": "keyboard keys", "other": "keyboard keys" },
+        "drones": { "one": "drone preset", "few": "drone presets", "many": "drone presets", "other": "drone presets" },
+        "rateTypes": { "one": "rate-curve type", "few": "rate-curve types", "many": "rate-curve types", "other": "rate-curve types" },
+        "modes": { "one": "flight mode", "few": "flight modes", "many": "flight modes", "other": "flight modes" }
+      },
+      "prefs": {
+        "on": "On",
+        "off": "Off",
+        "fromPreset": "from the drone preset",
+        "unit": {
+          "s": "s",
+          "ms": "ms",
+          "m": "m",
+          "mps": "m/s",
+          "mps2": "m/s²",
+          "min": "min",
+          "blocks": "blocks",
+          "per_s": "1/s"
+        }
+      },
+      "group": {
+        "flight": "Flight",
+        "crash": "Crashes & respawn",
+        "camera": "Camera",
+        "display": "Display",
+        "input": "Controls",
+        "drone": "Drone & physics",
+        "tune": "Tune",
+        "scenes": "Scenes",
+        "voxels": "Voxel grid",
+        "recording": "Recording"
+      },
+      "keys": {
+        "pause": {
+          "toggle": "Pause / resume"
+        },
+        "respawn": {
+          "start": "Back to the start",
+          "rewind": "Rewind 5 s"
+        },
+        "crash": {
+          "keep": "Keep the wreck (no automatic respawn)"
+        },
+        "scene": {
+          "next": "Next scene",
+          "random": "Random scene",
+          "favourite": "Next favourite scene"
+        },
+        "mode": {
+          "cycle": "Flight mode"
+        },
+        "voxels": {
+          "cycle": "Voxel grid: off / over the scan / voxels only"
+        },
+        "hud": {
+          "toggle": "Show or hide the HUD"
+        },
+        "scale": {
+          "down": "Scene smaller",
+          "up": "Scene larger"
+        },
+        "record": {
+          "toggle": "Start or stop recording"
+        },
+        "frameStats": {
+          "toggle": "Frame times and delay"
+        },
+        "settings": {
+          "open": "Settings"
+        }
+      },
+      "set": {
+        "flight": {
+          "mode": {
+            "label": "Flight mode",
+            "help": "Angle levels the drone when you let go of the sticks; Horizon levels it too but flips at full stick; Acro holds the attitude, like a freestyle quad.",
+            "opt": {
+              "acro": "Acro (rate mode)",
+              "angle": "Angle (self-levelling)",
+              "horizon": "Horizon (levels, flips allowed)"
+            }
+          }
+        },
+        "level": {
+          "angleLimitDeg": {
+            "label": "Angle mode tilt limit",
+            "help": "The steepest tilt Angle mode allows, as Betaflight's angle limit."
+          },
+          "strength": {
+            "label": "Self-levelling strength",
+            "help": "How hard Angle mode pulls the drone back to level, as Betaflight's level strength."
+          },
+          "horizonStrength": {
+            "label": "Horizon levelling strength",
+            "help": "How hard Horizon mode levels the drone near the stick centre."
+          }
+        },
+        "crash": {
+          "enabled": {
+            "label": "Crashes",
+            "help": "Off: hitting a wall never ends the flight, so a beginner can keep flying."
+          }
+        },
+        "physics": {
+          "vCrash": {
+            "label": "Crash threshold",
+            "help": "Impact speed above which a hit counts as a crash; slower touches slide along the wall."
+          },
+          "gravity": {
+            "label": "Gravity",
+            "help": "Earth 9.81, Moon 1.62, Mars 3.72, zero-g, or any value in between."
+          },
+          "gravityMode": {
+            "label": "Thrust on other worlds",
+            "help": "Same motors (honest), the thrust-to-weight you have on Earth, or auto throttle that hovers at stick centre.",
+            "opt": {
+              "honest": "Real (same motors)",
+              "same-twr": "Keep thrust / weight",
+              "auto-throttle": "Auto throttle (stick centre hovers)"
+            }
+          },
+          "twr": {
+            "label": "Thrust-to-weight",
+            "help": "Maximum thrust divided by weight; the preset takes it from the manufacturer or an estimate."
+          },
+          "tauMs": {
+            "label": "Motor spin-up time",
+            "help": "How fast the motors reach a new speed; lower feels snappier."
+          },
+          "dragScale": {
+            "label": "Air drag",
+            "help": "Scales the air drag of the frame: more drag slows the drone down sooner."
+          },
+          "ductDrag": {
+            "label": "Duct drag",
+            "help": "Rotor and duct drag that damps a cinewhoop's speed and wobble."
+          },
+          "propInertia": {
+            "label": "Propeller inertia",
+            "help": "Scales the spin inertia of the props: more inertia softens throttle and turns."
+          },
+          "idlePct": {
+            "label": "Motor idle",
+            "help": "Motor speed at zero throttle, like Betaflight's DShot idle value."
+          }
+        },
+        "respawn": {
+          "auto": {
+            "label": "Automatic respawn",
+            "help": "After a crash the drone is back in the air by itself."
+          },
+          "delayS": {
+            "label": "Respawn delay",
+            "help": "How long the crash stays on screen before the automatic respawn."
+          },
+          "target": {
+            "label": "Respawn at",
+            "help": "Rewind to where you were a few seconds before the crash, or go back to the start.",
+            "opt": {
+              "rewind": "Rewind",
+              "start": "The start"
+            }
+          },
+          "rewindS": {
+            "label": "Rewind by",
+            "help": "How many seconds before the crash the rewind puts you back."
+          },
+          "platform": {
+            "label": "Respawn on a platform",
+            "help": "You restart hovering on an invisible pad instead of dropping to the floor."
+          },
+          "keepArmed": {
+            "label": "Stay armed after a respawn",
+            "help": "No need to flip the arm switch again after every crash."
+          },
+          "unstuck": {
+            "label": "Get unstuck automatically",
+            "help": "Restarts the flight when the drone is stuck or lies upside down."
+          },
+          "showPad": {
+            "label": "Show the platform",
+            "help": "Draws the respawn pad, which is invisible by default."
+          }
+        },
+        "battery": {
+          "refill": {
+            "label": "Battery refill",
+            "help": "When the simulated pack is full again: at the start, at every respawn, or never.",
+            "opt": {
+              "start": "At the start",
+              "respawn": "At every respawn",
+              "never": "Never"
+            }
+          }
+        },
+        "camera": {
+          "fovDeg": {
+            "label": "Camera field of view",
+            "help": "How wide the FPV camera sees; each drone keeps its own value."
+          },
+          "uptiltDeg": {
+            "label": "Camera uptilt",
+            "help": "How far the FPV camera tilts up; more tilt suits faster flying."
+          }
+        },
+        "display": {
+          "hud": {
+            "label": "Show HUD",
+            "help": "The on-screen display: arm state, flight mode, battery, speed and altitude."
+          },
+          "units": {
+            "label": "Units",
+            "help": "Metric or imperial units on the HUD and in the flight stats.",
+            "opt": {
+              "metric": "Metric",
+              "imperial": "Imperial"
+            }
+          },
+          "quality": {
+            "label": "Stable frame ↔ detail",
+            "help": "Moves the render resolution and detail budget. Physics always runs at 1000 Hz."
+          },
+          "governor": {
+            "label": "Automatic quality",
+            "help": "Lowers the quality by itself when frames drop, and raises it again when the GPU has room."
+          },
+          "reducedMotion": {
+            "label": "Reduced motion",
+            "help": "A calmer crash camera without flashes; follows your system setting by default.",
+            "opt": {
+              "system": "Follow the system",
+              "on": "On",
+              "off": "Off"
+            }
+          },
+          "frameStats": {
+            "label": "Frame stats",
+            "help": "Screen refresh, frame times and input-to-screen delay over the flight view."
+          }
+        },
+        "stats": {
+          "onDisarm": {
+            "label": "Flight stats on disarm",
+            "help": "Shows the flight's stats card, like the goggles' OSD, when you disarm."
+          }
+        },
+        "ui": {
+          "language": {
+            "label": "Language",
+            "help": "English, Spanish, Polish or Russian; by default the language of the page.",
+            "opt": {
+              "browser": "Page language"
+            }
+          }
+        },
+        "input": {
+          "stickMode": {
+            "label": "Stick mode",
+            "help": "Which stick is the throttle in the calibration drawings: Mode 2 on the left, Mode 1 on the right.",
+            "opt": {
+              "1": "Mode 1",
+              "2": "Mode 2"
+            }
+          }
+        },
+        "drone": {
+          "current": {
+            "label": "Drone",
+            "help": "One of the BetaFPV-class presets; every number on its card says where it comes from."
+          }
+        },
+        "tune": {
+          "pid": {
+            "label": "PID gains (P / I / D / F)",
+            "help": "P, I, D and feed-forward for roll, pitch and yaw, per drone, as in Betaflight."
+          },
+          "rates": {
+            "label": "Rates (stick curves)",
+            "help": "Betaflight, Actual, KISS or Raceflight rate curves, imported from your Betaflight CLI diff."
+          },
+          "throttle": {
+            "label": "Throttle curve",
+            "help": "Throttle mid and expo from your Betaflight diff."
+          }
+        },
+        "scenes": {
+          "autoSwitch": {
+            "label": "Next scene after a crash",
+            "help": "After a crash, carry on in the next scene of your rotation; off by default."
+          },
+          "rotation": {
+            "label": "Scene rotation",
+            "help": "Which scenes the next and the random scene come from.",
+            "opt": {
+              "curated": "Andrii's picks",
+              "favourites": "Your favourites",
+              "history": "Recently flown"
+            }
+          },
+          "order": {
+            "label": "Scene order",
+            "help": "Random, or one after another.",
+            "opt": {
+              "random": "Random",
+              "sequential": "In order"
+            }
+          },
+          "allowNoWalls": {
+            "label": "Include scans without walls",
+            "help": "Lets the rotation pick scans that have no collision data."
+          }
+        },
+        "scene": {
+          "transform": {
+            "label": "Scene size",
+            "help": "Scales a wrong-size scan around the drone, remembered for each scene."
+          },
+          "dropFloaters": {
+            "label": "Remove floating pieces",
+            "help": "Removes floating voxel pieces smaller than this many blocks (phantom walls), for each scene."
+          }
+        },
+        "voxels": {
+          "show": {
+            "label": "Voxel grid",
+            "help": "Shows the collision voxels over the scan, or only the voxels with the scan hidden.",
+            "opt": {
+              "off": "Off",
+              "overlay": "Over the scan",
+              "only": "Voxels only"
+            }
+          },
+          "opacity": {
+            "label": "Voxel opacity",
+            "help": "How see-through the voxel grid is."
+          },
+          "style": {
+            "label": "Voxel style",
+            "help": "Solid cubes, a grid, edges, height colours, or floating pieces in red.",
+            "opt": {
+              "solid": "Solid cubes",
+              "grid": "Grid",
+              "edges": "Edges",
+              "height": "Height colours",
+              "floaters": "Floaters in red"
+            }
+          },
+          "radiusM": {
+            "label": "Voxel radius",
+            "help": "How far around the drone the grid is drawn."
+          }
+        },
+        "recording": {
+          "fps": {
+            "label": "Recording frame rate",
+            "help": "30 or 60 frames per second in the saved video.",
+            "opt": {
+              "30": "30 frames/s",
+              "60": "60 frames/s"
+            }
+          },
+          "resolution": {
+            "label": "Recording resolution",
+            "help": "The size of the saved video.",
+            "opt": {
+              "1080p": "1080p",
+              "1440p": "1440p",
+              "2160p": "2160p (4K)",
+              "native": "Screen size"
+            }
+          },
+          "auto": {
+            "label": "Auto-record",
+            "help": "Records every flight into the folder you chose last."
+          },
+          "folder": {
+            "label": "Recording folder",
+            "help": "The folder videos are saved to; the browser remembers it."
+          },
+          "splitMin": {
+            "label": "New file every",
+            "help": "Starts a new video file after this many minutes, so a crashed tab loses little."
+          }
+        }
+      }
+    }
+  },
+  "numbers": {
+    "eyebrow": "Live numbers",
+    "h2": "We publish our own numbers because nobody else publishes theirs.",
+    "lead": "Each figure is read from the repository's evidence file when this site is built. If a measurement goes missing, the build fails.",
+    "labels": {
+      "ratesVectors": "Rate curves vs Betaflight 4.5.1",
+      "tunnelling": "Flying through walls",
+      "clearance": "Wall clearance, Pavo20 Pro",
+      "latency": "Stick-to-screen latency"
+    },
+    "method": "Method",
+    "date": "Date",
+    "units": { "ms": "ms", "hz": "Hz" },
+    "latency": {
+      "displayLimited": "Display-limited",
+      "explain": "The test display runs at {hz} Hz, so this result is bounded by the screen rather than by the simulator. It is published, but it is not gated.",
+      "explainNoHz": "The test display was too slow to bound this result, so it is published, but it is not gated.",
+      "camera": "Stick-to-photon latency with a camera has not been measured yet.",
+      "outputHz": "Output rate",
+      "median": "Median",
+      "p95": "95th percentile",
+      "floor": "Blank-page floor",
+      "conditions": "Conditions"
+    },
+    "quoteNote": "Values and methods are quoted from the evidence file as published, in English.",
+    "updated": "Evidence file updated {date}.",
+    "evidenceLink": "All raw evidence on GitHub"
+  },
+  "locations": {
+    "eyebrow": "New: places to fly",
+    "h2": "Every walkable scan on SuperSplat is now a place to fly: 1,300+ and growing",
+    "lead": "Real rooms, gardens, streets and churches, scanned by people around the world and published with walls you crash into. Let the simulator pick, change places on every crash, or bring your own scan.",
+    "items": [
+      { "t": "1,300+ real places", "d": "The SuperSplat tab in the simulator lists every public scan with walls, with superspl.at's own sorting, filters and search." },
+      { "t": "A new place after every crash", "d": "Star the scans you like, switch on “Next scene after a crash”, and every crash drops you somewhere else, in random order: your favourites, the places you have flown or Andrii's picks." },
+      { "t": "Switch in a second", "d": "N: next scene, Shift+N: random, Shift+F: next favourite. The page does not reload and your radio stays connected." },
+      { "t": "Your own scan, or anyone's", "d": "Publish a scan on SuperSplat, or take any public one, and paste its link here or in the simulator." }
+    ],
+    "random": "Fly a random location",
+    "randomNote": "One of the 200 best-liked walkable scans on SuperSplat, picked at random.",
+    "own": "Add your own scan: paste its SuperSplat link",
+    "ownHint": "Your scan or anyone's public one: a scene link, a superspl.at/s?id= link or just the scene id.",
+    "shotAlt": "The SuperSplat tab of the simulator: sorting, walls and download filters, Random top-rated and a grid of scans with walls",
+    "scenesLink": "The catalogue: every place with its own page"
+  },
+  "scale": {
+    "eyebrow": "New: scene scale",
+    "h2": "Shrink yourself: fly a room like a city",
+    "lead": "Two keys scale the whole scene around the drone, from ×0.25 to ×100. At ×100 you are the size of a mosquito: a chair is a tower block, the gap under the bed a canyon. Dive along a chair leg — it is an awesome feeling.",
+    "macro": "Macro scans work too: a plant, a toy or an insect is a small real object, so scale it up from ×3 to ×10 and fly it like a big building, among the leaves or around a fly. Such scenes can start already enlarged, and [ and ] change the size at any moment. The other way round, shrink a city (down to ×0.25) so it feels like a model, and fly it with a micro whoop.",
+    "stops": [
+      { "k": "×0.25", "d": "a scan that came out too big" },
+      { "k": "×1", "d": "true size" },
+      { "k": "×10", "d": "a room becomes a hall" },
+      { "k": "×100", "d": "a mosquito in a city" }
+    ],
+    "steps": [
+      "Open a room: Andrii's villa, the winter garden or any indoor scan.",
+      "Hold ] to grow the scene ([ shrinks it, Shift+] doubles it at once), or drag Scene size in the pause menu. Each scan keeps its own scale.",
+      "The walls grow with it, so you still crash into the chair leg you dive past."
+    ],
+    "cta": "Shrink yourself: fly a room like a city",
+    "ctaNote": "Opens the room in Andrii's villa; press ] until the table is a bridge.",
+    "shotAlt": "The Scene size row of the pause menu: the scan's scale and its slider, with the walls' block size under it"
+  },
+  "video": {
+    "credit": "Video: a flight in {title}, scan by {name}, CC BY 4.0, recorded in the simulator.",
+    "fly": "Fly this scene"
+  },
+  "scenes": {
+    "eyebrow": "The catalogue",
+    "h2": "Start with a real place",
+    "lead": "Every place the curator has published for flying, in his order. Each one has its own page with the facts, the author and the licence.",
+    "items": {
+      "39e63ce9": "Modlinek Villa — red room and bathroom",
+      "7a475d38": "Winter Garden — Jastrzębia Góra, Poland",
+      "887f27aa": "Tunis — old town streets"
+    },
+    "kind": { "interior": "Interior", "exterior": "Exterior", "other": "3D scan" },
+    "alt": "Preview of the scan “{title}”",
+    "author": "By {name}",
+    "fly": "Fly this",
+    "original": "Original on SuperSplat",
+    "page": "Scene page",
+    "walls": "walls",
+    "noWalls": "no walls yet",
+    "all": "All places to fly"
+  },
+  "radios": {
+    "eyebrow": "Works with your radio",
+    "h2": "What works with your radio today",
+    "lead": "An honest matrix: nothing is marked as tested unless it was, and so far that means emulation or a simulated radio.",
+    "cols": { "browser": "Browser", "input": "Input", "status": "Status" },
+    "rows": [
+      { "browser": "Chrome, desktop", "input": "EdgeTX radio (RadioMaster TX16S, Boxer, Pocket, Zorro) as a USB joystick over WebHID", "status": "Tested in Chrome with a simulated EdgeTX radio — not with a real radio yet, and Edge not run yet", "level": "sim" },
+      { "browser": "Chrome / Edge, desktop", "input": "Gamepad", "status": "Not tested on real hardware yet", "level": "none" },
+      { "browser": "Chrome / Edge, desktop", "input": "DJI remote as a gamepad", "status": "Not tested", "level": "none" },
+      { "browser": "Desktop Chrome, touch emulation (375×812, 1024×768)", "input": "Touch sticks", "status": "Tested in emulation only — Safari, iPad and Android browsers not tested yet", "level": "emu" },
+      { "browser": "Firefox", "input": "Gamepad or touch sticks", "status": "Firefox 155 renders the scene with WebGPU and offers a gamepad or touch sticks (flying not tested yet); radios need Chrome or Edge (no WebHID)", "level": "view" }
+    ],
+    "note": "Have an EdgeTX radio? A short test report helps a lot — use the contact form below or open an issue on GitHub."
+  },
+  "compare": {
+    "eyebrow": "Why this is better",
+    "h2": "How it compares",
+    "lead": "Facts as of September 2026. “Unknown” means we could not verify it.",
+    "caption": "Comparison of ShramkoGSFPV with the SuperSplat viewer, browser splat-FPV demos and classic FPV simulators, September 2026",
+    "feature": "Feature",
+    "swipe": "Swipe to compare",
+    "unknown": "unknown",
+    "cols": ["ShramkoGSFPV", "Walking in the SuperSplat viewer", "Browser splat-FPV demos (e.g. SplatFPV)", "Classic FPV simulators (fixed maps)"],
+    "rows": [
+      { "k": "Real scanned places", "cells": ["Any public SuperSplat scene; the 1,300+ with walls in a built-in catalogue", "Yes", "Yes, one file at a time", "No, fixed maps"] },
+      { "k": "Drone model", "cells": ["4 motors, mixer, rate PID", "None: a walking or flying camera", "First-order rate filter", "Full"] },
+      { "k": "Your own rates", "cells": ["Betaflight, Actual, KISS, Raceflight", "Not applicable", "Flat max rate plus expo", "Yes"] },
+      { "k": "Hitting a wall", "cells": ["Crash and tumble", "Slide along it", "Stop or slide", "Crash"] },
+      { "k": "Collision source", "cells": ["SuperSplat's voxel octree, swept test", "SuperSplat's voxel octree", "Rebuilt at load, point test", "Hand-made meshes"] },
+      { "k": "Radio input", "cells": ["EdgeTX over WebHID, gamepad, touch", "Gamepad", "Gamepad API", "USB joystick"] },
+      { "k": "Published test numbers", "cells": ["Yes, see Live numbers", "unknown", "unknown", "unknown"] },
+      { "k": "Install", "cells": ["None", "None", "None", "Yes"] },
+      { "k": "Source code", "cells": ["MIT", "MIT", "Varies", "Closed"] }
+    ],
+    "note": "Classic simulators are still the place to train for races on purpose-built tracks. This project is about flying real places."
+  },
+  "agents": {
+    "eyebrow": "For your AI agent",
+    "h2": "Let your coding agent set it up",
+    "lead": "Paste this into Claude Code, Codex, Cursor or any coding agent. It installs the project, runs the checks and opens the simulator locally, and only asks you for passwords or physical actions.",
+    "caption": "Prompt",
+    "copy": "Copy",
+    "copied": "Copied",
+    "docsTitle": "Docs written for agents",
+    "agentsMd": "rules for coding agents working in the repo",
+    "setupMd": "step-by-step install, update and removal",
+    "llms": "a short summary of the project for language models"
+  },
+  "risks": {
+    "eyebrow": "Risks & safety",
+    "h2": "What can go wrong",
+    "lead": "Short and honest, so nothing catches you by surprise.",
+    "items": [
+      { "t": "Scene data can change without notice", "d": "Scenes load from SuperSplat's public but undocumented CDN. It can change at any time, and some scenes may stop loading." },
+      { "t": "Some scans come without collision data", "d": "For those, the simulator can build walls right in your browser with SuperSplat’s own tool (up to 4 million Gaussians, about 25 seconds for a 2.1-million scan on a desktop GPU). Bigger scans stay fly-through." },
+      { "t": "Motion sickness", "d": "Crashes and fast flight can make you queasy, so take breaks. Measured over 50 crashes, effects flash at most 2 times per second, under the WCAG limit of 3; your reduced-motion setting is respected (not tested yet)." },
+      { "t": "A simulator is not a real flight", "d": "Practise responsibly, follow your local drone law and never fly over people." },
+      { "t": "Your data stays with you", "d": "Calibration, flight history and favourites are stored only in your browser." }
+    ],
+    "security": "Security policy (SECURITY.md)",
+    "warnings": "Full list of warnings (docs/warnings.md)"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "h2": "Questions people ask",
+    "items": [
+      { "q": "How can I fly an FPV drone through a 3D Gaussian Splatting scan?", "a": "Open ShramkoGSFPV in desktop Chrome or Edge, pick a scan (1,300+ with walls in the SuperSplat tab, one of Andrii's or a pasted SuperSplat link), connect a radio, a gamepad or touch sticks, then calibrate, arm and fly. There is nothing to install." },
+      { "q": "Can I use my RadioMaster radio in the browser?", "a": "That is what it is built for: switch an EdgeTX radio such as the TX16S, Boxer, Pocket or Zorro to USB joystick mode and connect it over WebHID in Chrome or Edge. So far this has been tested only in Chrome with a simulated EdgeTX radio, not with real hardware or in Edge." },
+      { "q": "Is there a free FPV simulator that runs in the browser?", "a": "Yes. ShramkoGSFPV is free and open source under the MIT license. It runs on WebGPU in desktop Chrome or Edge, with no download." },
+      { "q": "Which SuperSplat scenes can I fly?", "a": "Any public SuperSplat scene, by link or id; the simulator's SuperSplat tab lists the 1,300+ published with walls, with superspl.at's own filters. Those have solid walls at once; for the others you can build walls in your browser with one click (scans up to 4 million Gaussians). Bigger scans can be flown through but not crashed into." },
+      { "q": "Does it work on iPad or phone?", "a": "Touch sticks have been tested only in desktop Chrome's touch emulation, not in Safari, on iPad or in Android browsers yet, and you need a browser with WebGPU. Radios need desktop Chrome or Edge." },
+      { "q": "Is the flight physics like Betaflight?", "a": "The rate curves (Betaflight, Actual, KISS, Raceflight) match Betaflight 4.5.1's own code with 0 error at 1880 points when both are computed in double precision, and a rate PID drives four motors through a mixer. It is our own flight model, not Betaflight firmware." },
+      { "q": "Do I crash into walls or fly through them?", "a": "On scenes with collision data you crash: the drone's body is swept against the voxel data on every physics tick, and a test harness checks that fast flight cannot tunnel through walls. See Live numbers for the result." },
+      { "q": "Is it open source?", "a": "Yes, MIT. Code, measurements and design decisions are on GitHub. Betaflight's formulas were re-implemented; no GPL code was copied." },
+      { "q": "Can the simulator take me to a new place after every crash?", "a": "Yes. Random top-rated in the SuperSplat tab opens a scan you have not seen, Shift+N loads a random scene in flight, and with “Next scene after a crash” switched on every crash takes you to another scene: from Andrii's picks, your favourites or the scenes you have flown, in random or fixed order. The radio stays connected." },
+      { "q": "Can I fly a room as if it were a city?", "a": "Yes. Scene size scales the whole scan around the drone from ×0.25 to ×100 with [ and ] (Shift+] doubles it) or in the pause menu. At ×100 a chair is the size of a tower block and you can dive along its legs; the walls scale with the scene, so you still crash into them. The scale is kept for each scan." },
+      { "q": "Can I fly my own 3D scan?", "a": "Yes. Publish it on SuperSplat (superspl.at) and paste its link or id on this page or in the simulator. Published with walls (voxel collision data), it is solid at once; without them you can build walls in the browser for scans up to 4 million Gaussians." },
+      { "q": "Can I help make a simulator drone fly like my real one, or ask for a new drone?", "a": "Yes. The drones are built from published numbers and estimates: BetaFPV-class whoops, an iFlight Nazgul Evoque F5 class 5-inch freestyle quad, a Mach R5 Sport class 5-inch race quad and a Taurus X8 class cinelifter carrying a RED Komodo. If you fly one of them for real and it feels different, press Help tune it in the drone picker or in Settings and send your Betaflight diff all, a link to a blackbox log and a few words; Andrii fits the drone to it. The same form asks for a drone that is not in the list." }
+    ]
+  },
+  "opensource": {
+    "eyebrow": "Open source",
+    "h2": "MIT-licensed and built in the open",
+    "lead": "Code, measurements and every design decision live on GitHub. Pull requests, test reports from real radios and new scans are welcome.",
+    "repo": "View on GitHub",
+    "issues": "Good first issues",
+    "thanksTitle": "Built on the work of others",
+    "thanks": [
+      { "name": "PlayCanvas", "license": "MIT", "d": "The engine that renders the scans, and the SuperSplat viewer, whose collision code is vendored here.", "href": "https://github.com/playcanvas/engine" },
+      { "name": "Rapier", "license": "Apache-2.0", "d": "Deterministic physics for the crash: the tumbling craft and its debris.", "href": "https://rapier.rs/" },
+      { "name": "Betaflight", "license": "GPL-3.0", "d": "Rate and PID formulas were read from Betaflight 4.5.1 and re-implemented. No GPL code was copied.", "href": "https://github.com/betaflight/betaflight" },
+      { "name": "SplatFPV", "license": "MIT", "d": "An earlier browser experiment that showed FPV through splats is possible. No code was taken.", "href": "https://github.com/Rouf0x/splatfpv" }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "h2": "Let's build it together",
+    "role": "FPV pilot and 3D Gaussian Splatting specialist, author and maintainer of ShramkoGSFPV.",
+    "open": "Always open to interesting people — and ready to help teams build incredible projects.",
+    "partner": "I'm looking for FPV pilots, scanning studios, drone vendors, investors and developers — for partnership, licensing, integration or funding. Tell me who you are in one click.",
+    "calendar": "Book a call",
+    "formTitle": "Collaboration request",
+    "form": {
+      "role": {
+        "label": "I am a…",
+        "pilot": "Pilot",
+        "vendor": "Vendor",
+        "studio": "Studio",
+        "investor": "Investor",
+        "developer": "Developer",
+        "takedown": "Scene report"
+      },
+      "reportNotice": "You are reporting scene {id}. Tell us what is wrong with it — for example, it shows a private place or people without permission.",
+      "message": {
+        "label": "Anything to add?",
+        "optional": "(optional)",
+        "placeholder": "For example: we scan venues and want them flyable"
+      },
+      "email": { "label": "Your email", "placeholder": "you@example.com" },
+      "consent": {
+        "text": "I agree that Andrii Shramko contacts me about this request; see",
+        "link": "privacy"
+      },
+      "submit": "Send request",
+      "sending": "Sending…",
+      "ready": "Ready to send.",
+      "missing": {
+        "prefix": "To send, add",
+        "role": "who you are",
+        "email": "a valid email",
+        "consent": "your consent"
+      },
+      "done": {
+        "title": "Thank you — your request is in.",
+        "text": "Andrii will get back to you by email."
+      },
+      "error": "Sending didn't work this time. Your answers are still here — please try again in a moment, or write to zmei116@gmail.com."
+    }
+  },
+  "shots": {
+    "band": "{n} screens of the live simulator",
+    "tour": {
+      "eyebrow": "Inside the simulator",
+      "h2": "See what is already built",
+      "lead": "Every picture on this page is a real screenshot of the live simulator: {n} of them, taken on {date} by a script in the repository, so they can be taken again after every release.",
+      "rows": [
+        "Plug in an EdgeTX radio and a drawn radio walks you through it: stick by stick, then the switch you arm with, then a check of every channel before you fly. Each step waits until you really move the stick.",
+        "Angle self-levelling by default for everyone; the chip on screen, M or a switch on your radio picks Horizon or Acro. No radio at hand? The keyboard shows every key it uses, touch sticks appear on a touch screen, and a gamepad connects through the browser (not tested on real hardware yet).",
+        "BetaFPV-class whoops, a 5-inch freestyle and a 5-inch race quad and an X8 cinelifter with a cinema camera, and every number on their cards says where it comes from. Paste a Betaflight CLI diff to fly with your own rates and PID.",
+        "Hit a wall and the quad crashes at the speed it hit, the wreck tumbling with debris; two seconds later it is back in the air, 5 s back along your path and still armed. Crashes off, the delay and where you come back sit in Settings.",
+        "An OSD like in your goggles, field of view and camera uptilt. F9 records 60 fps video of Andrii's scans with their credit in the picture, auto-record catches every flight into your folder, and a flight log becomes a 60 fps video up to 4K.",
+        "Pick one of 1,300+ walkable scans in the SuperSplat tab with its own filters, one of Andrii's, or paste a link, and watch it load with real numbers. N, Shift+N and Shift+F change the scene in the page with the radio still connected; [ and ] scale the scene from ×0.25 to ×100.",
+        "Show the walls you crash into as a voxel grid over the scan, or fly the grid alone. A noisy scan? Drop its floating specks, the phantom walls, with a live preview, or switch the walls off for every scene.",
+        "Every setting on one screen, kept between visits, with export, import and reset. Disarm and a goggles-style card shows the flight; pause and the summary panel has its stats, every menu item and every key."
+      ],
+      "live": "Live now: {n}",
+      "all": "Every feature and its status"
+    },
+    "gallery": {
+      "eyebrow": "Every screen",
+      "h2": "All the menus, one by one",
+      "lead": "Every screen of the pause menu, the calibration wizard, the voxel grid, crashes, cinema mode and the phone layout. Each menu is shown as itself; open any picture to see the whole screen.",
+      "label": "Screenshots of the simulator",
+      "prev": "Previous screenshot",
+      "next": "Next screenshot",
+      "open": "Open larger: {title}",
+      "close": "Close",
+      "count": "{i} of {n}",
+      "phone": "Phone"
+    },
+    "items": {
+      "flight-tunis": { "t": "Tunis old town", "d": "The flight view on Andrii's Tunis scan: arm state and flight mode, battery voltage and flight time, throttle, speed, altitude and the keys." },
+      "flight-villa": { "t": "Modlinek Villa", "d": "A 2.2-inch cinewhoop in a real attic room; the scan's credit and its walls line sit at the bottom left." },
+      "flight-garden": { "t": "Winter Garden", "d": "Glass roof, plants and furniture, with the walls SuperSplat publishes for this scan: 3.2 cm voxels you really crash into." },
+      "picker": { "t": "Choose a scan", "d": "Andrii's scans, recent and favourite ones, filters for walls, type and flown, or a pasted SuperSplat link." },
+      "loading": { "t": "Loading", "d": "What is downloading, megabytes done and in total, the speed, and the scan and its walls counted apart." },
+      "controls": { "t": "Controls", "d": "A radio over USB (EdgeTX), a gamepad, touch sticks or the keyboard, each with a one-line hint." },
+      "wizard-stir": { "t": "Calibration: stir the sticks", "d": "The drawn radio shows what to do, and the channel bars follow the reports (here a simulated EdgeTX radio)." },
+      "wizard-throttle": { "t": "Throttle found", "d": "Each stick is found by moving it: the wizard names the channel, offers Reverse and moves on when the stick is back." },
+      "wizard-arm": { "t": "Arm switch", "d": "Flip the switch you arm with ON and back OFF, pick its channel, or skip the step and arm with Space." },
+      "wizard-check": { "t": "Check before flying", "d": "Every channel with a live bar and buttons to reverse or redo it, the arm state, and the profile to download or load." },
+      "arm-card": { "t": "Ready to arm", "d": "Disarmed with a radio, a card lists what arming still needs: sticks let go, throttle down, the arm switch." },
+      "keys": { "t": "Keyboard", "d": "Every key on screen: click to fly, the mouse looks and turns, W A S D move, Space up, Shift down, F full screen, Esc pause." },
+      "walls": { "t": "Walls on or off", "d": "The walls line on the credit opens the walls menu: the walls (collisions) switch, the voxel grid and the stored walls. Here the walls are off (C): the drone flies through everything, no crashes." },
+      "voxels": { "t": "Voxel grid over the scan", "d": "The walls you crash into, drawn over Andrii's Tunis scan in height colours: V switches between off, over the scan and voxels only; the chip names the style and the voxel size." },
+      "voxels-wire": { "t": "Wireframe grid", "d": "The Winter Garden's 3.2 cm walls as a wireframe over the scan: see where a wall really is before you fly the line." },
+      "voxels-only": { "t": "Voxels only", "d": "The scan hidden and only its 5 cm walls left, as solid cubes (Modlinek Villa): fly the grid alone and see every surface you can hit." },
+      "voxels-floaters": { "t": "Floaters in red", "d": "Pieces of the grid that touch nothing else and are smaller than 0.5 m³ turn red, so a phantom wall in the plants stands out." },
+      "pause": { "t": "Summary panel", "d": "Pause shows this flight's stats beside the session and all-time ones, the scene size, saving as video, every menu item and every key." },
+      "settings": { "t": "Settings", "d": "Every setting on one screen, by group and with search; here Crashes & respawn: crashes, threshold, automatic respawn, delay, where and how far back, the invisible platform." },
+      "drones": { "t": "Drones", "d": "Drone presets with a rate curve each; every number says where it comes from: manufacturer, measured or estimate." },
+      "betaflight": { "t": "Betaflight import", "d": "Paste a CLI diff and its rates and PID fly the quad; every setting the simulator does not use is listed (here a test diff)." },
+      "measure": { "t": "Measurements", "d": "Renderer, display refresh, frame times, physics rate, load time, the walls in use and a tunnelling self-test, copyable as JSON." },
+      "cinema": { "t": "Cinema mode", "d": "Full detail, automatic quality off, no HUD; Record saves an MP4 with the scan's credit in the picture." },
+      "crash": { "t": "Crash", "d": "With automatic respawn off, or after Enter: the impact speed, the wreck with debris, then rewind 5 s, back to the start, a 10-second replay, the flight log or another scene." },
+      "replays": { "t": "Replays", "d": "A saved flight plays again from its stick inputs alone; its trajectory exports as CSV or JSON." },
+      "m-flight": { "t": "Phone-sized screen", "d": "The same flight view in portrait, 390 pixels wide." },
+      "m-touch": { "t": "Touch sticks", "d": "Two pads and an ARM button; on touch the quad flies self-levelling (ANGLE)." },
+      "m-pause": { "t": "Summary on a phone", "d": "Scene size, video, the main stats and the menu in one scrolling panel." },
+      "m-crash": { "t": "Crash on a phone", "d": "Impact speed, debris and the crash panel on a small screen." },
+      "m-picker": { "t": "Scans on a phone", "d": "Paste a link or pick a scan on a small screen." },
+      "stats-card": { "t": "Flight stats", "d": "Disarm after a flight and a card like the goggles OSD shows air time, top speed and altitude, distance, battery, current, mAh used, G-force and average throttle." },
+      "mode-chip": { "t": "Flight mode", "d": "Angle by default; the chip, M or a switch on your radio picks Acro, Angle or Horizon." },
+      "scene-size": { "t": "Scene size", "d": "[ and ] scale the scan around the drone from 0.25× to 100×: fix a scan not in true metres, or shrink yourself and fly a room like a city. Kept for each scan; the walls' block size follows." },
+      "crash-toast": { "t": "Automatic respawn", "d": "The toast counts down; 2 s after the crash the drone is back 5 s along its path, still armed. Enter stays, R goes to the start, N and F load another scene." },
+      "superspl": { "t": "SuperSplat tab", "d": "superspl.at's catalogue in the picker with its sorting, time, walls and download filters, search, Random top-rated and a star for favourites." },
+      "rec-bar": { "t": "Recording", "d": "F9 records 60 fps video of Andrii's scans; Auto records every flight into the folder you choose, and the bar says what was saved where." },
+      "video-export": { "t": "Video from the flight log", "d": "The flight rendered again from its log as 60 fps video at 1080p, 1440p or 4K, frame by frame; Cancel leaves no file." },
+      "voxels-dropped": { "t": "Floating pieces dropped", "d": "Modlinek Villa with the pieces of its walls under 64 blocks removed: 44 phantom walls gone, for this scan only; the walls menu says what was dropped." },
+      "m-settings": { "t": "Settings on a phone", "d": "The groups fold on a small screen; the last one keeps your settings in the browser and exports, imports or resets them." }
+    }
+  },
+  "sticky": {
+    "cta": "Fly now",
+    "note": "Free, in your browser",
+    "soundNote": "Headphones on, free, in your browser"
+  },
+  "consent": {
+    "title": "Analytics cookies",
+    "text": "May we use Google Analytics to see which parts of this site and the simulator help? Nothing from Google loads unless you accept.",
+    "more": "Privacy",
+    "accept": "Accept",
+    "decline": "Decline"
+  },
+  "footer": {
+    "tagline": "Open-source browser FPV simulator for Gaussian Splatting scans.",
+    "linksLabel": "Site links",
+    "home": "Home",
+    "privacy": "Privacy",
+    "cookies": "Cookie settings",
+    "licenses": "Licenses",
+    "supporters": "Supporters",
+    "sound": "Fly by Sound",
+    "goggles": "DJI Goggles 3",
+    "license": "MIT license",
+    "disclaimer": "Not affiliated with or endorsed by PlayCanvas, BetaFPV, iFlight, RED Digital Cinema, the Betaflight project, LuGus Studios (Liftoff), DJI or RadioMaster. Trademarks belong to their owners."
+  },
+  "privacy": {
+    "title": "Privacy — ShramkoGSFPV",
+    "description": "What ShramkoGSFPV collects, why, for how long, and your rights under the GDPR.",
+    "eyebrow": "Privacy",
+    "h1": "Privacy notice",
+    "updated": "Last updated: 7 November 2026",
+    "review": "Legal review not yet done.",
+    "sections": [
+      { "h": "Who is responsible", "p": ["The controller of your data is Andrii Shramko. You can reach him at zmei116@gmail.com or through the contact form on this site."] },
+      { "h": "Cookieless visit counter", "p": ["The site and the simulator send a few whitelisted events to their own server at /api/e: page views (only the language of the page), switching language, clicks on the main buttons and contact links, opening and switching a scene, the kind of input connected (radio, gamepad, keyboard or touch), arming, crashes and the walls switch. No cookies are set, no device identifier is created and the events do not contain your IP address.", "Purpose: understanding which parts of the site and the simulator are useful (legitimate interest, Art. 6(1)(f) GDPR). Events are kept for 12 months."] },
+      { "h": "Google Analytics — only with your consent", "p": ["The site and the simulator use Google Analytics 4, a service of Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Ireland), only if you press Accept in the banner. Until then nothing from Google is loaded. Consent mode starts with every storage type denied, and Accept grants analytics storage only; advertising features and Google signals are off.", "After you accept, Google Analytics sets the cookies _ga and _ga_E7X0ES0QBE on this site and records the pages you view and what you do on them: the events of the counter above, the sections of the page you scroll to, the forms you start and send (never their content or your e-mail address) and errors of the page's scripts, together with your browser, device type and an approximate location that Google derives from your IP address (Google Analytics 4 does not store the IP address). The cookies expire after 14 months at most, and Google keeps this data for 14 months; it may be processed outside the EU under the EU standard contractual clauses.", "Legal basis: your consent (Art. 6(1)(a) GDPR). Your choice is kept in your browser's storage. You can withdraw it at any time: Cookie settings at the bottom of every page (in the simulator: Cookie settings in the pause menu), then Decline. The cookies are then deleted and nothing more is sent to Google."] },
+      { "h": "Stored only in your browser", "p": ["Radio calibration, flight history and favourites stay in your browser's storage. They are strictly necessary for the simulator to work, never leave your device and need no consent."] },
+      { "h": "Collaboration form", "p": ["If you send the form, your email, the role you chose and your message are stored on the server and forwarded to the owner's Telegram notification bot.", "They are kept without a fixed time limit, so that the owner can get back to you later, even years from now, until you ask for them to be deleted or withdraw your consent: write to zmei116@gmail.com or use the contact form. Legal basis: your consent (Art. 6(1)(a) GDPR)."] },
+      { "h": "Bug reports and ideas", "p": ["If you send a bug report or an idea from the simulator or this site, your message, the page and scene you were on, the release, your language and, if you leave one, your contact (an e-mail address or another handle) are stored on the server. Technical details (browser, graphics card, screen, frame times, recent errors, settings, the flight log and a small picture of the view) are added only if you tick the box for them.", "A Drone physics report, sent with Help tune it in the simulator, also carries the drone it is about, the Betaflight text and the blackbox log link you paste and, unless you untick its box, the simulator settings you changed for that drone, the flight mode and the input you fly with (radio, gamepad, keyboard or touch). They are stored and forwarded like a bug's technical details.", "Everything you send, including your message, your contact and, if you added them, the technical details and the picture, is forwarded to the owner's Telegram chat (so it passes through Telegram's servers), where he reads and sorts the reports. Your e-mail address is used only to answer you: the owner's replies, and a thank-you once your idea is in the simulator, come from his Gmail address (zmei116@gmail.com) through Google's mail servers. So that a reply reaches you in the language you wrote in, your message (to recognise its language) and the owner's reply (to translate it) are sent to Google's Gemini API. Nothing is sent automatically, and if you reply, your answer goes to his Gmail inbox. If you tell him an idea in person and give him your address, it is kept and used the same way.", "Reports are kept while the idea or the problem is being worked on and afterwards as a record of how the simulator was improved; your contact is kept with them, without a fixed time limit, so that the owner can write to you again later. The public roadmap shows only titles written by us, never your words or your contact. You can ask at any time (zmei116@gmail.com) for your report, or only your e-mail address, to be deleted. Legal basis: your consent (Art. 6(1)(a) GDPR), given by sending the report and ticking the box for technical details."] },
+      { "h": "Scene images and scene data", "p": ["Scene preview images on this page, and the scenes themselves in the simulator, are loaded by your browser directly from PlayCanvas servers (SuperSplat). As with any website, those servers see your IP address."] },
+      { "id": "fly-by-sound", "h": "Fly by Sound recordings", "p": ["Fly by Sound lets blind and low-vision pilots learn to fly by ear. Recording is off until the pilot, or the helper beside them, agrees to it. If you agree, the simulator records on your own device: the flight (path, speed and sticks), the sounds and spoken lines played, the lesson's events (gates, touches, resets, steps), your answers to a short survey and, if your browser allows the microphone, your voice. It also notes your language, audio settings, the type and name of the input device, the name of the graphics adapter and the simulator version, a random pilot ID and, only if you type one, a nickname (never required: please do not use your real name). After you stop, the app offers a short survey by voice. The microphone stays on while the survey is asked, so that spoken answers are in the recording, and it goes off when the survey ends or is declined.", "The recording stays on your device, in the browser's private storage, until you save it to a file or send it. Sending needs a separate confirmation: a second key press after the app has asked, the Send button with the pilot's agreement ticked, or, if you chose voice commands, saying yes. Nothing is sent before that.", "Purpose: to test and improve the sound language, the lessons and the simulator with blind and low-vision pilots, and to answer them. Legal basis: your consent (Art. 6(1)(a) GDPR), given separately for recording, for sending and, if you use them, for voice commands. A voice recording is personal data, and consent is the basis for it too. You can withdraw consent at any time; that does not affect what was done before.", "A recording you send is stored on this site's server and forwarded to the owner by Telegram (so it passes through Telegram's servers) and by e-mail (through Gmail). Only the owner can open it on the server: the admin page is behind his password.", "How long: the server keeps a recording while the project runs and at most five years, and deletes it earlier if the pilot or a parent asks. The owner deletes his copies in Telegram and in his mailbox on the same request. A recording that was never sent exists only on your device, and you can delete it there at any time from the recordings panel.", "Pilots under 18: a recording can be sent only if a parent or guardian has signed the consent form and the helper has confirmed this before recording. The confirmation is written into the recording, and the server refuses a minor's recording without it. Without the confirmation the recording stays on the device. A template of the consent form is in the open-source repository of Fly by Sound (it is not legal advice).", "Voice commands (saying \"send it to the author\") are off until someone ticks the box in the recordings panel. They use your browser's own speech recognition, which sends the audio to the browser's maker (in Chrome, to Google) under its own privacy terms: we do not receive or control that audio. The keys always work, and nothing is listened to while a recording runs. For a pilot under 18 the box can be ticked only after the guardian's consent is confirmed.", "Deletion: to have a sent recording deleted, write to zmei116@gmail.com or use the contact form and give the reference shown beside the recording in the recordings panel (it starts with S-) or, if you no longer have it, the date and the lesson. Your other rights are listed under \"Your rights\" below."] },
+      { "id": "rooms", "h": "Flying together in rooms", "p": ["When you fly with others in a room, the pilots of that room see the name you chose and the live position of your drone while you are there. No account or email is needed. Positions are not stored: the server keeps only the last one in memory and forgets it when you leave; a temporary room closes 10 minutes after the last pilot leaves. Your network address is held in memory only to limit how often rooms are created and joined."] },
+      { "h": "Your rights", "p": ["You can ask for access to your data, its correction or erasure, restriction of processing, data portability, and you can object to processing or withdraw consent — through the contact form or by email.", "You also have the right to lodge a complaint with the Polish supervisory authority, the President of the Personal Data Protection Office (UODO)."] }
+    ],
+    "resetConsent": "Change my analytics choice",
+    "resetDone": "Choose in the banner",
+    "contactTitle": "Contact the controller",
+    "formLink": "Contact form",
+    "uodoLink": "UODO — Polish data protection authority"
+  },
+  "licenses": {
+    "title": "Licenses — ShramkoGSFPV",
+    "description": "ShramkoGSFPV is MIT-licensed. Third-party software, formulas and scene content it builds on, with their licenses.",
+    "eyebrow": "Licenses",
+    "h1": "Licenses and credits",
+    "lead": "ShramkoGSFPV is released under the MIT License, © 2026 Andrii Shramko. It builds on these projects:",
+    "items": [
+      { "name": "ShramkoGSFPV", "license": "MIT", "d": "The simulator, this site and the measurement tools. Keep the copyright notice and credit Andrii Shramko when you reuse it.", "href": "https://github.com/AndriiShramko/ShramkoGSFPV/blob/main/LICENSE" },
+      { "name": "PlayCanvas Engine", "license": "MIT", "d": "Rendering on WebGPU, including the GPU sorting of Gaussian splats.", "href": "https://github.com/playcanvas/engine" },
+      { "name": "SuperSplat viewer", "license": "MIT, vendored", "d": "Two parts are copied from the viewer, MIT, © 2011-2026 PlayCanvas Ltd.: the voxel collision code, unchanged from release v1.35.0 with its original license header, and the renderer behind the Stochastic drawing (release v1.38.0: 14 files, two of them with six one-line type edits marked in the source). The license text and the list of changes are in the NOTICE file of the repository.", "href": "https://github.com/playcanvas/supersplat-viewer" },
+      { "name": "Rapier", "license": "Apache-2.0", "d": "Deterministic physics for the crash aftermath: the craft and its debris.", "href": "https://github.com/dimforge/rapier" },
+      { "name": "fdlibm / musl", "license": "Notice / MIT", "d": "Math routines ported so that a flight gives bit-identical results in every browser. fdlibm © 1993 Sun Microsystems (notice preserved); musl © Rich Felker et al.", "href": "https://musl.libc.org/" },
+      { "name": "Betaflight", "license": "GPL-3.0 — formulas only", "d": "Rate curve formulas and PID scaling constants were read from Betaflight 4.5.1 and re-implemented. No Betaflight code is included.", "href": "https://github.com/betaflight/betaflight" }
+    ],
+    "scenesTitle": "Scene content",
+    "scenes": "Scenes belong to their authors and are loaded from their publishers at runtime; they are not part of this project. Andrii Shramko's showcase scans are licensed CC BY 4.0. Other scenes keep the license their authors chose on SuperSplat.",
+    "trademarksTitle": "Trademarks",
+    "supportersTitle": "Supporters",
+    "supporters": "Names, photos and reviews of the people on the supporters pages belong to them. They are not covered by the MIT license and are removed on request."
+  },
+  "feedback": {
+    "button": "Feedback",
+    "buttonLabel": "Report a bug, suggest an idea or propose cooperation",
+    "title": "Feedback",
+    "lead": "Found a bug, have an idea, or want to work together? Andrii reads every message.",
+    "kind": {
+      "label": "What is it about?",
+      "bug": "Bug",
+      "idea": "Idea",
+      "coop": "Cooperation"
+    },
+    "bug": {
+      "message": "What went wrong?",
+      "placeholder": "What you did, what you expected, what happened instead"
+    },
+    "idea": {
+      "message": "Your idea or wish",
+      "placeholder": "What would make the simulator better for you?"
+    },
+    "contact": {
+      "label": "Your e-mail (optional)",
+      "placeholder": "Your e-mail address",
+      "hint": "Leave your e-mail if you want an answer: it is used only to reply to you."
+    },
+    "diag": {
+      "consent": "Attach technical details to help fix it",
+      "what": "Only with this box ticked, the report also carries:",
+      "items": [
+        "the site's release",
+        "your browser, screen size and languages",
+        "the address of this page",
+        "the page's recent error messages"
+      ],
+      "none": "Nothing else: no cookies, no files, no personal data."
+    },
+    "coop": {
+      "text": "Cooperation goes through the contact form: who you are, a few words and your email.",
+      "go": "Open the contact form"
+    },
+    "send": "Send",
+    "sending": "Sending…",
+    "missing": "Write a few words first.",
+    "done": {
+      "title": "Thank you — it's in.",
+      "id": "Your report number: {id}. Mention it if you write again."
+    },
+    "close": "Close",
+    "error": "Sending didn't work this time. Your text is still here — please try again in a moment."
+  },
+  "share": {
+    "label": "Share ShramkoGSFPV",
+    "hero": "Know a pilot who should try this? Share it:",
+    "footer": "Share with a pilot",
+    "text": "Fly an FPV drone through real 3D scans, right in the browser: Betaflight-style rates and PID, walls you crash into, your own radio over USB. Free and open source.",
+    "native": "Share…",
+    "copy": "Copy link",
+    "copied": "Link copied"
+  },
+  "supporters": {
+    "title": "Supporters — ShramkoGSFPV",
+    "description": "Pilots and creators who tried ShramkoGSFPV, the free open-source FPV simulator in the browser, and helped it with a review, a post or an idea.",
+    "eyebrow": "Supporters",
+    "h1": "People who helped ShramkoGSFPV",
+    "lead": "ShramkoGSFPV is free and open source, and nobody is paid to talk about it. The people on this wall tried it and gave it their time, knowledge or audience: a review, a post, an idea. Thank you.",
+    "emptyTitle": "The first cards are on their way",
+    "emptyBody": "This wall is new. A card appears here when a pilot or a creator publishes a review of the simulator or sends an idea that makes it into the simulator.",
+    "joinTitle": "How to get on this wall",
+    "join": [
+      "Fly ShramkoGSFPV in your browser: no install, no account.",
+      "Say what you think wherever your audience is: a video, a post, a story, a message in a group, in any language.",
+      "Send the link to Andrii. Your card and your own page appear here."
+    ],
+    "giveTitle": "What you get in return",
+    "give": [
+      "Your own page on this site and your card on this wall, with links to your channels.",
+      "Your name in the README of the project on GitHub.",
+      "Andrii shares your review in the Facebook groups he belongs to, on his profile and on LinkedIn.",
+      "Your quad as a preset in the simulator, set up from your Betaflight diff all.",
+      "Your favourite spot as a flyable scene, from a 3DGS scan of it."
+    ],
+    "fly": "Fly now",
+    "wallTitle": "People and outlets who helped",
+    "press": {
+      "title": "Written about ShramkoGSFPV",
+      "lead": "Articles, videos and live streams about the simulator, in several languages. Nobody was paid for them: their authors tried it and told their readers. Each outlet has a thank-you page on this site.",
+      "post": "Article",
+      "video": "Video",
+      "thanks": "Our thanks to {name}"
+    },
+    "card": {
+      "review": "Review on {platform}",
+      "pending": "Review coming"
+    },
+    "author": {
+      "role": "Author of ShramkoGSFPV",
+      "note": "The project is free and open source. I cannot pay for reviews, so I offer what I have: a page of your own, your card on the wall, my audience and my time. Write to me about anything.",
+      "call": "Book a call"
+    },
+    "person": {
+      "metaDraft": "Made for {name} — ShramkoGSFPV",
+      "metaJoined": "{name} — supporter of ShramkoGSFPV",
+      "metaDescription": "{name}, {role}. A page on ShramkoGSFPV, the free open-source FPV simulator in the browser.",
+      "draftTitle": "A draft made for {name}",
+      "draftBody": "This page is not public yet: nothing on the site links to it and search engines are asked not to index it. It goes live only with your OK. Want something changed — the text, the photo, the links? Tell me and I will change it:",
+      "photoNote": "The photo is from your public profile; send another one if you prefer.",
+      "photoInitials": "I found no photo of you, so for now these are your initials; send one if you like.",
+      "aboutTitle": "Who {name} is",
+      "worksTitle": "What {name} makes",
+      "reviewTitle": "{name} about ShramkoGSFPV",
+      "reviewEmptyTitle": "Your review goes here",
+      "reviewEmptyBody": "A video, a post, a story: whatever you publish about ShramkoGSFPV, wherever you publish it. Send me the link and it appears here with a link back to you.",
+      "watch": "Watch on {platform}",
+      "read": "Read on {platform}",
+      "whyTitle": "Why I am writing to you",
+      "offerTitle": "What I can do for you",
+      "cardTitle": "Your card on the supporters wall",
+      "cardBody": "This is how your card looks on the wall of people who helped the project.",
+      "wall": "See the wall",
+      "flyTitle": "Try it",
+      "flyBody": "Free, in the browser on a computer (Chrome or Edge), no install, no account. Fly with your radio over USB, a gamepad or the keyboard.",
+      "fly": "Open the simulator",
+      "flyScene": "Open the scene I picked for you"
+    }
+  },
+  "soundBand": {
+    "eyebrow": "Fly by Sound",
+    "h2": "You can fly an FPV drone by ear",
+    "text": "Sighted FPV pilots have already flown it with their eyes closed, by sound alone. Now we are looking for blind pilots. Two goals: blind pilots at international competitions, and a phone app that builds a sound map.",
+    "link": "Who it is for and how to join"
+  },
+  "pressBand": {
+    "eyebrow": "In the press",
+    "h2": "Written about ShramkoGSFPV",
+    "text": "Drone, aviation and 3D scanning sites wrote about the simulator and showed it on video, in several languages. Nobody was paid for it.",
+    "link": "All publications and the people behind them"
+  },
+  "sound": {
+    "title": "Fly by Sound: learn to fly a drone by ear | ShramkoGSFPV",
+    "description": "Fly by Sound teaches blind and low-vision people to fly a simulated FPV drone by ear, with spatial sound and spoken lessons. Keyboard, gamepad or radio. Free and open source; we are looking for testers.",
+    "eyebrow": "Fly by Sound",
+    "h1": "Fly an FPV drone by ear",
+    "lead": "A free mode of the ShramkoGSFPV simulator where you fly by ear. It is made for blind and low-vision people, and any pilot can try it. No sight is needed: headphones, a keyboard, a gamepad or a radio, and the app speaks for itself.",
+    "status": "This is an experiment at its first stage. Sighted FPV pilots have already flown it with their eyes closed, by sound alone. The goal we are working towards: a person without sight learns to fly an FPV drone by sound, fast and with confidence, and races. Pilots who are blind from birth will show what to improve, so we need testers and your feedback.",
+    "toc": {
+      "label": "On this page"
+    },
+    "newTab": "(opens in a new tab)",
+    "hero": {
+      "lead": "In headphones you hear where a wall is, where the way is open and where the next ring is. Free, in the browser, and the app speaks for itself."
+    },
+    "hear": {
+      "title": "What do I hear?"
+    },
+    "fig": {
+      "intro": "The pictures below only repeat the text next to them, so without them you miss nothing. The numbers are those of the default sound set.",
+      "height": {
+        "title": "Height: a higher drone, a higher tone",
+        "text": [
+          "A soft tone glides up as you climb and down as you sink: one step of the musical scale for every half metre.",
+          "About every 1.25 seconds a short note marks the height to fly at. When your tone and that note sound the same, you are there.",
+          "If you are too high or too low for the lesson, the tone buzzes."
+        ]
+      },
+      "wall": {
+        "title": "Walls: the nearer the hit, the faster the knocks",
+        "text": [
+          "A wall knocks from its own side, left or right. The knocks follow the seconds left before you would hit it, not the metres.",
+          "A wall begins to knock when less than 2.5 seconds are left: about one knock every 0.54 seconds. Just before the hit, one every 0.11 seconds. Closer than 2 metres, nearness alone quickens them too, and within 0.8 metres a wall is heard even when you are not flying toward it.",
+          "With less than 1.5 seconds left, the other sounds turn down so that the wall stands out."
+        ]
+      },
+      "hum": {
+        "title": "The way: a hum from the next ring or gate",
+        "text": [
+          "A low hum comes from the middle of the next ring or gate, or from the way ahead in a corridor or a tunnel. Turn toward it and fly to it.",
+          "When your nose points at it, within 8 degrees, the hum sounds an octave higher. If you are not lined up with the gate, the hum turns rough.",
+          "It repeats faster as you get closer: 1.2 times a second from 40 metres, 8 times a second from 2 metres."
+        ]
+      },
+      "gates": {
+        "title": "Rings and gates: a note for each one",
+        "text": [
+          "Each ring or gate you pass gives a bright note, and the notes climb like a little song. At the end of a stage of a long track, the voice says which stage you passed.",
+          "Fly through a ring from behind and three notes fall: it does not count, and the voice asks you to go back and fly it from the front.",
+          "Fly back along the track nose-first for more than a second and you hear two falling pairs of notes and “You are flying back. Turn around.” Backing up or sliding aside is never called the wrong way."
+        ]
+      },
+      "keys": {
+        "text": [
+          "The nine keys of the sound mode on an ordinary keyboard. What each one does is in the list below.",
+          "Press K in the simulator and it says them aloud, so there is nothing to learn by heart."
+        ]
+      },
+      "moreTitle": "What else there is"
+    },
+    "media": {
+      "garden": "In the background: a flight in the simulator through Winter Garden, a 3DGS scan by Andrii Shramko and the place of one of the sound lessons.",
+      "pond": "In the background: a real FPV flight by Andrii Shramko, flown by sight in goggles, not by sound: low over a pond in a park in Bydgoszcz.",
+      "acro": "In the background: a real FPV flight by Andrii Shramko in Bydgoszcz, flown by sight in goggles, not by sound: up along a spruce, a roll, a dive between the trees.",
+      "villa": "In the background: a flight in the simulator, flown by sight, through Modlinek Villa, a 3DGS scan by Andrii Shramko: round the tulips, then low under the table."
+    },
+    "start": {
+      "title": "How do I start?",
+      "text": "Put on headphones and press the button. The app speaks to you and begins with a short headphone check, then the first lessons: hovering, walls, a corridor and rings.",
+      "button": "Start Fly by Sound",
+      "note": "This opens the simulator in sound mode. A computer with a recent Chrome or Edge works best.",
+      "tryTitle": "Try it now",
+      "steps": ["Put on wired headphones and open this page on a computer in Chrome or Edge.", "Press “Start Fly by Sound”. The app starts speaking.", "Do the short headphone check.", "Start the first lesson, hovering. The K key reads all the keys aloud.", "Flying with a radio or a gamepad: connect it before you start. A sighted helper sets up a radio once."]
+    },
+    "how": {
+      "title": "How can one fly by sound at all?",
+      "text": "The simulator turns what the drone's camera sees into sound. In your headphones you hear where a wall is, where the way is open and where the next ring is.",
+      "items": ["You hear a wall early. The sound depends on how many seconds are left before you would hit it, not on metres.", "Height is a tone that glides. The height you need has its own note: when the tones match, you are there.", "A short chime marks an open way. If you fly the wrong way, the app tells you.", "What matters sounds from its own side, left or right. That is why you need headphones.", "The motor is silent at first, so you hear only the cues. You can switch its sound on and set its volume in the settings.", "A voice leads the lessons: 33 lessons and a short fast path, from hovering to walls, corridors, six tunnels, rings at three heights and speed up to 4.5 metres per second. There are small rooms for a micro drone and a lesson in a real place captured as 3DGS (a Gaussian splat): Winter Garden.", "The menus and settings speak too: Escape opens a spoken lesson menu.", "For low vision, the lesson rooms are drawn in strong contrast and there is a large horizon display. For deaf pilots, a panel shows the sound cues."]
+    },
+    "need": {
+      "title": "What do I need?",
+      "items": ["Headphones. Wired ones are best: Bluetooth adds 180 to 250 milliseconds of delay. Switch off Windows Sonic or Dolby Atmos.", "A keyboard, a gamepad or an RC radio. A sighted helper sets up a radio once.", "A comfortable volume. If a sound hurts, take off the headphones and turn the volume down.", "A helper for the first time, for the radio and, if you want to record, for the consent."]
+    },
+    "keys": {
+      "title": "The main keys",
+      "intro": "The app also tells you these keys aloud.",
+      "items": ["start or stop a recording", "send the last recording to the author", "hear where you are", "hear the last spoken line again", "open the sound glossary", "go back to the last checkpoint; hold it to start the lesson again", "go to the next step", "copy a link that opens this lesson, with the sound settings you changed, to share it", "hear these keys"],
+      "reader": "If a key does nothing, your screen reader may be in browse mode: press NVDA+Space in NVDA, or Insert+Z in JAWS, so the keys reach the simulator."
+    },
+    "now": {
+      "title": "What works today and what does not yet",
+      "tested": "What has been tested: sighted FPV pilots, the author and his friends, have flown with their eyes closed and passed corridors and obstacles by sound alone. It works. What has not happened yet: pilots who are blind from birth have not tried it. Their feedback is what we need to find the problems and make orientation by sound better. We listen to every report and turn it into fixes.",
+      "worksTitle": "Works today",
+      "works": ["33 lessons with a voice and a short fast path, and the sound cues.", "Sound in any scan: the Backslash key turns Fly by Sound on in the middle of a flight, and Shift+G builds a course of gates there. The hum leads you from gate to gate, and the voice says the time of each lap.", "Flying with others: outside a sound lesson, the 9 key opens “Fly with others” and joins the open room on your scan. Who joins and who leaves is said aloud.", "A keyboard, a gamepad or a radio.", "Recording your flight together with your voice, sending it to the author, a short survey.", "A link to a lesson with your sound settings (the L key).", "English, Spanish, Polish and Russian."],
+      "notYetTitle": "Not yet",
+      "notYet": ["The mode has not been tried with NVDA or JAWS in practice.", "Phones and tablets are not tested; for now you need a computer.", "Native speakers have not yet listened to the Spanish, Polish and Russian voice lines."],
+      "goal": "Where this leads. There are two goals. First: blind people taking part in international competitions as FPV pilots. Second: a phone app. The camera sees the surroundings, the app analyses them and builds a sound map, and a blind person walks with headphones on, orienting by sound. Both are tested here in the simulator first: it is simpler, and many blind people can take part in analysing and improving how an image is turned into sound."
+    },
+    "test": {
+      "title": "Join the testing",
+      "text": "Are you blind or low-vision and want to fly? Do you teach people who are? We need your experience: are the sounds clear, do the lessons help, where does a pilot get lost.",
+      "items": ["Turn on recording (T) and talk while you fly: what you hear, what is clear, what gets in the way. Your voice is recorded together with the flight, only after you allow the microphone.", "Send the recording (U); the app asks you to confirm. A short survey follows.", "Prefer not to record your voice: use the simulator's feedback form or email the author.", "We listen to the recordings together with the flight data and change the sounds and lessons based on them. How they are stored is on the privacy page.", "Want to test together with us over a video call: book a call. We speak English, Polish or Russian."],
+      "call": "Book a call",
+      "privacy": "Read what is collected, why and for how long"
+    },
+    "record": {
+      "title": "Recording and sending",
+      "items": ["Recording is off until you agree. It is stored on your device only.", "Sending is a separate step: the app asks, and you confirm with a second key press, with the Send button, or by voice if you turned voice commands on.", "Pilots under 18 need a parent's or guardian's signed consent, confirmed by the helper, before anything can be sent.", "Voice commands use your browser's speech recognition, which sends audio to the browser's maker. They are off until you tick the box; the keys always work."],
+      "privacy": "Read what is collected, why and for how long"
+    },
+    "who": {
+      "title": "Who it is for and why",
+      "intro": "Each part below has its own link, so you can send someone exactly the part that is about them.",
+      "blind": {
+        "title": "For blind and low-vision people",
+        "text": "You can try it now: you need a computer, headphones and a keyboard or a radio. FPV pilots have already flown corridors and obstacles in the simulator with their eyes closed, by sound alone: it works. But we can see, and we need you. Tell us what you hear, what is clear at once and what gets in the way: you can talk while you fly, and the simulator records it. We listen to every report and make changes. There are two goals: blind pilots competing at international FPV events, and a phone app grown out of this work that lets you walk with headphones on and find your way by sound."
+      },
+      "pilots": {
+        "title": "For FPV pilots",
+        "text": "Close your eyes and fly a corridor by sound. We flew like that with friends and got through obstacles: you hear a wall early, a tone leads your height, a chime marks the way through. It is a new sense in flight. Try it and tell us where the sound let you down. Show the simulator to blind people you know: their feedback matters more than ours. The goal: one day they line up at the start of international races."
+      },
+      "teachers": {
+        "title": "For teachers, schools and organisations",
+        "text": "This is a ready lesson: a browser, headphones, and a voice leads it. A student learns to read space by sound at speed, not only while walking. We want as many blind people as possible to take part: every report helps improve how an image is turned into sound. It is all worked out in the simulator because it is simpler here; later the same system should run on a phone: the camera sees the surroundings and the app builds a sound map. Write to us if you want a trial lesson or to join the testing."
+      },
+      "press": {
+        "title": "For journalists and bloggers",
+        "text": "The story: FPV drone pilots fly through corridors and obstacles with their eyes closed, finding their way by sound alone, in a free open-source simulator. The next step is flights by blind pilots and their feedback. There are two goals: blind people at international FPV competitions, and a phone app that turns the camera's image into a sound map. The simulator is the test bench where this translation of image into sound is checked and improved together with blind people. The author answers questions by e-mail or on a call: English, Polish, Russian."
+      },
+      "support": {
+        "title": "For those who can support it",
+        "text": "The project is free; one person builds it with AI agents. Development needs Claude Code subscriptions and time. Support, even partial, brings both goals closer: competitions for blind pilots and the phone app. Write to us and we will talk about how you can help; with your consent, you will appear on the supporters wall."
+      },
+      "developers": {
+        "title": "For developers and researchers",
+        "text": "The code is open: the sound engine, the lessons, the test protocol and the consent template are in the repository. Take it, test it, and propose your own ways to turn space into sound."
+      },
+      "toStart": "Go to the start",
+      "toTest": "How to send feedback",
+      "toOpen": "The repositories: the Open source section",
+      "otherTitle": "Other ways to help"
+    },
+    "helpers": {
+      "items": ["A consent form template (not legal advice) and a test protocol are in the open-source repository.", "For a pilot under 18, the parent or guardian signs the consent form and the helper confirms it in the recordings panel before recording.", "Keep the volume at a safe level. A page cannot measure loudness, so a school device is calibrated once: 75 dBA is the reference for children and 80 dBA for adults."],
+      "lessonTitle": "How to run a lesson",
+      "lesson": ["Prepare a computer with Chrome or Edge and wired headphones for each student. Calibrate the volume beforehand.", "Start with the headphone check and the hovering lesson. Then the student goes at their own pace: R returns to the last checkpoint, holding R starts the lesson again.", "The first time, a helper sits nearby: connects the radio and confirms the consent to record.", "After the lesson, ask the student what they heard. If they agree, they can say it in a recording, and their feedback reaches us together with the flight.", "The L key copies a link to the lesson with its sound settings. Give it to the student to continue at home.", "Braille schools and organisations of blind people: write to us if you want a trial lesson or a group of testers."]
+    },
+    "press": {
+      "facts": "Facts: free, no account; 33 lessons; English, Spanish, Polish, Russian; MIT licence; made by Andrii Shramko, FPV pilot and 3DGS specialist.",
+      "write": "Write to the author",
+      "call": "Book a call"
+    },
+    "support": {
+      "items": ["Feedback. Fly and tell us what helped and what got in the way.", "A link. Send this page to a teacher, a Braille school, an organisation of blind people, a forum or a pilots' group."],
+      "wallIntro": "The people who have already helped are on this page:",
+      "wall": "Supporters"
+    },
+    "open": {
+      "title": "Open source",
+      "text": "The sound engine, the lessons, the session format and the report tool are an open-source package, Shramko Fly by Sound (MIT licence). The simulator that carries it is ShramkoGSFPV.",
+      "repo": "Shramko Fly by Sound on GitHub",
+      "sim": "ShramkoGSFPV on GitHub",
+      "more": "The code is free for everyone. Want to improve the mode for blind pilots? Start with the Shramko Fly by Sound repository; the consent template and the test protocol are there too."
+    },
+    "help": {
+      "title": "Questions and feedback",
+      "text": "Tell us what helped and what got in the way: say it in a recording, answer the survey after a recording, use the simulator's feedback form or email the author.",
+      "write": "Write to the author"
+    }
+  },
+  "goggles": {
+    "title": "Fly ShramkoGSFPV in DJI Goggles 3 with Shramko Goggles Link",
+    "description": "Shramko Goggles Link is a free, open-source Windows tool that shows your PC screen inside DJI Goggles 3 over their USB cable, about 100 fps at 1080p. Fly the ShramkoGSFPV simulator through your goggles.",
+    "eyebrow": "Shramko Goggles Link · free and open source",
+    "h1": "Fly ShramkoGSFPV in your DJI Goggles 3",
+    "lead": "Connect DJI Goggles 3 to a Windows PC with their USB cable, start Shramko Goggles Link, and the PC screen is inside the goggles: about 100 frames per second at 1080p. Open the simulator and fly real 3D scans the way you fly a real drone, through goggles.",
+    "pills": [
+      "Free",
+      "Open source, AGPL-3.0",
+      "One USB cable, no HDMI box",
+      "~100 fps at 1080p",
+      "Head tracking to opentrack"
+    ],
+    "get": "Get the free tool",
+    "code": "Source on GitHub",
+    "heroNote": "The tool runs on Windows with an NVIDIA graphics card. The simulator itself is free, in Chrome or Edge.",
+    "newTab": "(opens in a new tab)",
+    "video": {
+      "title": "Watch it work",
+      "lead": "Andrii Shramko connects DJI Goggles 3 to a computer by USB: the Windows desktop on the monitor, and the same desktop inside the goggles. 35 seconds, narrated in English.",
+      "play": "Watch the video on YouTube",
+      "short": "Vertical version for phones (YouTube Shorts)",
+      "alt": "Shramko Goggles Link: DJI Goggles 3 as a PC monitor over USB, free and open source",
+      "note": "The video plays on YouTube. This page loads nothing from YouTube: the picture above is stored on this site."
+    },
+    "why": {
+      "title": "Why fly the simulator in goggles",
+      "lead": "A real FPV drone is flown through goggles. Practise with the same view, and with the same hands on the radio.",
+      "items": [
+        {
+          "t": "The pilot's view",
+          "d": "With the browser in full screen, the goggles show only the flight. No room, no desk, no monitor edge: the scan around you, as in a real flight."
+        },
+        {
+          "t": "Not tied to one game",
+          "d": "The tool mirrors the whole monitor. ShramkoGSFPV, another FPV simulator on your PC, a video or the desktop: whatever is on the screen is in the goggles."
+        },
+        {
+          "t": "About 100 fps at 1080p",
+          "d": "Measured live on DJI Goggles 3: about 100 frames per second at 1920 × 1080, the picture size of the goggles' hardware decoder."
+        },
+        {
+          "t": "Head tracking at 100 Hz",
+          "d": "The goggles send your head position to the PC 100 times a second, and the tool hands it to opentrack. Simulators that take head tracking from opentrack can use it."
+        },
+        {
+          "t": "One launcher",
+          "d": "One program prepares the goggles and starts the picture. Nothing to set up by hand."
+        },
+        {
+          "t": "Free and open",
+          "d": "The code is public under AGPL-3.0-or-later. Read it, build it yourself, report a problem or send a fix."
+        }
+      ]
+    },
+    "steps": {
+      "title": "Fly ShramkoGSFPV in the goggles in five steps",
+      "items": [
+        "Install DJI Assistant 2 on the PC: it brings the USB driver for the goggles.",
+        "Get Shramko Goggles Link from its download page and install it.",
+        "Connect DJI Goggles 3 to the PC with their USB-C cable, switch them on and start Shramko Goggles Link. The PC screen appears in the goggles.",
+        "Open this site in Chrome or Edge, press “Fly now” and pick a scan. Press F11 for full screen, so the goggles show only the flight.",
+        "Connect your radio by USB, or take a gamepad or the keyboard, and fly."
+      ],
+      "note": "ShramkoGSFPV does not read opentrack: you fly with the drone's own camera, as on a real FPV drone. Head tracking is for simulators that take it from opentrack."
+    },
+    "need": {
+      "title": "What you need",
+      "lead": "Checked live on DJI Goggles 3. More goggles are in the works.",
+      "rows": [
+        {
+          "label": "System",
+          "value": "Windows 10 or 11, 64-bit",
+          "tag": "Required"
+        },
+        {
+          "label": "Graphics card",
+          "value": "NVIDIA with the NVENC hardware encoder",
+          "tag": "Required"
+        },
+        {
+          "label": "Goggles",
+          "value": "DJI Goggles 3 and their USB-C cable",
+          "tag": "Checked live"
+        },
+        {
+          "label": "Driver",
+          "value": "DJI Assistant 2 installed: it adds the goggles' USB driver",
+          "tag": "Required"
+        },
+        {
+          "label": "For the simulator",
+          "value": "Chrome or Edge with WebGPU",
+          "tag": "Required"
+        },
+        {
+          "label": "Other DJI goggles",
+          "value": "Integra and Goggles 2: support is in the works",
+          "tag": "In the works"
+        }
+      ]
+    },
+    "how": {
+      "title": "How the picture gets into the goggles",
+      "lead": "The picture travels from the PC to the goggles and your head position comes back, all over one USB cable.",
+      "items": [
+        {
+          "t": "Capture",
+          "d": "The tool takes the picture of the PC screen."
+        },
+        {
+          "t": "Hardware encoding",
+          "d": "The NVIDIA card packs it into H.264 with its NVENC encoder, and the processor is left for the simulator."
+        },
+        {
+          "t": "Over USB",
+          "d": "The video stream goes to the goggles through the USB cable."
+        },
+        {
+          "t": "In the goggles",
+          "d": "DJI Goggles 3 decode it in hardware and show it to you at 1080p."
+        },
+        {
+          "t": "Head position back",
+          "d": "The goggles report where you look 100 times a second; the tool passes it on to opentrack."
+        }
+      ]
+    },
+    "download": {
+      "title": "Download",
+      "text": "The installer is given out on Drony Bydgoszcz, the author's FPV site. Leave your e-mail there and the download button appears at once; the link also comes by e-mail, with news when the tool is updated.",
+      "button": "Go to the download page"
+    },
+    "open": {
+      "title": "Open source",
+      "text": "Shramko Goggles Link is open source under AGPL-3.0-or-later. Its code, its guide and its issues are on GitHub. If you have DJI Goggles Integra or Goggles 2, your tests and reports help bring them in.",
+      "more": "Need something like this for other goggles or other hardware? Write to the author, and let's talk.",
+      "repo": "Shramko Goggles Link on GitHub",
+      "sim": "ShramkoGSFPV on GitHub",
+      "write": "Write to the author"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "shared.chip": "共享设置：{items}",
+  "shared.chip.aria": "随共享链接带来的设置",
+  "shared.sep": "、",
+  "shared.keep": "保留",
+  "shared.keep.aria": "将这些设置保留为我的设置",
+  "shared.reset": "重置",
+  "shared.reset.aria": "恢复为我自己的设置",
+  "shared.kept": "已保存为你自己的设置。",
+  "shared.reset.done": "已恢复为你自己的设置。",
+  "shared.item.size": "x{x}",
+  "shared.item.wallsOff": "碰撞墙体关",
+  "shared.item.wallsOn": "碰撞墙体开",
+  "shared.item.floaters": "清理小于 {n} 个方块的碎块",
+  "shared.item.floatersOff": "不清理",
+  "shared.item.wind": "风速 {speed} m/s，风向 {from}°",
+  "shared.item.windOff": "无风",
+  "shared.item.ceiling": "限高 {h} m",
+  "shared.item.ceilingOff": "无限高",
+  "shared.item.drone": "{name}"
+}

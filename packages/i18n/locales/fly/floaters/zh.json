@@ -1,0 +1,21 @@
+{
+  "floaters.title": "清理悬浮体素",
+  "floaters.open": "清理悬浮体素……",
+  "floaters.explain": "噪点较多的扫描图像中，有高斯点在空中漂浮。碰撞墙体将每个高斯点都变成一个小小的固体块，尽管那里什么都没有，但无人机还是撞了上去。这将移除所有未接触大墙且小于以下尺寸的碎片。",
+  "floaters.legendDrop": "已删除",
+  "floaters.legendKeep": "仍然是一堵墙",
+  "floaters.size": "移除小于（块）的碎片",
+  "floaters.block": "1个区块 = 一个边长为{cm}厘米的正方体，4×4×4个体素。",
+  "floaters.effect": "移除浮动方块：{pieces} · 积木：{blocks}。大墙体保留。",
+  "floaters.effectNone": "绝不遗漏：再小的部件也不放过。",
+  "floaters.effectOff": "关闭：每个棋子都保持墙的状态。",
+  "floaters.clean": "清理悬浮体素",
+  "floaters.suggested": "一键使用建议的尺寸：{n}块以下（仅小块，总计不到碰撞墙体的1%）。",
+  "floaters.nothing": "此场景中没有小浮动碎片：无需清理。",
+  "floaters.apply": "适用：{n}块以下",
+  "floaters.turnOff": "应用：保留所有内容",
+  "floaters.isApplied": "已申请",
+  "floaters.appliedNow": "此场景与以下情况相符：{n}个区块下的部件已移除。",
+  "floaters.appliedOff": "此场景将每个部件都视为一面墙。",
+  "floaters.show": "在扫描中显示"
+}

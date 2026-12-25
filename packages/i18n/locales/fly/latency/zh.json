@@ -1,0 +1,15 @@
+{
+  "set.camera.fpvLink": "FPV 图传延迟",
+  "set.camera.fpvLink.help": "模拟摄像头到飞行眼镜之间，以及摇杆到无人机之间的延迟。选择你的 FPV 系统来适应它的延迟；关闭则不添加延迟。",
+  "set.camera.fpvLink.opt.off": "关闭",
+  "set.camera.fpvLink.opt.analog": "模拟图传（20 + 7 ms）",
+  "set.camera.fpvLink.opt.hdzero": "HDZero（15 + 7 ms）",
+  "set.camera.fpvLink.opt.walksnail": "Walksnail（25 + 7 ms）",
+  "set.camera.fpvLink.opt.djiO3": "DJI O3（30 + 7 ms）",
+  "set.camera.fpvLink.opt.djiO4": "DJI O4（28 + 7 ms）",
+  "set.camera.fpvLink.opt.custom": "自定义",
+  "set.camera.linkVideoMs": "视频延迟",
+  "set.camera.linkVideoMs.help": "摄像头到眼镜：画面和屏幕上的飞行数据延迟这么久显示。在此修改会自动选为“自定义”。",
+  "set.camera.linkControlMs": "操控延迟",
+  "set.camera.linkControlMs.help": "摇杆到无人机：摇杆动作延迟这么久才到达无人机。在此修改会自动选为“自定义”。"
+}

@@ -1,0 +1,9 @@
+/* Skybox panel (app/builtin/skybox.ts) */
+.skybox-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+.skybox-row .btn { flex: 1 1 160px; }
+.skybox-label { display: block; margin-top: 10px; font-weight: 500; }
+.skybox-row input[type="range"] { flex: 1; min-width: 120px; accent-color: var(--accent); }
+.skybox-out { min-width: 3em; text-align: right; font: 600 15px/1 ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.skybox-error { margin: 6px 0 0; color: var(--bad); font-size: 13px; }
+.skybox-error:empty { display: none; }
+.skybox-status { margin: 8px 0 0; font-size: 14px; }

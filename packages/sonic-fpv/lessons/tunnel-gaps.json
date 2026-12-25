@@ -1,0 +1,104 @@
+{
+  "assists": {
+    "altitude": "hold",
+    "autoArm": true,
+    "control": "velocity",
+    "maxClimbMps": 1.2,
+    "maxSpeedMps": 2.5,
+    "maxYawDps": 90,
+    "onTouch": "bump-recentre"
+  },
+  "attemptLimitS": 150,
+  "checkpoints": [
+    {
+      "at": [0, 1.5, 0],
+      "id": "cp-1",
+      "pose": {
+        "pos": [0, 1.5, 0],
+        "yawDeg": 0
+      },
+      "radiusM": 2.1
+    },
+    {
+      "at": [0, 1.5, -32],
+      "id": "cp-2",
+      "pose": {
+        "pos": [0, 1.5, -32],
+        "yawDeg": 0
+      },
+      "radiusM": 2.1
+    }
+  ],
+  "fastPath": true,
+  "format": "shramko-sonic-lesson/2",
+  "goals": [
+    {
+      "kind": "track-end"
+    }
+  ],
+  "id": "tunnel-gaps",
+  "intro": [
+    {
+      "key": "lesson.tunnel-gaps.goal.1"
+    }
+  ],
+  "layers": {
+    "hazardVoices": 3,
+    "heightBandM": null,
+    "on": [
+      "safety",
+      "height",
+      "target",
+      "room",
+      "voice"
+    ]
+  },
+  "module": 4,
+  "order": 18,
+  "pass": {
+    "attempts": 3,
+    "blocking": true,
+    "maxTouches": null,
+    "required": 1
+  },
+  "speech": {
+    "hints": [
+      {
+        "key": "lesson.tunnel-gaps.hint.1"
+      }
+    ],
+    "pass": {
+      "key": "lesson.tunnel-gaps.pass"
+    },
+    "retry": {
+      "key": "lesson.tunnel-gaps.retry"
+    }
+  },
+  "start": {
+    "pos": [0, 1.5, 0],
+    "yawDeg": 0
+  },
+  "title": {
+    "key": "lesson.tunnel-gaps.title"
+  },
+  "version": 5,
+  "world": {
+    "kind": "analytic",
+    "spec": {
+      "generator": "corridor",
+      "params": {
+        "endM": 5,
+        "gapM": 1.2,
+        "gaps": "up,right,down,left",
+        "heightM": 3,
+        "layout": "gaps",
+        "obstacleRunM": 5.5,
+        "startHeightM": 1.5,
+        "straightM": 6,
+        "widthM": 3
+      },
+      "seed": 0,
+      "version": 2
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "set.crosshair.shape": "准星",
+  "set.crosshair.shape.help": "画面中心的标记，用于对准缝隙。默认关闭，和真实 FPV 画面一致。不会录进视频，影院模式下隐藏。",
+  "set.crosshair.shape.opt.off": "关",
+  "set.crosshair.shape.opt.dot": "点",
+  "set.crosshair.shape.opt.cross": "十字",
+  "set.crosshair.shape.opt.circle": "圆环",
+  "set.crosshair.shape.opt.ringDot": "圆环加中心点",
+  "set.crosshair.size": "准星大小",
+  "set.crosshair.size.help": "按屏幕短边的比例缩放，手机和大显示器上看起来一致。",
+  "set.crosshair.color": "准星颜色",
+  "set.crosshair.color.help": "选择在你要飞的场景中醒目的颜色。",
+  "set.crosshair.color.opt.green": "绿色",
+  "set.crosshair.color.opt.white": "白色",
+  "set.crosshair.color.opt.yellow": "黄色",
+  "set.crosshair.color.opt.red": "红色",
+  "set.crosshair.color.opt.cyan": "青色",
+  "set.crosshair.color.opt.magenta": "品红",
+  "set.crosshair.color.opt.black": "黑色",
+  "set.crosshair.opacity": "准星不透明度",
+  "set.crosshair.opacity.help": "1 为完全不透明；调低可透出场景。"
+}

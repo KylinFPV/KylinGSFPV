@@ -1,0 +1,47 @@
+/* The recording bar (app/builtin/cinema.ts; docs/architecture-v03.md F.4): REC with its key, Auto
+   right next to it, the folder chip, the "allow" line and the note. fly.css places .cinema-bar at the
+   bottom middle for cinema mode; outside it the bar sits above the OSD's bottom line, and the arm
+   card and the arm hint stack above the bar where they would meet it (--cinema-top, kept by cinema.ts). */
+.rec-bar[hidden] { display: none; }
+.rec-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.rec-bar .btn { min-height: 40px; padding: 6px 12px; background: rgba(12,14,18,.82); }
+.rec-bar .btn kbd { margin-left: 2px; padding: 1px 6px; border: 1px solid #3a4452; border-bottom-width: 2px; border-radius: 6px; background: #0b0e12; color: var(--muted); font: 600 12px/16px ui-monospace, Consolas, monospace; }
+body.touch-on .rec-bar .btn kbd { display: none; } /* no keyboard to press */
+.btn.rec-auto::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; flex: none; }
+.btn.rec-auto[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.btn.rec-auto[aria-pressed="true"]::before { background: currentColor; }
+.rec-folder-wrap { position: relative; display: flex; }
+.rec-folder-wrap[hidden] { display: none; }
+.btn.rec-folder { display: block; max-width: min(40vw, 260px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 26px; }
+.rec-menu { position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 5; display: flex; flex-direction: column; gap: 6px; min-width: 220px; padding: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.rec-menu[hidden] { display: none; }
+.rec-bar .btn.rec-allow { border-color: var(--warn); color: var(--warn); }
+.rec-offer { color: #bbf7d0; }
+
+/* outside cinema mode, desktop: bottom right, above the OSD's corner line, clear of the credit line
+   (cinema.ts lifts it over a long credit: --rec-lift); out of the way while flying (the OSD says REC) */
+body:not(.cinema) .cinema-bar { bottom: 40px; }
+body:not(.cinema):not(.touch-on) .cinema-bar { left: auto; right: 16px; transform: none; align-items: flex-end; bottom: calc(40px + var(--rec-lift, 0px)); }
+body:not(.cinema) #ui.hud-flying > .cinema-bar { display: none; }
+/* touch, upright: above the telemetry line over the pads (fly.css: pads, 16 px, one 19 px line) */
+body.touch-on:not(.cinema) .cinema-bar { bottom: calc(max(24px, env(safe-area-inset-bottom)) + min(40vw, 220px) + 16px + 19px + 10px); }
+/* touch, on its side: between the pads, above the ARM button */
+@media (orientation: landscape) {
+    body.touch-on:not(.cinema) .cinema-bar { bottom: calc(max(24px, env(safe-area-inset-bottom)) + 64px + 44px); max-width: calc(100vw - 2 * min(40vw, 220px) - 64px); }
+}
+/* the arm card, the key card and the arm hint go above the bar when they would meet it (rec-bar-up) */
+body:not(.cinema) #ui.rec-bar-up .hud > :is(.arm-card, .arm-disarm, .gate-msg) { bottom: calc(var(--cinema-top, 96px) + 8px); }
+
+/* the author notice (cinema.ts, D36): one line over the view while a scan outside the catalogue is
+   recorded for the first time; also while flying, when the bar steps aside. Under the top buttons
+   and under the walls box when it shows (a scan outside the catalogue has no walls yet: its "Build
+   walls" button stays reachable; --bake-bottom is kept by ui/top-row.ts) */
+.rec-notice { position: absolute; z-index: 4; left: 50%; transform: translateX(-50%); top: max(calc(max(10px, env(safe-area-inset-top)) + 84px + var(--banner-h, 0px)), calc(var(--bake-bottom, 0px) + 8px)); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; width: max-content; max-width: min(760px, calc(100vw - 32px)); box-sizing: border-box; padding: 8px 8px 8px 14px; border: 1px solid rgba(250, 204, 21, .45); border-radius: 12px; background: rgba(12, 14, 18, .88); color: var(--fg); font-size: 14px; line-height: 1.35; }
+.rec-notice[hidden] { display: none; }
+.rec-notice-text { flex: 1 1 260px; }
+.rec-notice a { color: #bbf7d0; }
+.rec-notice .btn { min-height: 36px; padding: 4px 10px; font-size: 13px; }
+.rec-notice .panel-x { width: 36px; height: 36px; font-size: 20px; }
+/* "Share your flight" after a recording: a primary button (.rec-bar .btn would paint it dark under
+   its dark-on-accent text, as both rules weigh the same and this file loads after fly.css) */
+.rec-bar .btn.rec-share { min-height: 32px; padding: 4px 10px; font-size: 13px; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }

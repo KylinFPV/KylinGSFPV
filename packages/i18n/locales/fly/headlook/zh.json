@@ -1,0 +1,10 @@
+{
+  "set.camera.headLook": "眼镜陀螺仪（转头环视）",
+  "set.camera.headLook.help": "配合 DJI Goggles 3 和 Shramko Goggles Link 使用，转头即可转动无人机摄像头，飞行时可以环顾四周。正前方为开始追踪时头部的朝向；Goggles Link 可重新归中。不戴眼镜时无变化。",
+  "headlook.on": "眼镜陀螺仪：转头即可环视。关闭请到 设置 → 摄像头。",
+  "headlook.f3.none": "眼镜陀螺仪：尚未收到头部姿态",
+  "headlook.f3": "眼镜陀螺仪 {state}：{rate}/s，偏航 {yaw}，俯仰 {pitch}，横滚 {roll}，{age} ms 前",
+  "headlook.state.on": "开",
+  "headlook.state.off": "关（设置 → 摄像头）",
+  "headlook.state.lost": "丢失，回到中心"
+}
