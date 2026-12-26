@@ -5,9 +5,11 @@
 
 [GitHub](https://github.com/KylinFPV/KylinGSFPV)
 
-**如果你不玩穿越机，那么 [KylinGSstage](https://github.com/KylinFPV/KylinGSstage) 可能更适合你。** 你可以用鼠标环绕查看场景、步行探索、保存机位和摆放 3D 物体。
+**演示视频 / Demo videos** · [YouTube](https://youtu.be/82FShaivZ1Q) · [哔哩哔哩](https://www.bilibili.com/video/BV1nASnzvEme/)
 
-**If you don’t fly FPV drones, [KylinGSstage](https://github.com/KylinFPV/KylinGSstage) may be a better fit.** Orbit or walk through a scene, save viewpoints and place 3D objects.
+**即使平时不玩穿越机，也可以在 KylinGSFPV 里享受飞行。** 如果只想简单查看 3DGS 场景和摆放 3D 物体，[KylinGSstage](https://github.com/KylinFPV/KylinGSstage) 是更轻量的选择。
+
+**You can enjoy flying in KylinGSFPV even if you have never flown an FPV drone.** If you only need to view a 3DGS scene and place 3D objects, [KylinGSstage](https://github.com/KylinFPV/KylinGSstage) is the lighter option.
 
 ## 为什么做这个 fork？ / Why this fork?
 
