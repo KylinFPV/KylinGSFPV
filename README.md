@@ -5,7 +5,11 @@
 
 [GitHub](https://github.com/KylinFPV/KylinGSFPV)
 
-**演示视频 / Demo videos** · [YouTube](https://youtu.be/82FShaivZ1Q) · [哔哩哔哩](https://www.bilibili.com/video/BV1nASnzvEme/)
+**演示视频 / Demo video**
+
+https://github.com/user-attachments/assets/a2d03e6b-6119-4551-8654-f7767476aa11
+
+[YouTube](https://youtu.be/82FShaivZ1Q) · [哔哩哔哩](https://www.bilibili.com/video/BV1nASnzvEme/)
 
 **即使平时不玩穿越机，也可以在 KylinGSFPV 里享受飞行。** 如果只想简单查看 3DGS 场景和摆放 3D 物体，[KylinGSstage](https://github.com/KylinFPV/KylinGSstage) 是更轻量的选择。
 
