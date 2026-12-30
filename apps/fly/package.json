@@ -1,6 +1,6 @@
 {
   "name": "@gsfpv/fly",
-  "version": "0.1.13-alpha",
+  "version": "0.1.13f1b1-alpha",
   "private": true,
   "description": "基于 ShramkoGSFPV 的 3DGS 实景查看器、FPV 模拟和全景创作预演工具，支持本地 PLY/SOG、双平台场景、3D 物体标注及天空盒。 A ShramkoGSFPV fork for 3DGS scene viewing, FPV simulation and panoramic previsualization, with local PLY/SOG, online scenes, 3D annotations and skyboxes.",
   "license": "MIT",

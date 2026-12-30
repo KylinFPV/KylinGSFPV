@@ -80,8 +80,8 @@ export function createFramingObjects(ctx: FlightContext): FramingObjectsControll
         getSelected: () => manager.selected,
         getMode: () => gizmoMode,
         getUniform: () => uniformScale,
-        // the lens is rectilinear up to 120 degrees; the fisheye projection distorts screen maths, so hide the handles there
-        isShown: () => active && manager.isVisible && ctx.renderer.fisheye <= 0,
+        isShown: () => active && manager.isVisible,
+        isFisheye: () => ctx.renderer.fisheye > 0,
         project: (x, y, z) => manager.projectRaw(x, y, z),
         getCameraPos: () => manager.cameraPositionRaw(),
         rayFromClient: (clientX, clientY) => {
@@ -93,7 +93,6 @@ export function createFramingObjects(ctx: FlightContext): FramingObjectsControll
             } : null;
         },
         getViewMatrix: () => ctx.renderer.camera.camera?.viewMatrix.data ?? null,
-        getFovDeg: () => ctx.renderer.camera.camera?.fov ?? 65,
         onDrag: (patch) => {
             const id = manager.selectedIdValue;
             if (!id) return;
@@ -739,7 +738,7 @@ export function createFramingObjects(ctx: FlightContext): FramingObjectsControll
             uniform: () => uniformScale,
             setUniform: (on: boolean) => setUniform(on),
             visible: () => manager.isVisible,
-            gizmoShown: () => active && manager.isVisible && ctx.renderer.fisheye <= 0 && !!manager.selected,
+            gizmoShown: () => active && manager.isVisible && !!manager.selected,
             project: (x: number, y: number, z: number) => manager.projectRaw(x, y, z),
             hit: (clientX: number, clientY: number) => gizmo.hitTest(clientX, clientY),
             dragging: () => gizmo.isDragging,

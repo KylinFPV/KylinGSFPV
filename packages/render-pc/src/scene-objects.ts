@@ -13,10 +13,10 @@
 //    the splats and sky (shader chunk SCENE_FISHEYE), so they stay glued to the scan at every FOV.
 import {
     AppBase, Entity, StandardMaterial, Vec3, Quat, Color, Mat4,
-    ShaderChunks, SHADERLANGUAGE_GLSL, SHADERLANGUAGE_WGSL, BLEND_NONE, BLEND_PREMULTIPLIED
+    ShaderChunks, SHADERLANGUAGE_GLSL, SHADERLANGUAGE_WGSL, BLEND_NONE, BLEND_NORMAL, CULLFACE_NONE, CULLFACE_BACK, CULLFACE_FRONT
 } from 'playcanvas';
 import type { CameraComponent, GraphicsDevice } from 'playcanvas';
-import { fisheyeProjection } from './fov';
+import { fisheyeProjection, projectFisheye } from './fov';
 import { OBJECT_PALETTE, OBJECT_TYPE_LABELS, OBJECT_TYPES } from './object-csv';
 import type { ObjectType, SceneObject, Vec3Tuple } from './object-csv';
 
@@ -186,6 +186,33 @@ function emissiveFor(c: Color, selected: boolean): Color {
 
 const tuple = (a: readonly number[]): Vec3Tuple => [a[0], a[1], a[2]];
 
+// The default PlayCanvas primitives are convex. Blend one surface, even when the
+// camera crosses the shell. The three ruler arms are individual cylinders.
+function insidePrimitive(type: ObjectType, { x, y, z }: Vec3): boolean {
+    const r2 = x * x + z * z;
+    const h = Math.abs(y);
+    switch (type) {
+        case 'sphere': return r2 + y * y <= 0.25;
+        case 'capsule': return r2 + Math.max(0, h - 0.5) ** 2 <= 0.25;
+        case 'cylinder':
+        case 'axes': return h <= 0.5 && r2 <= 0.25;
+        case 'cone': return h <= 0.5 && r2 <= ((0.5 - y) / 2) ** 2;
+        default: return Math.max(Math.abs(x), h, Math.abs(z)) <= 0.5;
+    }
+}
+
+function setOpacity(mat: StandardMaterial, opacity: number): void {
+    mat.opacity = opacity;
+    // StandardMaterial omits opacity from its opaque shader. PlayCanvas 2.24
+    // changes blend state without expiring that shader when crossing 100%.
+    if (mat.transparent !== (opacity < 1)) {
+        mat.blendType = opacity < 1 ? BLEND_NORMAL : BLEND_NONE;
+        mat.clearVariants();
+    }
+    mat.depthWrite = opacity >= 1;
+    mat.cull = CULLFACE_NONE;
+}
+
 interface Part { entity: Entity; material: StandardMaterial; hex: string }
 interface Rec extends SceneObject { entity: Entity | null; parts: Part[] }
 
@@ -233,10 +260,27 @@ export class SceneObjects {
         return new Vec3((p.x - t[0]) / s, (p.y - t[1]) / s, (p.z - t[2]) / s);
     }
 
+    private readonly nearPoint = new Vec3();
+    private readonly localEye = new Vec3();
+    private readonly inversePart = new Mat4();
+
+    private updateTransparentFaces(comp: CameraComponent): void {
+        if (!this.visible || !this.records.length) return;
+        this.nearPoint.copy(this.camera.forward).mulScalar(comp.nearClip).add(this.camera.getPosition());
+        for (const rec of this.records) {
+            if (rec.opacity >= 1 || rec.type === 'plane') continue;
+            for (const { entity, material } of rec.parts) {
+                this.inversePart.copy(entity.getWorldTransform()).invert().transformPoint(this.nearPoint, this.localEye);
+                material.cull = insidePrimitive(rec.type, this.localEye) ? CULLFACE_FRONT : CULLFACE_BACK;
+            }
+        }
+    }
+
     // ---- fisheye uniforms ----
 
     /** Per-frame (prerender): mirror the engine's FisheyeProjection values onto the object materials. */
     syncFisheye(strength: number, comp: CameraComponent): void {
+        this.updateTransparentFaces(comp);
         const v = Math.min(1, Math.max(0, strength || 0));
         this.fisheye = v;
         const on = v > 0;
@@ -244,6 +288,7 @@ export class SceneObjects {
             this.fisheyeOn = on;
             for (const rec of this.records) {
                 for (const part of rec.parts) {
+                    for (const mesh of part.entity.render!.meshInstances) mesh.cull = !on;
                     part.material.setDefine('SCENE_FISHEYE', on);
                     part.material.update();
                 }
@@ -275,11 +320,9 @@ export class SceneObjects {
         mat.diffuse = c;
         mat.emissive = emissiveFor(c, selected);
         mat.emissiveIntensity = selected ? SELECT_EMISSIVE_INTENSITY : 1;
-        mat.opacity = opacity;
+        setOpacity(mat, opacity);
         mat.metalness = 0;
         mat.gloss = 0.25;
-        mat.blendType = opacity < 1 ? BLEND_PREMULTIPLIED : BLEND_NONE;
-        mat.depthWrite = opacity >= 1;
         if (this.fisheye > 0) mat.setDefine('SCENE_FISHEYE', true);
         mat.update();
         return mat;
@@ -311,6 +354,13 @@ export class SceneObjects {
                 castShadows: false,
                 receiveShadows: false
             } as unknown as Record<string, unknown>);
+            for (const mesh of child.render!.meshInstances) {
+                // World transparent draws back-to-front. Draw after the aggregate
+                // splat mesh (bucket 127), retaining distance order among objects.
+                mesh.drawBucket = 126;
+                // A perspective frustum cannot bound the fisheye field of view.
+                mesh.cull = !this.fisheyeOn;
+            }
             child.setLocalEulerAngles(rotation[0], rotation[1], rotation[2]);
             if (scaleVec) child.setLocalScale(scaleVec);
             if (offsetVec) child.setLocalPosition(offsetVec);
@@ -363,9 +413,7 @@ export class SceneObjects {
             mat.diffuse = c;
             mat.emissive = emissiveFor(c, selected);
             mat.emissiveIntensity = selected ? SELECT_EMISSIVE_INTENSITY : 1;
-            mat.opacity = rec.opacity;
-            mat.blendType = rec.opacity < 1 ? BLEND_PREMULTIPLIED : BLEND_NONE;
-            mat.depthWrite = rec.opacity >= 1;
+            setOpacity(mat, rec.opacity);
             mat.setDefine('SCENE_FISHEYE', this.fisheye > 0);
             mat.update();
         }
@@ -611,11 +659,24 @@ export class SceneObjects {
         return { position: [wp.x, wp.y, wp.z], rotation: [...rec.rotation], scale: [rec.scale[0] * this.sceneS, rec.scale[1] * this.sceneS, rec.scale[2] * this.sceneS] };
     }
 
-    /** Scan-frame point -> CSS pixels from the canvas' top-left; `ahead` is along the camera forward (negative = behind). */
+    /** Scan-frame point -> CSS pixels from the canvas' top-left; `ahead` is forward depth in perspective and radial distance under fisheye. */
     projectRaw(x: number, y: number, z: number): { x: number; y: number; ahead: number } | null {
         const comp = this.camera.camera;
         if (!comp) return null;
         const w = this.rawToWorld(x, y, z);
+        if (this.fisheye > 0) {
+            const view = comp.viewMatrix.transformPoint(w, new Vec3());
+            const proj = comp.projectionMatrix.data;
+            const lens = fisheyeProjection(comp.fov, this.fisheye, proj[0], proj[5]);
+            const ndc = projectFisheye(view.x, view.y, view.z, lens);
+            if (!ndc) return null;
+            const canvas = this.app.graphicsDevice.canvas as HTMLCanvasElement;
+            return {
+                x: (1 + ndc.x) * (canvas.clientWidth || canvas.width) / 2,
+                y: (1 - ndc.y) * (canvas.clientHeight || canvas.height) / 2,
+                ahead: view.length()
+            };
+        }
         const out = comp.worldToScreen(w, new Vec3());
         const cp = this.camera.getPosition();
         const f = this.camera.forward;

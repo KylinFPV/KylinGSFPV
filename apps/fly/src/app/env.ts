@@ -10,6 +10,11 @@ export const q = new URLSearchParams(location.search);
  */
 export const liveSearch = (): string => location.search;
 
+/** A bare /fly/ would start the default scan again. Keep a cancelled load out of Back history. */
+export function returnToPicker(): void {
+    location.replace('?home=1');
+}
+
 export const hasWebGPU = typeof navigator !== 'undefined' && !!(navigator as Navigator & { gpu?: unknown }).gpu;
 export const hasHid = typeof navigator !== 'undefined' && 'hid' in navigator;
 export const isTouch = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;

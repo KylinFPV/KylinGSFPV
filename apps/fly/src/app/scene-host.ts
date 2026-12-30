@@ -35,7 +35,7 @@ import { storedDropFloaters } from './builtin/floaters';
 import { storedCeiling } from '../session/ceiling-source';
 import { windFor } from '../session/wind-source';
 import { t } from '../i18n';
-import { beacon, q } from './env';
+import { beacon, q, returnToPicker } from './env';
 import { hook } from './test-hook';
 import type { FlightContext, SceneRef, SceneSwitchReason, SceneSwitcher } from './context';
 import { drawingFor } from './drawing';
@@ -311,7 +311,7 @@ export class SceneHost implements SceneSwitcher {
             ctx.hud.flash(t('rotation.failed', { id }), 5000);
             return false;
         }
-        location.search = '';
+        returnToPicker();
         return false;
     }
 
@@ -358,7 +358,7 @@ export class SceneHost implements SceneSwitcher {
             next: null,
             compact: true,
             onRetry: () => location.reload(),
-            onBack: () => { location.search = ''; },
+            onBack: returnToPicker,
             onFlyNow: () => flyNow.press(),
             onCancel: () => run.cancel('pilot')
         });

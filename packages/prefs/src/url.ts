@@ -15,6 +15,7 @@ const SIM_RADIO = 'test: the simulated EdgeTX radio (?simradio=raw)';
  * A test scans main.ts: a parameter that is neither fails it, so a new one is classified on purpose.
  */
 export const APP_URL_PARAMS_NOT_SETTINGS: Readonly<Record<string, string>> = {
+    home: 'navigation: open the scene picker without starting the default scan',
     scene: 'navigation: which scan to open; the scans flown live in the scene library, not in a setting',
     sonic: 'navigation: Fly by Sound (v0.12): ?sonic=start opens its accessible start screen, ?sonic=<lesson id> offers that lesson first; the sound settings and lesson progress of the pilot live in the prefs collection sonic, not in settings',
     budget: 'navigation: the scene link\'s splat budget in millions (SuperSplat\'s ?budget=, the deep link /fly/?scene=<id>&budget=<M>&stochastic, v0.7): it belongs to that scene, not to the pilot (display.drawing and display.budget are the pilot\'s)',

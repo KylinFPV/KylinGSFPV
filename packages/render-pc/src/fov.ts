@@ -109,3 +109,12 @@ export function fisheyeProjection(fovDeg: number, strength: number, p00: number,
         maxTheta
     };
 }
+
+/** Camera space to normalized device coordinates, matching the object vertex shaders. */
+export function projectFisheye(x: number, y: number, z: number, lens: FisheyeProjectionValues): { x: number; y: number } | null {
+    const r = Math.hypot(x, y);
+    const theta = Math.atan2(r, -z);
+    if (theta > lens.maxTheta - 0.01 || r * r + z * z < 0.0001) return null;
+    const scale = r > 1e-4 ? lens.k * Math.tan(theta * lens.invK) / r : z < 0 ? -1 / z : 0;
+    return { x: x * scale * lens.projMat00, y: y * scale * lens.projMat11 };
+}

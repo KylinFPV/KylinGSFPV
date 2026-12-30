@@ -12,6 +12,11 @@ interface Entry {
 }
 
 const ENTRIES: readonly Entry[] = [
+    {
+        version: '0.1.13f1b1-alpha', date: '2026-12-30',
+        zh: ['修复靠近自定义 3D 物体时表面过早消失、降低不透明度后物体完全消失的问题。恢复大视场角下的移动、旋转和缩放手柄。', '加载默认 SuperSplat 场景时，点击取消或按 Esc 可返回场景选择页，避免重新载入同一场景。'],
+        en: ['Keep custom 3D objects visible at close range and render partial opacity correctly. Restore move, rotate and scale handles at wide fields of view.', 'Click Cancel or press Esc while the default SuperSplat scene loads to return to the scene picker without reloading the same scene.']
+    },
     { version: '0.1.13-alpha', date: '2026-12-26', zh: ['鼠标滚轮调整视场角，底部滑条在停止调节两秒后淡出。场景开场采用约十秒的青蓝扫描过渡，可随时接管镜头。'], en: ['Use the wheel to adjust FOV. The readout fades after two seconds of inactivity. Take over the camera at any point during the ten-second scene reveal.'] },
     {
         version: '0.1.12-alpha-f6b3', date: '2026-12-25',

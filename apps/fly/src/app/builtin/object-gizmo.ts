@@ -5,8 +5,7 @@
 //
 // Ported from KylinGSstage src/gizmo.js to the PlayCanvas camera: all geometry lives in the scan
 // frame (raw object coordinates) and the host projects raw points through the camera
-// (SceneObjects.projectRaw), so the handle matches the object at every rectilinear FOV (up to 120°;
-// the host hides the overlay while the fisheye lens is active).
+// (SceneObjects.projectRaw) for both perspective and fisheye views.
 import { Quat, Vec3 } from '@gsfpv/render-pc';
 import type { SceneObject, Vec3Tuple } from '@gsfpv/render-pc';
 import { t } from '../../i18n';
@@ -18,7 +17,7 @@ export interface GizmoProjection {
     /** CSS pixels from the canvas' top-left */
     x: number;
     y: number;
-    /** distance ahead of the camera along its forward axis (negative = behind) */
+    /** forward depth in perspective, radial distance under fisheye */
     ahead: number;
 }
 
@@ -34,8 +33,9 @@ export interface GizmoHost {
     getSelected(): SceneObject | null;
     getMode(): GizmoMode;
     getUniform(): boolean;
-    /** false hides the whole overlay (not framing, fisheye lens on, objects hidden) */
+    /** false hides the whole overlay (not framing or objects hidden) */
     isShown(): boolean;
+    isFisheye(): boolean;
     /** scan-frame point -> CSS px + forward depth (SceneObjects.projectRaw) */
     project(x: number, y: number, z: number): GizmoProjection | null;
     /** camera position in the scan frame */
@@ -44,7 +44,6 @@ export interface GizmoHost {
     rayFromClient(clientX: number, clientY: number): GizmoRay | null;
     /** flight camera world view matrix (the scan frame's axes coincide with the world axes) */
     getViewMatrix(): ArrayLike<number> | null;
-    getFovDeg(): number;
     /** drag updates (persist false); the caller pushes history once per drag */
     onDrag(patch: { position?: Vec3Tuple; rotation?: Vec3Tuple; scale?: Vec3Tuple }): void;
     /** drag ended (commit) */
@@ -149,6 +148,7 @@ export function createObjectGizmo(host: GizmoHost) {
         startAngle?: number;
         startT?: number | null;
         startScreen?: P2;
+        screenAxis?: P2;
     } | null = null;
     let cached: Layout | null = null;
     let raf = 0;
@@ -168,14 +168,7 @@ export function createObjectGizmo(host: GizmoHost) {
         center: P2;
         axes: AxisLayout[];
         axisLen: number;
-        world: { x: number; y: number; z: number };
-        sel: SceneObject;
-        camPos: Vec3Tuple;
-        toCam: { x: number; y: number; z: number };
-        dist: number;
-        rings: { pts: P2[]; ok: boolean; away: boolean }[];
-        ahead: number;
-        fovDeg: number;
+        rings: { pts: P2[]; label: P2; away: boolean }[];
     }
 
     function updateCursor(): void {
@@ -191,45 +184,40 @@ export function createObjectGizmo(host: GizmoHost) {
         const cp = host.getCameraPos();
         if (!sel || !cp) return null;
         const rect = host.parent.getBoundingClientRect();
-        const fovDeg = host.getFovDeg();
         const [px, py, pz] = sel.position;
         const centerProj = host.project(px, py, pz);
         if (!centerProj || centerProj.ahead <= 1e-4) return null; // centre behind / at the camera
         const center = { x: centerProj.x, y: centerProj.y };
         const toCam = { x: cp[0] - px, y: cp[1] - py, z: cp[2] - pz };
         const dist = Math.hypot(toCam.x, toCam.y, toCam.z);
-        const halfFov = (fovDeg * Math.PI) / 360;
-        // world length that spans HANDLE_PX CSS px at the object's depth (horizontal FOV, overlay width)
-        const axisLen = Math.max(1e-4, (HANDLE_PX * 2 * dist * Math.tan(halfFov)) / Math.max(1, rect.width));
-        const axes: AxisLayout[] = AXES.map((ax) => {
-            const tp = host.project(px + ax.dir.x * axisLen, py + ax.dir.y * axisLen, pz + ax.dir.z * axisLen);
-            const ahead = dot(ax.dir, toCam) >= 0; // axis points toward the camera
+        // Sample the lens locally. A perspective tan(FOV/2) changes sign at
+        // 180?, and projecting full-sized rings can take them through the eye.
+        const step = dist * 0.001;
+        const offsets = AXES.map(({ dir }) => {
+            const p = host.project(px + dir.x * step, py + dir.y * step, pz + dir.z * step);
+            return p ? { x: p.x - center.x, y: p.y - center.y } : { x: 0, y: 0 };
+        });
+        const longest = Math.max(...offsets.map(p => Math.hypot(p.x, p.y)));
+        if (!(longest > 0)) return null;
+        const axisLen = step * HANDLE_PX / longest;
+        const projectOffset = (x: number, y: number, z: number, radius: number): P2 => {
             return {
-                id: ax.id, name: ax.name, color: ax.color, dir: { ...ax.dir },
-                tip: tp && tp.ahead > 1e-4 ? { x: tp.x, y: tp.y } : null,
-                away: !ahead
+                x: center.x + (x * offsets[0].x + y * offsets[1].x + z * offsets[2].x) * radius / longest,
+                y: center.y + (x * offsets[0].y + y * offsets[1].y + z * offsets[2].y) * radius / longest
             };
-        });
+        };
+        const axes: AxisLayout[] = AXES.map(ax => ({
+            ...ax, tip: projectOffset(ax.dir.x, ax.dir.y, ax.dir.z, HANDLE_PX), away: dot(ax.dir, toCam) < 0
+        }));
         const rings = RING_BASIS.map(([u, v], i) => {
-            const rw = axisLen * (RING_RADII[i] / HANDLE_PX);
-            const pts: P2[] = [];
-            let ok = true;
-            for (let k = 0; k < RING_SEGMENTS; k += 1) {
-                const a = (k / RING_SEGMENTS) * Math.PI * 2;
-                const c = Math.cos(a) * rw;
-                const s = Math.sin(a) * rw;
-                const p = host.project(
-                    px + u.x * c + v.x * s,
-                    py + u.y * c + v.y * s,
-                    pz + u.z * c + v.z * s
-                );
-                if (!p || p.ahead <= 1e-4) { ok = false; break; }
-                pts.push({ x: p.x, y: p.y });
-            }
-            const facing = AXES[i].dir.x * toCam.x + AXES[i].dir.y * toCam.y + AXES[i].dir.z * toCam.z;
-            return { pts, ok: ok && pts.length === RING_SEGMENTS, away: facing < 0 };
+            const point = (a: number) => {
+                const c = Math.cos(a), s = Math.sin(a);
+                return projectOffset(u.x * c + v.x * s, u.y * c + v.y * s, u.z * c + v.z * s, RING_RADII[i]);
+            };
+            const pts = Array.from({ length: RING_SEGMENTS }, (_, k) => point(k * 2 * Math.PI / RING_SEGMENTS));
+            return { pts, label: point(RING_ANGLES[i]), away: axes[i].away };
         });
-        return { rect, center, axes, axisLen, world: { x: px, y: py, z: pz }, sel, camPos: cp, toCam, dist, rings, ahead: centerProj.ahead, fovDeg };
+        return { rect, center, axes, axisLen, rings };
     }
 
     // local unit cube -> rotation/scale/translation (scan frame) -> overlay pixels; null if any corner is behind the camera
@@ -327,7 +315,7 @@ export function createObjectGizmo(host: GizmoHost) {
 
     function drawRings(L: Layout): void {
         L.rings.forEach((ring, i) => {
-            if (!ring.ok || ring.pts.length < 3) return;
+            if (ring.pts.length < 3) return;
             const ax = AXES[i];
             const active = drag?.axis === ax.id || hoverAxis === ax.id;
             ctx.save();
@@ -339,28 +327,17 @@ export function createObjectGizmo(host: GizmoHost) {
             for (let k = 1; k < ring.pts.length; k += 1) ctx.lineTo(ring.pts[k].x, ring.pts[k].y);
             ctx.closePath();
             ctx.stroke();
-            const a = RING_ANGLES[i];
-            const [u, v] = RING_BASIS[i];
-            const rw = L.axisLen * (RING_RADII[i] / HANDLE_PX);
-            const c = Math.cos(a) * rw;
-            const s = Math.sin(a) * rw;
-            const lp = host.project(
-                L.world.x + u.x * c + v.x * s,
-                L.world.y + u.y * c + v.y * s,
-                L.world.z + u.z * c + v.z * s
-            );
-            if (lp && lp.ahead > 1e-4) {
-                ctx.globalAlpha = 1;
-                ctx.fillStyle = active ? '#ffffff' : ax.color;
-                ctx.beginPath();
-                ctx.arc(lp.x, lp.y, LABEL_R, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillStyle = active ? ax.color : '#08121f';
-                ctx.font = '700 11px system-ui, sans-serif';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(ax.name, lp.x, lp.y + 0.5);
-            }
+            const lp = ring.label;
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = active ? '#ffffff' : ax.color;
+            ctx.beginPath();
+            ctx.arc(lp.x, lp.y, LABEL_R, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = active ? ax.color : '#08121f';
+            ctx.font = '700 11px system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(ax.name, lp.x, lp.y + 0.5);
             ctx.restore();
         });
     }
@@ -408,8 +385,8 @@ export function createObjectGizmo(host: GizmoHost) {
         ctx.restore();
 
         // scale bar at the selected object's depth, rounded to 1/2/5 x 10^n scan units
-        if (L && L.ahead > 0.01 && L.rect.width > 0) {
-            const worldPerPx = (2 * L.ahead * Math.tan((L.fovDeg * Math.PI) / 360)) / Math.max(1, L.rect.width);
+        if (L && L.rect.width > 0) {
+            const worldPerPx = L.axisLen / HANDLE_PX;
             const raw = worldPerPx * 70;
             const p = Math.pow(10, Math.floor(Math.log10(Math.max(raw, 1e-9))));
             const m = raw / p;
@@ -549,7 +526,7 @@ export function createObjectGizmo(host: GizmoHost) {
             let best: number | null = null;
             let bestD = 9;
             L.rings.forEach((ring, i) => {
-                if (!ring.ok || ring.pts.length < 3) return;
+                if (ring.pts.length < 3) return;
                 for (let k = 0; k < ring.pts.length; k += 1) {
                     const a = ring.pts[k];
                     const b = ring.pts[(k + 1) % ring.pts.length];
@@ -607,7 +584,11 @@ export function createObjectGizmo(host: GizmoHost) {
             drag.cy = L.center.y;
             drag.startAngle = Math.atan2(clientY - L.rect.top - L.center.y, clientX - L.rect.left - L.center.x);
         } else {
-            const ray = host.rayFromClient(clientX, clientY);
+            // A fisheye edge ray can point behind the camera. Use the projected
+            // axis at pointer-down so crossing that horizon cannot flip a drag.
+            const ray = host.isFisheye() ? null : host.rayFromClient(clientX, clientY);
+            const tip = L.axes[axisId].tip;
+            if (tip) drag.screenAxis = { x: tip.x - L.center.x, y: tip.y - L.center.y };
             drag.startT = ray ? axisParam(ray, world, ax.dir) : null;
             drag.startScreen = { x: clientX, y: clientY };
         }
@@ -634,18 +615,14 @@ export function createObjectGizmo(host: GizmoHost) {
             host.onDrag({ rotation: rot });
             return;
         }
-        const ray = host.rayFromClient(clientX, clientY);
+        const ray = d0.startT == null ? null : host.rayFromClient(clientX, clientY);
         const t = ray ? axisParam(ray, d0.startWorld, ax.dir) : null;
         let delta: number;
         if (t !== null && d0.startT !== null && d0.startT !== undefined) {
             delta = t - d0.startT;
         } else {
-            // degenerate (ray nearly parallel to the axis): use the mouse travel along the screen axis direction
-            const L = cached;
-            const tip = L?.axes[d0.axis]?.tip;
-            if (!L || !tip || !d0.startScreen) return;
-            const dx = tip.x - L.center.x;
-            const dy = tip.y - L.center.y;
+            if (!d0.startScreen || !d0.screenAxis) return;
+            const { x: dx, y: dy } = d0.screenAxis;
             const len = Math.hypot(dx, dy) || 1;
             const move = ((clientX - d0.startScreen.x) * dx + (clientY - d0.startScreen.y) * dy) / len;
             delta = (move / HANDLE_PX) * d0.axisLen;

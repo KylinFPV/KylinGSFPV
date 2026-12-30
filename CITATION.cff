@@ -10,7 +10,7 @@ authors:
     given-names: "Andrii"
     website: "https://github.com/AndriiShramko"
 license: MIT
-version: "0.1.13-alpha"
+version: "0.1.13f1b1-alpha"
 references:
   - type: software
     title: "ShramkoGSFPV"

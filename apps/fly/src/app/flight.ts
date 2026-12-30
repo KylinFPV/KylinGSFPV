@@ -41,7 +41,7 @@ import { startTestMode, latencyHarness, voxelSwitches, logicOnly, logicOnlyTag }
 import { hook, keepEvent } from './test-hook';
 import { saveLog, verifyLastLog, trajectoryText } from './logs';
 import { lodReport } from './lod';
-import { beacon, hasHid, isTouch, q } from './env';
+import { beacon, hasHid, isTouch, q, returnToPicker } from './env';
 
 /** The "radios over USB need Chrome or Edge" note stays this long into a flight. */
 const HID_NOTE_FLIGHT_MS = 8000;
@@ -201,9 +201,9 @@ export async function fly(ui: HTMLElement, canvas: HTMLCanvasElement, link: Scen
         title: local ? local.name : meta?.title,
         next: controlsNext ? t('loading.next') : null,
         onRetry: () => location.reload(),
-        onBack: () => { location.search = ''; },
+        onBack: returnToPicker,
         // n-scan review: a heavy scan downloads for minutes without a stall, so the card's Cancel (key Esc) is the way on
-        onCancel: () => { location.search = ''; },
+        onCancel: returnToPicker,
         onFlyNow: () => flyNow.press()
     });
     const tLoad = performance.now();
